@@ -51,20 +51,20 @@ export default function CreateResearchPage() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6 pb-12">
-      {/* Action Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-950 p-6 rounded-2xl border border-slate-800">
+    <div className="max-w-4xl mx-auto space-y-6 pb-12 font-sans">
+      {/* Top Action Header Card */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
         <div className="flex items-center gap-3">
           <button
             onClick={() => router.push("/admin/research")}
-            className="p-2 bg-slate-900 hover:bg-slate-800 text-slate-300 rounded-xl transition-colors"
+            className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition-colors"
             title="Back to Research List"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
           <div>
-            <h1 className="text-2xl font-bold font-serif text-white">Add Research Publication</h1>
-            <p className="text-xs text-slate-400">Publish PubMed citations and medical journal papers.</p>
+            <h1 className="text-2xl font-bold font-serif text-slate-900 tracking-tight">Add Research Publication</h1>
+            <p className="text-xs text-slate-500">Publish PubMed citations and medical journal papers.</p>
           </div>
         </div>
 
@@ -72,7 +72,7 @@ export default function CreateResearchPage() {
           <button
             type="button"
             onClick={() => router.push("/admin/research")}
-            className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl font-semibold text-xs transition-colors"
+            className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-semibold text-xs transition-colors"
           >
             Cancel
           </button>
@@ -80,80 +80,80 @@ export default function CreateResearchPage() {
             type="button"
             onClick={handleSubmit}
             disabled={loading}
-            className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-semibold text-xs flex items-center gap-2 shadow-lg transition-colors disabled:opacity-50"
+            className="px-5 py-2.5 bg-indigo-800 hover:bg-indigo-900 text-white rounded-xl font-semibold text-xs flex items-center gap-2 shadow-xs transition-colors disabled:opacity-50"
           >
-            <Save className="w-4 h-4" />
+            <Save className="w-4 h-4 text-indigo-300" />
             <span>{loading ? "Publishing..." : "Publish Research"}</span>
           </button>
         </div>
       </div>
 
       {error && (
-        <div className="p-4 bg-red-950/60 border border-red-800 text-red-300 rounded-xl text-xs flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+        <div className="p-4 bg-rose-50 border border-rose-200 text-rose-800 rounded-xl text-xs flex items-center gap-2 font-semibold">
+          <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
           <span>{error}</span>
         </div>
       )}
 
-      {/* Form Card */}
-      <form onSubmit={handleSubmit} className="bg-slate-950 p-6 sm:p-8 rounded-2xl border border-slate-800 space-y-6">
+      {/* Main Light Form Card */}
+      <form onSubmit={handleSubmit} className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-6">
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-300">Research Paper Title *</label>
+          <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block">Research Paper Title *</label>
           <input
             type="text"
             required
             value={formData.title}
             onChange={(e) => setFormData({ ...formData, title: e.target.value })}
             placeholder="e.g., Gestational Diabetes and Long-Term Maternal Metabolic Risk"
-            className="w-full p-3 bg-slate-900 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 font-bold font-serif"
+            className="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white font-serif font-bold transition-all"
           />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1">Journal Name *</label>
+            <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block mb-1">Journal Name *</label>
             <input
               type="text"
               required
               value={formData.journal}
               onChange={(e) => setFormData({ ...formData, journal: e.target.value })}
               placeholder="e.g., Journal of Clinical Endocrinology"
-              className="w-full p-3 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"
             />
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1">Publication Year *</label>
+            <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block mb-1">Publication Year *</label>
             <input
               type="text"
               required
               value={formData.year}
               onChange={(e) => setFormData({ ...formData, year: e.target.value })}
               placeholder="e.g., 2024"
-              className="w-full p-3 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"
             />
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1">Authors *</label>
+            <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block mb-1">Authors *</label>
             <input
               type="text"
               required
               value={formData.authors}
               onChange={(e) => setFormData({ ...formData, authors: e.target.value })}
               placeholder="e.g., Dr. Sanjay Kalra, Dr. Bharti Kalra"
-              className="w-full p-3 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"
             />
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1">Specialty *</label>
+            <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block mb-1">Specialty *</label>
             <select
               value={formData.specialty}
               onChange={(e) => setFormData({ ...formData, specialty: e.target.value })}
-              className="w-full p-3 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 font-semibold"
+              className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white font-semibold"
             >
               <option value="Endocrinology">Endocrinology</option>
               <option value="Gynaecology & Obstetrics">Gynaecology & Obstetrics</option>
@@ -165,38 +165,38 @@ export default function CreateResearchPage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1">Tags (Comma-separated) *</label>
+            <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block mb-1">Tags (Comma-separated) *</label>
             <input
               type="text"
               required
               value={formData.tags}
               onChange={(e) => setFormData({ ...formData, tags: e.target.value })}
               placeholder="Gestational Diabetes, CME & Research"
-              className="w-full p-3 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"
             />
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1">PubMed / Full Paper Link (URL)</label>
+            <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block mb-1">PubMed / Full Paper Link (URL)</label>
             <input
               type="url"
               value={formData.link}
               onChange={(e) => setFormData({ ...formData, link: e.target.value })}
               placeholder="https://pubmed.ncbi.nlm.nih.gov/..."
-              className="w-full p-3 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"
             />
           </div>
         </div>
 
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-300">Abstract Summary *</label>
+          <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block">Abstract Summary *</label>
           <textarea
             rows={5}
             required
             value={formData.summary}
             onChange={(e) => setFormData({ ...formData, summary: e.target.value })}
             placeholder="Clinical background, methodology, and key outcome findings..."
-            className="w-full p-3 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 leading-relaxed"
+            className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white leading-relaxed"
           />
         </div>
       </form>

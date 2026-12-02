@@ -76,3 +76,24 @@ model Inquiry {
   date      String
   createdAt DateTime @default(now())
 }
+
+model DoctorBio {
+  id                String   @id @default(uuid()) @db.VarChar(36)
+  slug              String   @unique @db.VarChar(255) // "dr-sanjay-kalra", "dr-bharti-kalra"
+  name              String   @db.VarChar(255)
+  title             String   @db.VarChar(500)
+  degrees           String   @db.VarChar(500)
+  tagline           String   @db.VarChar(500)
+  photo             String   @db.VarChar(1000)
+  summary           String   @db.Text
+  experienceYears   String   @default("25+ Yrs")
+  publicationsCount String   @default("1,000+")
+  citationsCount    String   @default("15,000+")
+  booksCount        String   @default("15+")
+  qualifications    String   @db.Text
+  positions         String   @db.Text
+  concepts          String   @db.Text
+  awards            String   @db.Text
+  updatedAt         DateTime @updatedAt
+  createdAt         DateTime @default(now())
+}

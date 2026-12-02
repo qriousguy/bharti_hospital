@@ -16,8 +16,7 @@ export default function CreateVideoPage() {
     duration: "15 mins",
     speaker: "Dr. Sanjay Kalra",
     specialty: "Endocrinology",
-    tags: "Hormone Health, CME & Research",
-    date: new Date().toLocaleDateString("en-US", { month: "short", year: "numeric" }),
+    tags: "Endocrinology, CME Lecture",
   });
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -41,7 +40,7 @@ export default function CreateVideoPage() {
       if (res.ok && data.success) {
         router.push("/admin/videos");
       } else {
-        setError(data.error || "Failed to create video post.");
+        setError(data.error || "Failed to create video lecture.");
       }
     } catch {
       setError("An unexpected error occurred.");
@@ -51,20 +50,20 @@ export default function CreateVideoPage() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6 pb-12">
-      {/* Action Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-950 p-6 rounded-2xl border border-slate-800">
+    <div className="max-w-4xl mx-auto space-y-6 pb-12 font-sans">
+      {/* Top Action Header Card */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
         <div className="flex items-center gap-3">
           <button
             onClick={() => router.push("/admin/videos")}
-            className="p-2 bg-slate-900 hover:bg-slate-800 text-slate-300 rounded-xl transition-colors"
+            className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition-colors"
             title="Back to Videos List"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
           <div>
-            <h1 className="text-2xl font-bold font-serif text-white">Add New Video Lecture</h1>
-            <p className="text-xs text-slate-400">Publish a clinical talk, conference session, or CME video.</p>
+            <h1 className="text-2xl font-bold font-serif text-slate-900 tracking-tight">Add Video Lecture</h1>
+            <p className="text-xs text-slate-500">Publish YouTube video URLs or embedded clinical talks.</p>
           </div>
         </div>
 
@@ -72,7 +71,7 @@ export default function CreateVideoPage() {
           <button
             type="button"
             onClick={() => router.push("/admin/videos")}
-            className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl font-semibold text-xs transition-colors"
+            className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-semibold text-xs transition-colors"
           >
             Cancel
           </button>
@@ -80,80 +79,80 @@ export default function CreateVideoPage() {
             type="button"
             onClick={handleSubmit}
             disabled={loading}
-            className="px-5 py-2.5 bg-cyan-600 hover:bg-cyan-500 text-white rounded-xl font-semibold text-xs flex items-center gap-2 shadow-lg transition-colors disabled:opacity-50"
+            className="px-5 py-2.5 bg-cyan-800 hover:bg-cyan-900 text-white rounded-xl font-semibold text-xs flex items-center gap-2 shadow-xs transition-colors disabled:opacity-50"
           >
-            <Save className="w-4 h-4" />
-            <span>{loading ? "Publishing..." : "Publish Video"}</span>
+            <Save className="w-4 h-4 text-cyan-300" />
+            <span>{loading ? "Saving..." : "Publish Video"}</span>
           </button>
         </div>
       </div>
 
       {error && (
-        <div className="p-4 bg-red-950/60 border border-red-800 text-red-300 rounded-xl text-xs flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+        <div className="p-4 bg-rose-50 border border-rose-200 text-rose-800 rounded-xl text-xs flex items-center gap-2 font-semibold">
+          <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
           <span>{error}</span>
         </div>
       )}
 
-      {/* Form Card */}
-      <form onSubmit={handleSubmit} className="bg-slate-950 p-6 sm:p-8 rounded-2xl border border-slate-800 space-y-6">
+      {/* Main Light Form Card */}
+      <form onSubmit={handleSubmit} className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-6">
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-300">Video Title *</label>
+          <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block">Video Lecture Title *</label>
           <input
             type="text"
             required
             value={formData.title}
             onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-            placeholder="e.g., Recent Advances in Hormones & Metabolic Health"
-            className="w-full p-3 bg-slate-900 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 font-bold"
+            placeholder="e.g., Gestational Diabetes Screening and Management Guidelines"
+            className="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:bg-white font-serif font-bold transition-all"
           />
         </div>
 
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-300">Video URL (YouTube Embed or MP4 Direct Link) *</label>
+          <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block">Video URL (YouTube or Embed Link) *</label>
           <input
-            type="url"
+            type="text"
             required
             value={formData.videoUrl}
             onChange={(e) => setFormData({ ...formData, videoUrl: e.target.value })}
-            placeholder="https://www.youtube.com/embed/..."
-            className="w-full p-3 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-cyan-500"
+            placeholder="https://www.youtube.com/watch?v=... or embed URL"
+            className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:bg-white"
           />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1">Speaker *</label>
-            <select
+            <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block mb-1">Speaker *</label>
+            <input
+              type="text"
+              required
               value={formData.speaker}
               onChange={(e) => setFormData({ ...formData, speaker: e.target.value })}
-              className="w-full p-3 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 font-semibold"
-            >
-              <option value="Dr. Sanjay Kalra">Dr. Sanjay Kalra</option>
-              <option value="Dr. Bharti Kalra">Dr. Bharti Kalra</option>
-            </select>
+              placeholder="e.g., Dr. Sanjay Kalra"
+              className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:bg-white"
+            />
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1">Duration *</label>
+            <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block mb-1">Duration *</label>
             <input
               type="text"
               required
               value={formData.duration}
               onChange={(e) => setFormData({ ...formData, duration: e.target.value })}
-              placeholder="e.g., 25 mins"
-              className="w-full p-3 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-cyan-500"
+              placeholder="e.g., 18 mins"
+              className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:bg-white"
             />
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1">Specialty *</label>
+            <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block mb-1">Specialty *</label>
             <select
               value={formData.specialty}
               onChange={(e) => setFormData({ ...formData, specialty: e.target.value })}
-              className="w-full p-3 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 font-semibold"
+              className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:bg-white font-semibold"
             >
               <option value="Endocrinology">Endocrinology</option>
               <option value="Gynaecology & Obstetrics">Gynaecology & Obstetrics</option>
@@ -163,31 +162,31 @@ export default function CreateVideoPage() {
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1">Tags (Comma-separated) *</label>
+            <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block mb-1">Tags (Comma-separated) *</label>
             <input
               type="text"
               required
               value={formData.tags}
               onChange={(e) => setFormData({ ...formData, tags: e.target.value })}
-              placeholder="PCOS, Women's Health, CME"
-              className="w-full p-3 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-cyan-500"
+              placeholder="Endocrinology, CME Lecture"
+              className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:bg-white"
             />
           </div>
         </div>
 
         {/* Thumbnail Image */}
         <div className="space-y-2">
-          <label className="text-xs font-semibold text-slate-300 block">Thumbnail Image (URL or Upload)</label>
+          <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block">Thumbnail Image (URL or Direct Upload)</label>
           <div className="flex flex-col sm:flex-row gap-3 items-center">
             <input
               type="text"
               value={formData.thumbnail}
               onChange={(e) => setFormData({ ...formData, thumbnail: e.target.value })}
-              placeholder="https://images.unsplash.com/... or upload thumbnail"
-              className="flex-1 w-full p-3 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-cyan-500"
+              placeholder="https://images.unsplash.com/... or upload photo"
+              className="flex-1 w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:bg-white"
             />
-            <label className="px-4 py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-xl cursor-pointer flex items-center gap-2 shrink-0 border border-slate-700 transition-colors w-full sm:w-auto justify-center">
-              <Upload className="w-4 h-4 text-cyan-400" />
+            <label className="px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold rounded-xl cursor-pointer flex items-center gap-2 shrink-0 border border-slate-200 transition-colors w-full sm:w-auto justify-center">
+              <Upload className="w-4 h-4 text-cyan-700" />
               <span>Upload Thumbnail</span>
               <input
                 type="file"
@@ -215,7 +214,7 @@ export default function CreateVideoPage() {
           </div>
 
           {formData.thumbnail && (
-            <div className="relative w-full h-48 rounded-xl overflow-hidden bg-slate-900 border border-slate-800 mt-2">
+            <div className="relative w-full h-48 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 mt-2">
               <img src={formData.thumbnail} alt="Thumbnail Preview" className="w-full h-full object-cover" />
             </div>
           )}

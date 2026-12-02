@@ -10,6 +10,9 @@ export default function CreateBlogPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const [authorSelect, setAuthorSelect] = useState("Dr. Sanjay Kalra");
+  const [customAuthor, setCustomAuthor] = useState("");
+
   const [formData, setFormData] = useState({
     title: "",
     excerpt: "",
@@ -24,13 +27,35 @@ export default function CreateBlogPage() {
     published: true,
   });
 
+  const handleAuthorSelectChange = (val: string) => {
+    setAuthorSelect(val);
+    if (val === "Other") {
+      setFormData((prev) => ({ ...prev, author: customAuthor || "Dr. Guest Author" }));
+    } else {
+      setFormData((prev) => ({ ...prev, author: val }));
+    }
+  };
+
+  const handleCustomAuthorChange = (val: string) => {
+    setCustomAuthor(val);
+    setFormData((prev) => ({ ...prev, author: val }));
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setError(null);
 
+    const finalAuthor = authorSelect === "Other" ? customAuthor.trim() : authorSelect;
+    if (!finalAuthor) {
+      setError("Please specify the author name.");
+      setLoading(false);
+      return;
+    }
+
     const payload = {
       ...formData,
+      author: finalAuthor,
       tags: formData.tags.split(",").map((t) => t.trim()).filter(Boolean),
     };
 
@@ -55,20 +80,20 @@ export default function CreateBlogPage() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6 pb-12">
-      {/* Top Action Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-950 p-6 rounded-2xl border border-slate-800">
+    <div className="max-w-5xl mx-auto space-y-6 pb-12 font-sans">
+      {/* Top Action Header Card */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
         <div className="flex items-center gap-3">
           <button
             onClick={() => router.push("/admin/blogs")}
-            className="p-2 bg-slate-900 hover:bg-slate-800 text-slate-300 rounded-xl transition-colors"
+            className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition-colors"
             title="Back to Blogs List"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
           <div>
-            <h1 className="text-2xl font-bold font-serif text-white">Create New Clinical Blog</h1>
-            <p className="text-xs text-slate-400">Publish standard articles, external medical links, or downloadable PDF papers.</p>
+            <h1 className="text-2xl font-bold font-serif text-slate-900 tracking-tight">Create New Clinical Blog</h1>
+            <p className="text-xs text-slate-500">Publish standard articles, external medical links, or downloadable PDF papers.</p>
           </div>
         </div>
 
@@ -76,7 +101,7 @@ export default function CreateBlogPage() {
           <button
             type="button"
             onClick={() => router.push("/admin/blogs")}
-            className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl font-semibold text-xs transition-colors"
+            className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-semibold text-xs transition-colors"
           >
             Cancel
           </button>
@@ -84,53 +109,53 @@ export default function CreateBlogPage() {
             type="button"
             onClick={handleSubmit}
             disabled={loading}
-            className="px-5 py-2.5 bg-bharti-600 hover:bg-bharti-500 text-white rounded-xl font-semibold text-xs flex items-center gap-2 shadow-lg transition-colors disabled:opacity-50"
+            className="px-5 py-2.5 bg-bharti-900 hover:bg-bharti-800 text-white rounded-xl font-semibold text-xs flex items-center gap-2 shadow-xs transition-colors disabled:opacity-50"
           >
-            <Save className="w-4 h-4" />
+            <Save className="w-4 h-4 text-cyan-400" />
             <span>{loading ? "Publishing..." : "Publish Article"}</span>
           </button>
         </div>
       </div>
 
       {error && (
-        <div className="p-4 bg-red-950/60 border border-red-800 text-red-300 rounded-xl text-xs flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+        <div className="p-4 bg-rose-50 border border-rose-200 text-rose-800 rounded-xl text-xs flex items-center gap-2 font-semibold">
+          <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
           <span>{error}</span>
         </div>
       )}
 
-      {/* Main Form */}
-      <form onSubmit={handleSubmit} className="bg-slate-950 p-6 sm:p-8 rounded-2xl border border-slate-800 space-y-6">
+      {/* Main Light Form Card */}
+      <form onSubmit={handleSubmit} className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-6">
         {/* Title */}
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-300">Blog Article Title *</label>
+          <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block">Blog Article Title *</label>
           <input
             type="text"
             required
             value={formData.title}
             onChange={(e) => setFormData({ ...formData, title: e.target.value })}
             placeholder="e.g., Understanding Insulin Resistance — A Complete Guide"
-            className="w-full p-3 bg-slate-900 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:ring-2 focus:ring-bharti-500 font-serif font-bold"
+            className="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-bharti-500 focus:bg-white font-serif font-bold transition-all"
           />
         </div>
 
         {/* Link Type Selector */}
         <div className="space-y-2">
-          <label className="text-xs font-semibold text-slate-300 block">Post Type & Destination *</label>
+          <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block">Post Format & Destination *</label>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <button
               type="button"
               onClick={() => setFormData({ ...formData, linkType: "article" })}
               className={`p-4 rounded-xl border text-left flex items-start gap-3 transition-all ${
                 formData.linkType === "article"
-                  ? "bg-bharti-950/80 border-bharti-500 text-white ring-1 ring-bharti-500"
-                  : "bg-slate-900 border-slate-800 text-slate-400 hover:border-slate-700"
+                  ? "bg-bharti-50 border-bharti-400 text-bharti-950 ring-1 ring-bharti-400"
+                  : "bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100"
               }`}
             >
-              <FileText className="w-5 h-5 text-bharti-400 shrink-0 mt-0.5" />
+              <FileText className="w-5 h-5 text-bharti-700 shrink-0 mt-0.5" />
               <div>
-                <div className="font-bold text-xs">Standard Article</div>
-                <div className="text-[11px] text-slate-400 mt-0.5">Opens full reader page with rich HTML text.</div>
+                <div className="font-bold text-xs text-slate-900">Standard Article (Internal Page)</div>
+                <div className="text-[11px] text-slate-500 mt-0.5">Opens full reader page with rich text on website.</div>
               </div>
             </button>
 
@@ -139,14 +164,14 @@ export default function CreateBlogPage() {
               onClick={() => setFormData({ ...formData, linkType: "external" })}
               className={`p-4 rounded-xl border text-left flex items-start gap-3 transition-all ${
                 formData.linkType === "external"
-                  ? "bg-bharti-950/80 border-bharti-500 text-white ring-1 ring-bharti-500"
-                  : "bg-slate-900 border-slate-800 text-slate-400 hover:border-slate-700"
+                  ? "bg-cyan-50 border-cyan-400 text-cyan-950 ring-1 ring-cyan-400"
+                  : "bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100"
               }`}
             >
-              <Globe className="w-5 h-5 text-cyan-400 shrink-0 mt-0.5" />
+              <Globe className="w-5 h-5 text-cyan-700 shrink-0 mt-0.5" />
               <div>
-                <div className="font-bold text-xs">External Link</div>
-                <div className="text-[11px] text-slate-400 mt-0.5">Routes user directly to external website.</div>
+                <div className="font-bold text-xs text-slate-900">External Link (Redirect)</div>
+                <div className="text-[11px] text-slate-500 mt-0.5">Routes user directly to external journal in new tab.</div>
               </div>
             </button>
 
@@ -155,14 +180,14 @@ export default function CreateBlogPage() {
               onClick={() => setFormData({ ...formData, linkType: "pdf" })}
               className={`p-4 rounded-xl border text-left flex items-start gap-3 transition-all ${
                 formData.linkType === "pdf"
-                  ? "bg-bharti-950/80 border-bharti-500 text-white ring-1 ring-bharti-500"
-                  : "bg-slate-900 border-slate-800 text-slate-400 hover:border-slate-700"
+                  ? "bg-rose-50 border-rose-400 text-rose-950 ring-1 ring-rose-400"
+                  : "bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100"
               }`}
             >
-              <File className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
+              <File className="w-5 h-5 text-rose-700 shrink-0 mt-0.5" />
               <div>
-                <div className="font-bold text-xs">PDF Document</div>
-                <div className="text-[11px] text-slate-400 mt-0.5">Opens/downloads attached PDF paper.</div>
+                <div className="font-bold text-xs text-slate-900">PDF Attachment (View/Download)</div>
+                <div className="text-[11px] text-slate-500 mt-0.5">Opens/downloads attached PDF paper file directly.</div>
               </div>
             </button>
           </div>
@@ -170,23 +195,23 @@ export default function CreateBlogPage() {
 
         {/* Conditional External URL Field */}
         {formData.linkType === "external" && (
-          <div className="space-y-1 bg-slate-900 p-4 rounded-xl border border-slate-800">
-            <label className="text-xs font-semibold text-slate-300">External Web Address (URL) *</label>
+          <div className="space-y-1 bg-cyan-50/60 p-4 rounded-xl border border-cyan-200">
+            <label className="text-xs font-bold text-cyan-900 block">External Web Address (URL) *</label>
             <input
               type="url"
               required
               value={formData.externalUrl}
               onChange={(e) => setFormData({ ...formData, externalUrl: e.target.value })}
               placeholder="https://pubmed.ncbi.nlm.nih.gov/... or https://external-medical-journal.org/..."
-              className="w-full p-3 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-bharti-500"
+              className="w-full p-3 bg-white border border-cyan-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-500"
             />
           </div>
         )}
 
         {/* Conditional PDF Upload Field */}
         {formData.linkType === "pdf" && (
-          <div className="space-y-2 bg-slate-900 p-4 rounded-xl border border-slate-800">
-            <label className="text-xs font-semibold text-slate-300 block">PDF File Attachment *</label>
+          <div className="space-y-2 bg-rose-50/60 p-4 rounded-xl border border-rose-200">
+            <label className="text-xs font-bold text-rose-900 block">PDF File Attachment *</label>
             <div className="flex flex-col sm:flex-row gap-3 items-center">
               <input
                 type="text"
@@ -194,10 +219,10 @@ export default function CreateBlogPage() {
                 value={formData.pdfUrl}
                 onChange={(e) => setFormData({ ...formData, pdfUrl: e.target.value })}
                 placeholder="Upload PDF document or paste PDF link..."
-                className="flex-1 w-full p-3 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-bharti-500"
+                className="flex-1 w-full p-3 bg-white border border-rose-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-rose-500"
               />
-              <label className="px-4 py-3 bg-bharti-900 hover:bg-bharti-800 text-white text-xs font-semibold rounded-xl cursor-pointer flex items-center gap-2 shrink-0 border border-bharti-700 transition-colors w-full sm:w-auto justify-center">
-                <Upload className="w-4 h-4 text-cyan-300" />
+              <label className="px-4 py-3 bg-rose-700 hover:bg-rose-800 text-white text-xs font-semibold rounded-xl cursor-pointer flex items-center gap-2 shrink-0 border border-rose-800 transition-colors w-full sm:w-auto justify-center">
+                <Upload className="w-4 h-4 text-rose-200" />
                 <span>Upload PDF File</span>
                 <input
                   type="file"
@@ -228,24 +253,39 @@ export default function CreateBlogPage() {
 
         {/* Metadata Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1">Author *</label>
+          {/* Author Field with Others Custom Input Support */}
+          <div className="space-y-1">
+            <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block mb-1">Author *</label>
             <select
-              value={formData.author}
-              onChange={(e) => setFormData({ ...formData, author: e.target.value })}
-              className="w-full p-3 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-bharti-500 font-semibold"
+              value={authorSelect}
+              onChange={(e) => handleAuthorSelectChange(e.target.value)}
+              className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-bharti-500 focus:bg-white font-semibold"
             >
               <option value="Dr. Sanjay Kalra">Dr. Sanjay Kalra (Endocrinologist)</option>
               <option value="Dr. Bharti Kalra">Dr. Bharti Kalra (Gynaecologist)</option>
+              <option value="Other">Other / Visiting Doctor Name...</option>
             </select>
+
+            {authorSelect === "Other" && (
+              <div className="pt-2">
+                <input
+                  type="text"
+                  required
+                  value={customAuthor}
+                  onChange={(e) => handleCustomAuthorChange(e.target.value)}
+                  placeholder="Type Doctor / Author Full Name..."
+                  className="w-full p-3 bg-white border border-bharti-300 rounded-xl text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-bharti-500 font-semibold"
+                />
+              </div>
+            )}
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1">Specialty *</label>
+            <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block mb-1">Specialty *</label>
             <select
               value={formData.specialty}
               onChange={(e) => setFormData({ ...formData, specialty: e.target.value })}
-              className="w-full p-3 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-bharti-500 font-semibold"
+              className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-bharti-500 focus:bg-white font-semibold"
             >
               <option value="Endocrinology">Endocrinology</option>
               <option value="Gynaecology & Obstetrics">Gynaecology & Obstetrics</option>
@@ -255,31 +295,31 @@ export default function CreateBlogPage() {
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1">Tags (Comma-separated) *</label>
+            <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block mb-1">Tags (Comma-separated) *</label>
             <input
               type="text"
               required
               value={formData.tags}
               onChange={(e) => setFormData({ ...formData, tags: e.target.value })}
               placeholder="Gestational Diabetes, PCOS, Thyroid"
-              className="w-full p-3 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-bharti-500"
+              className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-bharti-500 focus:bg-white"
             />
           </div>
         </div>
 
         {/* Cover Image */}
         <div className="space-y-2">
-          <label className="text-xs font-semibold text-slate-300 block">Cover Image (URL or Direct Upload)</label>
+          <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block">Cover Image (URL or Direct Upload)</label>
           <div className="flex flex-col sm:flex-row gap-3 items-center">
             <input
               type="text"
               value={formData.coverImage}
               onChange={(e) => setFormData({ ...formData, coverImage: e.target.value })}
               placeholder="https://images.unsplash.com/... or upload image"
-              className="flex-1 w-full p-3 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-bharti-500"
+              className="flex-1 w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-bharti-500 focus:bg-white"
             />
-            <label className="px-4 py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-xl cursor-pointer flex items-center gap-2 shrink-0 border border-slate-700 transition-colors w-full sm:w-auto justify-center">
-              <Upload className="w-4 h-4 text-bharti-400" />
+            <label className="px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold rounded-xl cursor-pointer flex items-center gap-2 shrink-0 border border-slate-200 transition-colors w-full sm:w-auto justify-center">
+              <Upload className="w-4 h-4 text-bharti-700" />
               <span>Upload Cover Photo</span>
               <input
                 type="file"
@@ -307,7 +347,7 @@ export default function CreateBlogPage() {
           </div>
 
           {formData.coverImage && (
-            <div className="relative w-full h-48 rounded-xl overflow-hidden bg-slate-900 border border-slate-800 mt-2">
+            <div className="relative w-full h-48 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 mt-2">
               <img src={formData.coverImage} alt="Cover Preview" className="w-full h-full object-cover" />
             </div>
           )}
@@ -315,21 +355,21 @@ export default function CreateBlogPage() {
 
         {/* Excerpt */}
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-300">Excerpt Summary (Displayed on Blog Cards) *</label>
+          <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block">Excerpt Summary (Displayed on Cards) *</label>
           <textarea
             rows={3}
             required
             value={formData.excerpt}
             onChange={(e) => setFormData({ ...formData, excerpt: e.target.value })}
             placeholder="Brief summary explaining what the article is about..."
-            className="w-full p-3 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-bharti-500 leading-relaxed"
+            className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-bharti-500 focus:bg-white leading-relaxed"
           />
         </div>
 
         {/* Rich Text Content (Required if Standard Article) */}
         {formData.linkType === "article" && (
           <div className="space-y-2">
-            <label className="text-xs font-semibold text-slate-300 block">Full Article Content (Rich Text Editor) *</label>
+            <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block">Full Article Content (Rich Text Editor) *</label>
             <RichTextEditor
               value={formData.content}
               onChange={(val) => setFormData((prev) => ({ ...prev, content: val }))}

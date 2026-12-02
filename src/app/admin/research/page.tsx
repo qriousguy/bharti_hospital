@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Plus, Edit2, Trash2, Search, ExternalLink } from "lucide-react";
+import { Plus, Edit2, Trash2, Search, ExternalLink, FileText } from "lucide-react";
 
 export default function ResearchManagerPage() {
   const router = useRouter();
@@ -50,89 +50,105 @@ export default function ResearchManagerPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      {/* Top Header Card */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
         <div>
-          <h1 className="text-2xl font-bold font-serif text-white">Research Papers Manager</h1>
-          <p className="text-xs text-slate-400">Manage medical publications, journal citations, and research highlights.</p>
+          <h1 className="text-2xl font-bold font-serif text-slate-900 tracking-tight">
+            Research Publications Manager
+          </h1>
+          <p className="text-xs text-slate-500 mt-1">
+            Manage medical publications, PubMed journal citations, and research highlights.
+          </p>
         </div>
 
         <button
           onClick={() => router.push("/admin/research/new")}
-          className="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded-xl flex items-center gap-2 shadow-md transition-colors"
+          className="px-4 py-2.5 bg-indigo-800 hover:bg-indigo-900 text-white text-xs font-semibold rounded-xl flex items-center gap-2 shadow-xs transition-colors shrink-0"
         >
-          <Plus className="w-4 h-4" />
+          <Plus className="w-4 h-4 text-cyan-300" />
           <span>Add Research Paper</span>
         </button>
       </div>
 
       {/* Search Bar */}
-      <div className="relative max-w-md">
-        <input
-          type="text"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search research by title, journal, or authors..."
-          className="w-full pl-10 pr-4 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
-        />
-        <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
+      <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="relative max-w-md w-full">
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search research by title, journal, or authors..."
+            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all"
+          />
+          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+        </div>
+
+        <div className="text-xs text-slate-500 font-semibold">
+          Showing <span className="text-slate-900 font-bold">{filteredResearch.length}</span> papers
+        </div>
       </div>
 
       {/* Research Table */}
-      <div className="bg-slate-950 rounded-2xl border border-slate-800 overflow-hidden">
-        <table className="w-full text-left text-xs">
-          <thead className="bg-slate-900 text-slate-400 font-semibold border-b border-slate-800">
-            <tr>
-              <th className="p-4">Title & Abstract</th>
-              <th className="p-4">Journal & Year</th>
-              <th className="p-4">Authors & Specialty</th>
-              <th className="p-4 text-right">Actions</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-slate-800 text-slate-200">
-            {filteredResearch.map((paper) => (
-              <tr key={paper.id} className="hover:bg-slate-900/50 transition-colors">
-                <td className="p-4">
-                  <h4 className="font-bold text-white max-w-md font-serif text-sm">{paper.title}</h4>
-                  <p className="text-[11px] text-slate-400 max-w-md line-clamp-2 mt-1">{paper.summary}</p>
-                </td>
-                <td className="p-4 font-semibold text-slate-300">
-                  <div>{paper.journal}</div>
-                  <div className="text-[11px] text-indigo-400 font-normal">Year: {paper.year}</div>
-                </td>
-                <td className="p-4 space-y-1">
-                  <div className="text-slate-300 font-medium">{paper.authors}</div>
-                  <span className="inline-block px-2 py-0.5 bg-indigo-950 text-indigo-300 rounded text-[10px] font-bold">
-                    {paper.specialty}
-                  </span>
-                  <div className="flex flex-wrap gap-1">
-                    {Array.isArray(paper.tags) &&
-                      paper.tags.map((t: string) => (
-                        <span key={t} className="text-[10px] text-slate-400 bg-slate-800 px-1.5 py-0.5 rounded">
-                          #{t}
-                        </span>
-                      ))}
-                  </div>
-                </td>
-                <td className="p-4 text-right space-x-2">
-                  <button
-                    onClick={() => router.push(`/admin/research/${paper.id}/edit`)}
-                    className="p-1.5 text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-lg transition-colors"
-                    title="Edit Research Paper"
-                  >
-                    <Edit2 className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    onClick={() => handleDelete(paper.id)}
-                    className="p-1.5 text-red-400 hover:text-red-300 bg-red-950/40 hover:bg-red-900/60 rounded-lg transition-colors"
-                    title="Delete Research Paper"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
-                </td>
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead className="bg-slate-100/80 text-slate-600 font-bold uppercase tracking-wider border-b border-slate-200">
+              <tr>
+                <th className="p-4">Title & Abstract</th>
+                <th className="p-4">Journal & Year</th>
+                <th className="p-4">Authors & Specialty</th>
+                <th className="p-4 text-right">Actions</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody className="divide-y divide-slate-100 text-slate-800">
+              {filteredResearch.length === 0 ? (
+                <tr>
+                  <td colSpan={4} className="p-8 text-center text-slate-500 italic">
+                    No research papers found matching your search.
+                  </td>
+                </tr>
+              ) : (
+                filteredResearch.map((paper) => (
+                  <tr key={paper.id} className="hover:bg-slate-50/80 transition-colors">
+                    <td className="p-4">
+                      <h4 className="font-bold text-slate-900 max-w-md font-serif text-sm">{paper.title}</h4>
+                      <p className="text-[11px] text-slate-500 max-w-md line-clamp-2 mt-1">{paper.summary}</p>
+                    </td>
+
+                    <td className="p-4 font-bold text-slate-700">
+                      <div>{paper.journal}</div>
+                      <div className="text-[11px] text-indigo-700 font-semibold mt-0.5">Year: {paper.year}</div>
+                    </td>
+
+                    <td className="p-4 space-y-1">
+                      <div className="text-slate-800 font-semibold">{paper.authors}</div>
+                      <span className="inline-block px-2.5 py-0.5 bg-indigo-50 text-indigo-800 border border-indigo-200 rounded-md text-[10px] font-bold">
+                        {paper.specialty}
+                      </span>
+                    </td>
+
+                    <td className="p-4 text-right space-x-2">
+                      <button
+                        onClick={() => router.push(`/admin/research/${paper.id}/edit`)}
+                        className="p-2 text-slate-600 hover:text-indigo-800 bg-slate-100 hover:bg-indigo-50 rounded-xl transition-colors"
+                        title="Edit Research Paper"
+                      >
+                        <Edit2 className="w-4 h-4" />
+                      </button>
+                      <button
+                        onClick={() => handleDelete(paper.id)}
+                        className="p-2 text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 rounded-xl transition-colors"
+                        title="Delete Research Paper"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );

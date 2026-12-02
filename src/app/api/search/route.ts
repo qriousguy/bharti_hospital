@@ -1,15 +1,22 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { sanitizeSearchQuery } from "@/lib/security";
 
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
-    const query = searchParams.get("q") || "";
-    const category = searchParams.get("category") || "all"; // all, blogs, videos, research, tags
-    const tag = searchParams.get("tag") || "";
-    const specialty = searchParams.get("specialty") || "";
+    const rawQuery = searchParams.get("q") || "";
+    const rawCategory = searchParams.get("category") || "all";
+    const rawTag = searchParams.get("tag") || "";
+    const rawSpecialty = searchParams.get("specialty") || "";
 
-    const searchTerm = query.trim().toLowerCase();
+    // Sanitize input strings to prevent SQL injection & wildcard exploits
+    const searchTerm = sanitizeSearchQuery(rawQuery).toLowerCase();
+    const tag = sanitizeSearchQuery(rawTag);
+    const specialty = sanitizeSearchQuery(rawSpecialty);
+    const category = ["all", "blogs", "videos", "research", "tags"].includes(rawCategory)
+      ? rawCategory
+      : "all";
 
     // 1. Search Blogs
     const blogWhere: any = { published: true };
@@ -26,11 +33,11 @@ export async function GET(request: Request) {
       ];
     }
 
-    const blogs = category === "all" || category === "blogs"
-      ? await prisma.blog.findMany({ where: blogWhere, orderBy: { createdAt: "desc" } })
-      : [];
+    const blogs =
+      category === "all" || category === "blogs"
+        ? await prisma.blog.findMany({ where: blogWhere, orderBy: { createdAt: "desc" } })
+        : [];
 
-    // Format blogs with target URLs
     const formattedBlogs = blogs.map((b) => {
       let targetUrl = `/blogs/${b.slug}`;
       let targetType: "internal" | "external" | "pdf" = "internal";
@@ -72,9 +79,10 @@ export async function GET(request: Request) {
       ];
     }
 
-    const videos = category === "all" || category === "videos"
-      ? await prisma.video.findMany({ where: videoWhere, orderBy: { createdAt: "desc" } })
-      : [];
+    const videos =
+      category === "all" || category === "videos"
+        ? await prisma.video.findMany({ where: videoWhere, orderBy: { createdAt: "desc" } })
+        : [];
 
     const formattedVideos = videos.map((v) => ({
       id: v.id,
@@ -106,9 +114,10 @@ export async function GET(request: Request) {
       ];
     }
 
-    const research = category === "all" || category === "research"
-      ? await prisma.researchPaper.findMany({ where: researchWhere, orderBy: { createdAt: "desc" } })
-      : [];
+    const research =
+      category === "all" || category === "research"
+        ? await prisma.researchPaper.findMany({ where: researchWhere, orderBy: { createdAt: "desc" } })
+        : [];
 
     const formattedResearch = research.map((r) => ({
       id: r.id,
@@ -127,15 +136,13 @@ export async function GET(request: Request) {
     // 4. Search Tags & Specialties
     const tagWhere: any = {};
     if (searchTerm) {
-      tagWhere.OR = [
-        { name: { contains: searchTerm } },
-        { type: { contains: searchTerm } },
-      ];
+      tagWhere.OR = [{ name: { contains: searchTerm } }, { type: { contains: searchTerm } }];
     }
 
-    const tagItems = category === "all" || category === "tags"
-      ? await prisma.tagItem.findMany({ where: tagWhere, orderBy: { name: "asc" } })
-      : [];
+    const tagItems =
+      category === "all" || category === "tags"
+        ? await prisma.tagItem.findMany({ where: tagWhere, orderBy: { name: "asc" } })
+        : [];
 
     const formattedTags = tagItems.map((t) => ({
       id: t.id,
@@ -150,7 +157,11 @@ export async function GET(request: Request) {
     return NextResponse.json({
       success: true,
       query: searchTerm,
-      totalCount: formattedBlogs.length + formattedVideos.length + formattedResearch.length + formattedTags.length,
+      totalCount:
+        formattedBlogs.length +
+        formattedVideos.length +
+        formattedResearch.length +
+        formattedTags.length,
       data: {
         blogs: formattedBlogs,
         videos: formattedVideos,

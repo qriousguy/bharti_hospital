@@ -44,25 +44,30 @@ export default function TagsManagerPage() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      {/* Top Header Card */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
         <div>
-          <h1 className="text-2xl font-bold font-serif text-white">Specialties & Tags Taxonomy</h1>
-          <p className="text-xs text-slate-400">Manage global medical specialties and content filtering tags.</p>
+          <h1 className="text-2xl font-bold font-serif text-slate-900 tracking-tight">
+            Specialties & Tags Taxonomy
+          </h1>
+          <p className="text-xs text-slate-500 mt-1">
+            Manage global medical specialties and content search filter tags.
+          </p>
         </div>
 
         <button
           onClick={() => router.push("/admin/tags/new")}
-          className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-xl flex items-center gap-2 shadow-md transition-colors"
+          className="px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-xl flex items-center gap-2 shadow-xs transition-colors shrink-0"
         >
-          <Plus className="w-4 h-4" />
-          <span>Add New Specialty or Tag</span>
+          <Plus className="w-4 h-4 text-emerald-200" />
+          <span>Add Specialty or Tag</span>
         </button>
       </div>
 
       {/* Specialties List */}
-      <div className="bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-4">
-        <div className="flex items-center gap-2 text-white font-bold font-serif text-lg">
-          <Stethoscope className="w-5 h-5 text-cyan-400" />
+      <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+        <div className="flex items-center gap-2 text-slate-900 font-bold font-serif text-lg border-b border-slate-100 pb-3">
+          <Stethoscope className="w-5 h-5 text-cyan-700" />
           <h2>Medical Specialties</h2>
         </div>
 
@@ -70,16 +75,16 @@ export default function TagsManagerPage() {
           {data.specialties.map((item) => (
             <div
               key={item.id}
-              className="p-3 bg-slate-900 rounded-xl border border-slate-800 flex items-center justify-between"
+              className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between hover:border-cyan-400 transition-colors"
             >
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-cyan-400" />
-                <span className="text-xs font-bold text-white">{item.name}</span>
+              <div className="flex items-center gap-2.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-cyan-600" />
+                <span className="text-xs font-bold text-slate-800">{item.name}</span>
               </div>
 
               <button
                 onClick={() => handleDelete(item.id)}
-                className="p-1 text-slate-500 hover:text-red-400 transition-colors"
+                className="p-1 text-slate-400 hover:text-rose-600 transition-colors"
                 title="Delete specialty"
               >
                 <Trash2 className="w-3.5 h-3.5" />
@@ -90,22 +95,22 @@ export default function TagsManagerPage() {
       </div>
 
       {/* Tags List */}
-      <div className="bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-4">
-        <div className="flex items-center gap-2 text-white font-bold font-serif text-lg">
-          <Tag className="w-5 h-5 text-purple-400" />
-          <h2>Content Tags</h2>
+      <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+        <div className="flex items-center gap-2 text-slate-900 font-bold font-serif text-lg border-b border-slate-100 pb-3">
+          <Tag className="w-5 h-5 text-purple-700" />
+          <h2>Content Search Tags</h2>
         </div>
 
         <div className="flex flex-wrap gap-2">
           {data.tags.map((item) => (
             <div
               key={item.id}
-              className="px-3 py-1.5 bg-slate-900 rounded-xl border border-slate-800 flex items-center gap-2"
+              className="px-3 py-1.5 bg-slate-50 rounded-xl border border-slate-200 flex items-center gap-2 hover:border-purple-300 transition-colors"
             >
-              <span className="text-xs text-slate-300 font-medium">#{item.name}</span>
+              <span className="text-xs text-slate-800 font-semibold">#{item.name}</span>
               <button
                 onClick={() => handleDelete(item.id)}
-                className="text-slate-500 hover:text-red-400 transition-colors"
+                className="text-slate-400 hover:text-rose-600 transition-colors"
                 title="Delete tag"
               >
                 <Trash2 className="w-3 h-3" />

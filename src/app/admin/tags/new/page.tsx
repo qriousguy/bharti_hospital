@@ -41,20 +41,20 @@ export default function CreateTagPage() {
   };
 
   return (
-    <div className="max-w-2xl mx-auto space-y-6 pb-12">
-      {/* Action Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-950 p-6 rounded-2xl border border-slate-800">
+    <div className="max-w-2xl mx-auto space-y-6 pb-12 font-sans">
+      {/* Top Action Header Card */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
         <div className="flex items-center gap-3">
           <button
             onClick={() => router.push("/admin/tags")}
-            className="p-2 bg-slate-900 hover:bg-slate-800 text-slate-300 rounded-xl transition-colors"
+            className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition-colors"
             title="Back to Tags List"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
           <div>
-            <h1 className="text-2xl font-bold font-serif text-white">Create Specialty or Tag</h1>
-            <p className="text-xs text-slate-400">Add medical specialties and search tags.</p>
+            <h1 className="text-2xl font-bold font-serif text-slate-900 tracking-tight">Create Specialty or Tag</h1>
+            <p className="text-xs text-slate-500">Add medical specialties and search tags.</p>
           </div>
         </div>
 
@@ -62,7 +62,7 @@ export default function CreateTagPage() {
           <button
             type="button"
             onClick={() => router.push("/admin/tags")}
-            className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl font-semibold text-xs transition-colors"
+            className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-semibold text-xs transition-colors"
           >
             Cancel
           </button>
@@ -70,42 +70,42 @@ export default function CreateTagPage() {
             type="button"
             onClick={handleSubmit}
             disabled={loading}
-            className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-semibold text-xs flex items-center gap-2 shadow-lg transition-colors disabled:opacity-50"
+            className="px-5 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl font-semibold text-xs flex items-center gap-2 shadow-xs transition-colors disabled:opacity-50"
           >
-            <Save className="w-4 h-4" />
+            <Save className="w-4 h-4 text-emerald-200" />
             <span>{loading ? "Saving..." : "Save Item"}</span>
           </button>
         </div>
       </div>
 
       {error && (
-        <div className="p-4 bg-red-950/60 border border-red-800 text-red-300 rounded-xl text-xs flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+        <div className="p-4 bg-rose-50 border border-rose-200 text-rose-800 rounded-xl text-xs flex items-center gap-2 font-semibold">
+          <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
           <span>{error}</span>
         </div>
       )}
 
-      {/* Form Card */}
-      <form onSubmit={handleSubmit} className="bg-slate-950 p-6 sm:p-8 rounded-2xl border border-slate-800 space-y-6">
+      {/* Main Light Form Card */}
+      <form onSubmit={handleSubmit} className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-6">
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-300">Item Name *</label>
+          <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block">Item Name *</label>
           <input
             type="text"
             required
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             placeholder="e.g., Gestational Diabetes, Pediatric Endocrinology"
-            className="w-full p-3 bg-slate-900 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 font-bold"
+            className="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white font-bold transition-all"
           />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1">Taxonomy Category *</label>
+            <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block mb-1">Taxonomy Category *</label>
             <select
               value={formData.type}
               onChange={(e) => setFormData({ ...formData, type: e.target.value })}
-              className="w-full p-3 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 font-semibold"
+              className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white font-semibold"
             >
               <option value="tag">Content Tag (#hashtag)</option>
               <option value="specialty">Medical Specialty</option>
@@ -113,11 +113,11 @@ export default function CreateTagPage() {
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1">Badge Color Theme *</label>
+            <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block mb-1">Badge Color Theme *</label>
             <select
               value={formData.color}
               onChange={(e) => setFormData({ ...formData, color: e.target.value })}
-              className="w-full p-3 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 font-semibold"
+              className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white font-semibold"
             >
               <option value="sky">Sky Blue</option>
               <option value="rose">Rose Pink</option>
