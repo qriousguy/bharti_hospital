@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React from "react";
 import Link from "next/link";
-import { BookOpen, ExternalLink, Download, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { BookOpen, ExternalLink, Download, ArrowRight } from "lucide-react";
 
 interface Blog {
   id: string;
@@ -20,33 +20,13 @@ interface Blog {
 }
 
 interface BlogsSectionProps {
+  blogs?: Blog[];
   insights?: Blog[];
   editorial?: Blog[];
   authorFilter?: string | null;
 }
 
-export default function BlogsSection({ insights: initialInsights, editorial: initialEditorial, authorFilter }: BlogsSectionProps) {
-  const [blogs, setBlogs] = useState<Blog[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetchBlogs();
-  }, []);
-
-  const fetchBlogs = async () => {
-    try {
-      const res = await fetch("/api/blogs");
-      const json = await res.json();
-      if (json.success && Array.isArray(json.data)) {
-        setBlogs(json.data);
-      }
-    } catch {
-      // Fallback
-    } finally {
-      setLoading(false);
-    }
-  };
-
+export default function BlogsSection({ blogs = [], insights: initialInsights, authorFilter }: BlogsSectionProps) {
   const displayBlogs = blogs.length > 0 ? blogs : (initialInsights || []);
 
   const filteredBlogs = authorFilter

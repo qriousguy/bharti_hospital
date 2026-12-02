@@ -1,11 +1,18 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { Search, X, Tag as TagIcon, Video, BookOpen, FileText, ExternalLink } from "lucide-react";
+import React, { useState, useEffect, useMemo } from "react";
+import { Search, X, Tag as TagIcon, Video, BookOpen, FileText } from "lucide-react";
 
 interface SearchModalProps {
   isOpen: boolean;
   onClose: () => void;
+}
+
+interface SearchIndex {
+  blogs: any[];
+  videos: any[];
+  research: any[];
+  tags: { id: string; name: string; type: string; color: string }[];
 }
 
 export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
@@ -13,12 +20,9 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
   const [selectedSpecialty, setSelectedSpecialty] = useState<string | null>(null);
 
-  const [blogs, setBlogs] = useState<any[]>([]);
-  const [videos, setVideos] = useState<any[]>([]);
-  const [research, setResearch] = useState<any[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [indexData, setIndexData] = useState<SearchIndex | null>(null);
 
-  const tagsList = [
+  const defaultTagsList = [
     "Gestational Diabetes",
     "PCOS",
     "Hormone Health",
@@ -29,7 +33,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
     "Lifestyle",
   ];
 
-  const specialtiesList = [
+  const defaultSpecialtiesList = [
     "Endocrinology",
     "Gynaecology & Obstetrics",
     "Metabolic Medicine",
@@ -37,40 +41,60 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
   ];
 
   useEffect(() => {
-    if (isOpen) {
-      performSearch();
-    }
-  }, [isOpen, query, selectedTag, selectedSpecialty]);
+    if (!isOpen || indexData) return;
+    fetch("/search-index.json")
+      .then((res) => res.json())
+      .then((data: SearchIndex) => setIndexData(data))
+      .catch(() => {
+        // Graceful error handling
+      });
+  }, [isOpen, indexData]);
 
-  const performSearch = async () => {
-    setLoading(true);
-    try {
-      const params = new URLSearchParams();
-      if (query) params.set("query", query);
-      if (selectedTag) params.set("tag", selectedTag);
-      if (selectedSpecialty) params.set("specialty", selectedSpecialty);
+  const tagsList = useMemo(() => {
+    if (!indexData?.tags?.length) return defaultTagsList;
+    const fromIndex = indexData.tags
+      .filter((t: any) => (t.category || t.type) === "tag")
+      .map((t: any) => t.name);
+    return fromIndex.length > 0 ? fromIndex : defaultTagsList;
+  }, [indexData]);
 
-      const [bRes, vRes, rRes] = await Promise.all([
-        fetch(`/api/blogs?${params.toString()}`),
-        fetch(`/api/videos?${params.toString()}`),
-        fetch(`/api/research?${params.toString()}`),
-      ]);
+  const specialtiesList = useMemo(() => {
+    if (!indexData?.tags?.length) return defaultSpecialtiesList;
+    const fromIndex = indexData.tags
+      .filter((t: any) => (t.category || t.type) === "specialty")
+      .map((t: any) => t.name);
+    return fromIndex.length > 0 ? fromIndex : defaultSpecialtiesList;
+  }, [indexData]);
 
-      const [bData, vData, rData] = await Promise.all([
-        bRes.json(),
-        vRes.json(),
-        rRes.json(),
-      ]);
+  const { blogs, videos, research } = useMemo(() => {
+    if (!indexData) return { blogs: [], videos: [], research: [] };
+    const q = query.trim().toLowerCase();
+    const tagLower = selectedTag?.toLowerCase() || "";
+    const specLower = selectedSpecialty?.toLowerCase() || "";
 
-      setBlogs(bData.success ? bData.data : []);
-      setVideos(vData.success ? vData.data : []);
-      setResearch(rData.success ? rData.data : []);
-    } catch {
-      // Graceful error handling
-    } finally {
-      setLoading(false);
-    }
-  };
+    const matchesCommon = (item: any, fields: string[]) => {
+      const itemTags: string[] = Array.isArray(item.tags) ? item.tags : [];
+      if (specLower && String(item.specialty || "").toLowerCase() !== specLower) return false;
+      if (tagLower && !itemTags.some((t) => t.toLowerCase().includes(tagLower))) return false;
+      if (q) {
+        const hay = [...fields, ...itemTags].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    };
+
+    return {
+      blogs: (indexData.blogs || []).filter((b) =>
+        matchesCommon(b, [b.title, b.excerpt, b.content, b.author, b.specialty])
+      ),
+      videos: (indexData.videos || []).filter((v) =>
+        matchesCommon(v, [v.title, v.speaker, v.specialty])
+      ),
+      research: (indexData.research || []).filter((r) =>
+        matchesCommon(r, [r.title, r.journal, r.year, r.summary, r.authors, r.specialty])
+      ),
+    };
+  }, [indexData, query, selectedTag, selectedSpecialty]);
 
   const clearFilters = () => {
     setQuery("");

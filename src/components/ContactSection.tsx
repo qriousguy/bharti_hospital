@@ -18,20 +18,47 @@ export default function ContactSection() {
     setLoading(true);
     setStatusMessage(null);
 
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+    if (!accessKey) {
+      setStatusMessage({
+        type: "error",
+        text: "Contact form is not configured yet. Please call +91 92158 48555 directly.",
+      });
+      setLoading(false);
+      return;
+    }
+
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `New Inquiry from ${formData.name} — Bharti Hospital`,
+          from_name: "Bharti Hospital Website",
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          message: formData.message,
+        }),
       });
 
       const data = await res.json();
 
       if (res.ok && data.success) {
-        setStatusMessage({ type: "success", text: data.message });
+        setStatusMessage({
+          type: "success",
+          text: "Thank you for contacting Bharti Hospital. Our team will reach out shortly.",
+        });
         setFormData({ name: "", email: "", phone: "", message: "" });
       } else {
-        setStatusMessage({ type: "error", text: data.error || "Submission failed. Please check inputs." });
+        setStatusMessage({
+          type: "error",
+          text: data.message || "Submission failed. Please check inputs.",
+        });
       }
     } catch {
       setStatusMessage({ type: "error", text: "Network error. Please try again later." });

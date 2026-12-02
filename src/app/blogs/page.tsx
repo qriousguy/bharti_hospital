@@ -1,10 +1,9 @@
 import React from "react";
-import Link from "next/link";
-import { prisma } from "@/lib/prisma";
+import { getBlogs } from "@/lib/content";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BlogsArchiveClient from "@/components/BlogsArchiveClient";
-import { BookOpen, Stethoscope, Sparkles } from "lucide-react";
+import { BookOpen } from "lucide-react";
 
 export const metadata = {
   title: "Clinical Blogs & Research Insights — Bharti Hospital",
@@ -12,11 +11,8 @@ export const metadata = {
     "Explore all clinical blog posts, gestational diabetes care guides, endocrinology research papers, and patient education published by Dr. Sanjay Kalra and Dr. Bharti Kalra.",
 };
 
-export default async function BlogsArchivePage() {
-  const allBlogs = await prisma.blog.findMany({
-    where: { published: true },
-    orderBy: { createdAt: "desc" },
-  });
+export default function BlogsArchivePage() {
+  const allBlogs = getBlogs();
 
   const formattedBlogs = allBlogs.map((b) => ({
     id: b.id,
@@ -26,7 +22,7 @@ export default async function BlogsArchivePage() {
     coverImage: b.coverImage || "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=600",
     author: b.author,
     specialty: b.specialty,
-    tags: b.tags ? b.tags.split(",").map((t) => t.trim()) : [],
+    tags: b.tags,
     linkType: b.linkType || "article",
     externalUrl: b.externalUrl || "",
     pdfUrl: b.pdfUrl || "",

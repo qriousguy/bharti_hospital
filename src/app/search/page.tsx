@@ -40,6 +40,12 @@ function SearchContent() {
   const [activeSpecialty, setActiveSpecialty] = useState(initialSpecialty);
 
   const [loading, setLoading] = useState(true);
+  const [indexData, setIndexData] = useState<{
+    blogs: any[];
+    videos: any[];
+    research: any[];
+    tags: any[];
+  } | null>(null);
   const [results, setResults] = useState<{
     blogs: any[];
     videos: any[];
@@ -55,40 +61,114 @@ function SearchContent() {
   const [totalCount, setTotalCount] = useState(0);
 
   useEffect(() => {
-    setQuery(searchParams.get("q") || "");
-    setActiveCategory(searchParams.get("category") || "all");
-    setActiveTag(searchParams.get("tag") || "");
-    setActiveSpecialty(searchParams.get("specialty") || "");
-    fetchSearchResults();
-  }, [searchParams]);
+    let active = true;
+    fetch("/search-index.json")
+      .then((res) => res.json())
+      .then((data) => {
+        if (active) {
+          setIndexData(data);
+          setLoading(false);
+        }
+      })
+      .catch(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
-  const fetchSearchResults = async () => {
-    setLoading(true);
-    try {
-      const q = searchParams.get("q") || "";
-      const cat = searchParams.get("category") || "all";
-      const t = searchParams.get("tag") || "";
-      const spec = searchParams.get("specialty") || "";
+  useEffect(() => {
+    const q = (searchParams.get("q") || "").trim();
+    const cat = searchParams.get("category") || "all";
+    const t = (searchParams.get("tag") || "").trim();
+    const spec = (searchParams.get("specialty") || "").trim();
 
-      const params = new URLSearchParams();
-      if (q) params.set("q", q);
-      if (cat) params.set("category", cat);
-      if (t) params.set("tag", t);
-      if (spec) params.set("specialty", spec);
+    setQuery(q);
+    setActiveCategory(cat);
+    setActiveTag(t);
+    setActiveSpecialty(spec);
 
-      const res = await fetch(`/api/search?${params.toString()}`);
-      const json = await res.json();
+    if (!indexData) return;
 
-      if (json.success) {
-        setResults(json.data);
-        setTotalCount(json.totalCount || 0);
-      }
-    } catch {
-      // Fallback
-    } finally {
-      setLoading(false);
-    }
-  };
+    const qLower = q.toLowerCase();
+    const tagLower = t.toLowerCase();
+    const specLower = spec.toLowerCase();
+
+    const filteredBlogs = (indexData.blogs || [])
+      .filter((b: any) => {
+        const bTags: string[] = Array.isArray(b.tags) ? b.tags : [];
+        if (specLower && String(b.specialty || "").toLowerCase() !== specLower) return false;
+        if (tagLower && !bTags.some((tag) => tag.toLowerCase().includes(tagLower))) return false;
+        if (qLower) {
+          const hay = [b.title, b.excerpt, b.content, b.author, b.specialty, ...bTags]
+            .join(" ")
+            .toLowerCase();
+          if (!hay.includes(qLower)) return false;
+        }
+        return true;
+      })
+      .map((b: any) => {
+        const targetType =
+          b.linkType === "external" && b.externalUrl
+            ? "external"
+            : b.linkType === "pdf" && b.pdfUrl
+            ? "pdf"
+            : "article";
+        const targetUrl =
+          targetType === "external"
+            ? b.externalUrl
+            : targetType === "pdf"
+            ? b.pdfUrl
+            : `/blogs/${b.slug}`;
+        return { ...b, targetType, targetUrl };
+      });
+
+    const filteredVideos = (indexData.videos || [])
+      .filter((v: any) => {
+        const vTags: string[] = Array.isArray(v.tags) ? v.tags : [];
+        if (specLower && String(v.specialty || "").toLowerCase() !== specLower) return false;
+        if (tagLower && !vTags.some((tag) => tag.toLowerCase().includes(tagLower))) return false;
+        if (qLower) {
+          const hay = [v.title, v.speaker, v.specialty, ...vTags].join(" ").toLowerCase();
+          if (!hay.includes(qLower)) return false;
+        }
+        return true;
+      })
+      .map((v: any) => ({ ...v, targetUrl: v.videoUrl }));
+
+    const filteredResearch = (indexData.research || [])
+      .filter((r: any) => {
+        const rTags: string[] = Array.isArray(r.tags) ? r.tags : [];
+        if (specLower && String(r.specialty || "").toLowerCase() !== specLower) return false;
+        if (tagLower && !rTags.some((tag) => tag.toLowerCase().includes(tagLower))) return false;
+        if (qLower) {
+          const hay = [r.title, r.journal, r.year, r.summary, r.authors, r.specialty, ...rTags]
+            .join(" ")
+            .toLowerCase();
+          if (!hay.includes(qLower)) return false;
+        }
+        return true;
+      })
+      .map((r: any) => ({
+        ...r,
+        excerpt: r.summary,
+        targetUrl: r.link || "#",
+      }));
+
+    const filteredTags = (indexData.tags || []).filter((tagItem: any) => {
+      if (!qLower) return true;
+      return String(tagItem.name || "").toLowerCase().includes(qLower);
+    });
+
+    setResults({
+      blogs: filteredBlogs,
+      videos: filteredVideos,
+      research: filteredResearch,
+      tags: filteredTags,
+    });
+    setTotalCount(filteredBlogs.length + filteredVideos.length + filteredResearch.length);
+  }, [searchParams, indexData]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();

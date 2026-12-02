@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { Play, Clock, User, X, Video as VideoIcon, Tag } from "lucide-react";
+import React, { useState } from "react";
+import { Play, Clock, User, X, Video as VideoIcon } from "lucide-react";
 
 interface VideoPost {
   id: string;
@@ -15,25 +15,12 @@ interface VideoPost {
   date: string;
 }
 
-export default function TalksSection() {
-  const [videos, setVideos] = useState<VideoPost[]>([]);
+interface TalksSectionProps {
+  videos?: VideoPost[];
+}
+
+export default function TalksSection({ videos = [] }: TalksSectionProps) {
   const [activeVideo, setActiveVideo] = useState<VideoPost | null>(null);
-
-  useEffect(() => {
-    fetchVideos();
-  }, []);
-
-  const fetchVideos = async () => {
-    try {
-      const res = await fetch("/api/videos");
-      const data = await res.json();
-      if (data.success) {
-        setVideos(data.data);
-      }
-    } catch {
-      // Fallback
-    }
-  };
 
   return (
     <section id="talks" className="py-20 bg-slate-50 border-b border-slate-200/80">

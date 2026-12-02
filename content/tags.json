@@ -1,0 +1,52 @@
+{
+  "tags": [
+    {
+      "name": "Endocrinology",
+      "category": "specialty"
+    },
+    {
+      "name": "Gynaecology & Obstetrics",
+      "category": "specialty"
+    },
+    {
+      "name": "Metabolic Medicine",
+      "category": "specialty"
+    },
+    {
+      "name": "Diabetes Care",
+      "category": "specialty"
+    },
+    {
+      "name": "Gestational Diabetes",
+      "category": "tag"
+    },
+    {
+      "name": "PCOS",
+      "category": "tag"
+    },
+    {
+      "name": "Hormone Health",
+      "category": "tag"
+    },
+    {
+      "name": "Insulin Resistance",
+      "category": "tag"
+    },
+    {
+      "name": "Thyroid",
+      "category": "tag"
+    },
+    {
+      "name": "Adolescent Health",
+      "category": "tag"
+    },
+    {
+      "name": "CME & Research",
+      "category": "tag"
+    },
+    {
+      "name": "Lifestyle",
+      "category": "tag"
+    }
+  ]
+}

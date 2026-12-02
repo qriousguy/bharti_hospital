@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { Search, Share2, BookOpen, ExternalLink, X, Tag } from "lucide-react";
+import React, { useState, useMemo } from "react";
+import { Search, Share2, ExternalLink, X, Tag } from "lucide-react";
 
 interface ResearchPaper {
   id: string;
@@ -15,31 +15,42 @@ interface ResearchPaper {
   authors: string;
 }
 
-export default function ResearchSection() {
-  const [papers, setPapers] = useState<ResearchPaper[]>([]);
+interface ResearchSectionProps {
+  papers?: ResearchPaper[];
+}
+
+export default function ResearchSection({ papers: initialPapers = [] }: ResearchSectionProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
   const [selectedPaper, setSelectedPaper] = useState<ResearchPaper | null>(null);
   const [shareSuccess, setShareSuccess] = useState<string | null>(null);
 
-  useEffect(() => {
-    fetchPapers();
-  }, [searchQuery, selectedTag]);
-
-  const fetchPapers = async () => {
-    try {
-      const params = new URLSearchParams();
-      if (searchQuery) params.set("query", searchQuery);
-      if (selectedTag) params.set("tag", selectedTag);
-      const res = await fetch(`/api/research?${params.toString()}`);
-      const data = await res.json();
-      if (data.success) {
-        setPapers(data.data);
+  const papers = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return initialPapers.filter((paper) => {
+      if (selectedTag) {
+        const hasTag = paper.tags.some(
+          (t) => t.toLowerCase() === selectedTag.toLowerCase()
+        );
+        if (!hasTag) return false;
       }
-    } catch {
-      // Graceful fallback
-    }
-  };
+      if (q) {
+        const haystack = [
+          paper.title,
+          paper.journal,
+          paper.year,
+          paper.summary,
+          paper.specialty,
+          paper.authors,
+          ...paper.tags,
+        ]
+          .join(" ")
+          .toLowerCase();
+        if (!haystack.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [initialPapers, searchQuery, selectedTag]);
 
   const handleShare = (paper: ResearchPaper) => {
     navigator.clipboard.writeText(window.location.href);
