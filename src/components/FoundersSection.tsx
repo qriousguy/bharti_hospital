@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import Link from "next/link";
-import { ArrowRight, UserCheck, Stethoscope } from "lucide-react";
+import { ArrowRight, Stethoscope } from "lucide-react";
 
 interface DoctorBio {
   slug: string;
@@ -15,48 +15,33 @@ interface DoctorBio {
 }
 
 interface FoundersSectionProps {
+  doctors?: DoctorBio[];
   onFilterAuthor: (author: string) => void;
 }
 
-export default function FoundersSection({ onFilterAuthor }: FoundersSectionProps) {
-  const [sanjayBio, setSanjayBio] = useState<DoctorBio>({
-    slug: "dr-sanjay-kalra",
-    name: "Dr. Sanjay Kalra",
-    title: "Head, Department of Endocrinology",
-    degrees: "DM Endocrinology (AIIMS New Delhi) • MD Medicine (MDU)",
-    photo: "/dr_sanjay_kalra.jpg",
-    summary: "Global leader in endocrinology and diabetes care, former President of SAFES & Endocrine Society of India, and author of 1,000+ PubMed publications.",
-    tagline: "Global Pioneer in Endocrinology & Diabetes",
-  });
+const DEFAULT_SANJAY: DoctorBio = {
+  slug: "dr-sanjay-kalra",
+  name: "Dr. Sanjay Kalra",
+  title: "Head, Department of Endocrinology",
+  degrees: "DM Endocrinology (AIIMS New Delhi) • MD Medicine (MDU)",
+  photo: "/dr_sanjay_kalra.jpg",
+  summary: "Global leader in endocrinology and diabetes care, former President of SAFES & Endocrine Society of India, and author of 1,000+ PubMed publications.",
+  tagline: "Global Pioneer in Endocrinology & Diabetes",
+};
 
-  const [bhartiBio, setBhartiBio] = useState<DoctorBio>({
-    slug: "dr-bharti-kalra",
-    name: "Dr. Bharti Kalra",
-    title: "Head, Department of Obstetrics & Gynaecology",
-    degrees: "MD / DNB (Gynaecology & Obstetrics) • Maternal-Fetal Specialist",
-    photo: "/dr_bharti_kalra.jpg",
-    summary: "Pioneer in Gestational Diabetes Mellitus (GDM), high-risk pregnancy care, adolescent endocrinology, and former President of KOGS.",
-    tagline: "Pioneer in Gestational Diabetes & Women's Health",
-  });
+const DEFAULT_BHARTI: DoctorBio = {
+  slug: "dr-bharti-kalra",
+  name: "Dr. Bharti Kalra",
+  title: "Head, Department of Obstetrics & Gynaecology",
+  degrees: "MD / DNB (Gynaecology & Obstetrics) • Maternal-Fetal Specialist",
+  photo: "/dr_bharti_kalra.jpg",
+  summary: "Pioneer in Gestational Diabetes Mellitus (GDM), high-risk pregnancy care, adolescent endocrinology, and former President of KOGS.",
+  tagline: "Pioneer in Gestational Diabetes & Women's Health",
+};
 
-  useEffect(() => {
-    fetchDoctorBios();
-  }, []);
-
-  const fetchDoctorBios = async () => {
-    try {
-      const res = await fetch("/api/doctors");
-      const json = await res.json();
-      if (json.success && Array.isArray(json.data)) {
-        const sanjay = json.data.find((d: DoctorBio) => d.slug === "dr-sanjay-kalra");
-        const bharti = json.data.find((d: DoctorBio) => d.slug === "dr-bharti-kalra");
-        if (sanjay) setSanjayBio(sanjay);
-        if (bharti) setBhartiBio(bharti);
-      }
-    } catch {
-      // Fallback to initial state
-    }
-  };
+export default function FoundersSection({ doctors = [], onFilterAuthor }: FoundersSectionProps) {
+  const sanjayBio = doctors.find((d) => d.slug === "dr-sanjay-kalra") || DEFAULT_SANJAY;
+  const bhartiBio = doctors.find((d) => d.slug === "dr-bharti-kalra") || DEFAULT_BHARTI;
 
   return (
     <section id="founders" className="py-20 bg-white border-b border-slate-200 font-sans">

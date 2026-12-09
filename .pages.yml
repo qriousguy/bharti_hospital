@@ -1,0 +1,89 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: blogs
+    label: Blogs & Articles
+    type: collection
+    path: content/blogs
+    format: yaml-frontmatter
+    filename: "{fields.slug}.md"
+    view:
+      fields: [title, published, date]
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: slug, label: URL Slug, type: string, required: true }
+      - { name: date, label: Publish Date, type: date }
+      - { name: published, label: Published, type: boolean, default: true }
+      - { name: excerpt, label: Excerpt, type: text }
+      - { name: coverImage, label: Cover Image, type: image }
+      - { name: externalLink, label: External Journal Link, type: string }
+      - { name: pdfUrl, label: PDF Attachment, type: file }
+      - { name: tags, label: Tags, type: string, list: true }
+      - { name: body, label: Article Content, type: rich-text }
+
+  - name: doctors
+    label: Doctor Profiles
+    type: collection
+    path: content/doctors
+    format: json
+    filename: "{fields.slug}.json"
+    view:
+      fields: [name, designation]
+    fields:
+      - { name: name, label: Full Name, type: string, required: true }
+      - { name: slug, label: URL Slug, type: string, required: true }
+      - { name: designation, label: Designation, type: string }
+      - { name: specialty, label: Specialty, type: string }
+      - { name: photo, label: Profile Photo, type: image }
+      - { name: shortBio, label: Short Bio, type: text }
+      - { name: fullBio, label: Full Biography, type: rich-text }
+      - { name: qualifications, label: Qualifications, type: string, list: true }
+
+  - name: videos
+    label: Videos & Talks
+    type: collection
+    path: content/videos
+    format: json
+    view:
+      fields: [title, speaker, date]
+    fields:
+      - { name: title, label: Video Title, type: string, required: true }
+      - { name: url, label: Video URL, type: string, required: true }
+      - { name: thumbnail, label: Thumbnail, type: image }
+      - { name: speaker, label: Speaker, type: string }
+      - { name: specialty, label: Specialty, type: string }
+      - { name: date, label: Date, type: date }
+      - { name: tags, label: Tags, type: string, list: true }
+
+  - name: research
+    label: Research Papers
+    type: collection
+    path: content/research
+    format: json
+    view:
+      fields: [title, journal, year]
+    fields:
+      - { name: title, label: Paper Title, type: string, required: true }
+      - { name: authors, label: Authors, type: string }
+      - { name: journal, label: Journal, type: string }
+      - { name: year, label: Year, type: number }
+      - { name: link, label: Publication URL, type: string }
+      - { name: pdfUrl, label: PDF File, type: file }
+      - { name: summary, label: Summary, type: text }
+      - { name: tags, label: Tags, type: string, list: true }
+
+  - name: tags
+    label: Tags & Specialties
+    type: file
+    path: content/tags.json
+    format: json
+    fields:
+      - name: tags
+        label: Tag List
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Tag Name, type: string, required: true }
+          - { name: category, label: Category, type: string }

@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { prisma } from "@/lib/prisma";
+import { getDoctorBySlug } from "@/lib/content";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import {
@@ -26,10 +26,8 @@ export const metadata = {
     "Biography and academic profile of Dr. Bharti Kalra, DNB/MD Gynaecology & Obstetrics, pioneer in Gestational Diabetes Mellitus (GDM), maternal health care, and Founder of Bharti Hospital Karnal.",
 };
 
-export default async function DrBhartiKalraBioPage() {
-  const bioDb = await prisma.doctorBio.findUnique({
-    where: { slug: "dr-bharti-kalra" },
-  });
+export default function DrBhartiKalraBioPage() {
+  const bioDb = getDoctorBySlug("dr-bharti-kalra");
 
   const bio = {
     name: bioDb?.name || "Dr. Bharti Kalra",

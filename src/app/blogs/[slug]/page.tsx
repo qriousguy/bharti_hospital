@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { prisma } from "@/lib/prisma";
+import { getBlogBySlug, getBlogs } from "@/lib/content";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import {
@@ -12,14 +12,18 @@ import {
   Globe,
   Download,
   Stethoscope,
-  BookOpen,
-  Share2,
   CheckCircle2,
 } from "lucide-react";
 
+export function generateStaticParams() {
+  return getBlogs().map((blog) => ({
+    slug: blog.slug,
+  }));
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const blog = await prisma.blog.findUnique({ where: { slug } });
+  const blog = getBlogBySlug(slug);
   if (!blog) return { title: "Article Not Found - Bharti Hospital" };
   return {
     title: `${blog.title} — Bharti Hospital Clinical Insights`,
@@ -29,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function BlogDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const blog = await prisma.blog.findUnique({ where: { slug } });
+  const blog = getBlogBySlug(slug);
 
   if (!blog || !blog.published) {
     notFound();
@@ -50,21 +54,16 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
     ? "Senior Consultant Gynaecologist & Obstetrician"
     : "Consultant Medical Practitioner";
 
-  const tagsList = blog.tags ? blog.tags.split(",").map((t) => t.trim()) : [];
+  const tagsList = blog.tags;
 
   // Estimate read time based on word count
   const wordCount = (blog.content || blog.excerpt || "").split(/\s+/).length;
   const readTimeMinutes = Math.max(2, Math.ceil(wordCount / 200));
 
   // Fetch related articles from same specialty
-  const relatedArticles = await prisma.blog.findMany({
-    where: {
-      specialty: blog.specialty,
-      id: { not: blog.id },
-      published: true,
-    },
-    take: 3,
-  });
+  const relatedArticles = getBlogs()
+    .filter((b) => b.specialty === blog.specialty && b.id !== blog.id)
+    .slice(0, 3);
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col font-sans selection:bg-bharti-500 selection:text-white">
@@ -223,7 +222,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
               <article className="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 shadow-xs space-y-6">
                 <div
                   className="prose prose-slate prose-base max-w-none leading-relaxed text-slate-800 font-sans"
-                  dangerouslySetInnerHTML={{ __html: blog.content }}
+                  dangerouslySetInnerHTML={{ __html: blog.contentHtml }}
                 />
               </article>
             </div>

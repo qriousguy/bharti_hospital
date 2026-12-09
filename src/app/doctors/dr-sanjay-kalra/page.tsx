@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { prisma } from "@/lib/prisma";
+import { getDoctorBySlug } from "@/lib/content";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import {
@@ -25,10 +25,8 @@ export const metadata = {
     "Biography and academic profile of Dr. Sanjay Kalra, DM Endocrinology (AIIMS), pioneer in endocrinology, diabetes care, and Founder of Bharti Hospital Karnal.",
 };
 
-export default async function DrSanjayKalraBioPage() {
-  const bioDb = await prisma.doctorBio.findUnique({
-    where: { slug: "dr-sanjay-kalra" },
-  });
+export default function DrSanjayKalraBioPage() {
+  const bioDb = getDoctorBySlug("dr-sanjay-kalra");
 
   const bio = {
     name: bioDb?.name || "Dr. Sanjay Kalra",
