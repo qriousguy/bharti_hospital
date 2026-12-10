@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T13:07:23.039Z",
+  "generatedAt": "2026-12-10T06:21:11.418Z",
   "blogs": [
     {
       "id": "advances-in-metabolic-medicine-future-diabetes-care",
@@ -27,7 +27,7 @@
       "title": "Gestational Diabetes — Risks, Myths & Latest Treatments",
       "slug": "gestational-diabetes-risks-myths-latest-treatments",
       "excerpt": "Pregnancy brings hormonal changes that can affect blood sugar levels. Learn how to protect maternal and fetal health.",
-      "content": "Gestational diabetes is diagnosed during pregnancy and requires immediate care to ensure optimal outcomes for both mother and child.\n\n### Symptoms and Early Screening\nMost women experience no noticeable symptoms, making routine blood glucose screening between 24 and 28 weeks of pregnancy essential.\n\n### Comprehensive Care Protocol\nDr. Bharti Kalra provides holistic maternal care integrating nutritional planning, continuous glucose monitoring, and clinical support.",
+      "content": "Gestational diabetes is diagnosed during pregnancy and requires immediate care to ensure optimal outcomes for both mother and child.\r\n\r\n### Symptoms and Early Screening\r\nMost women experience no noticeable symptoms, making routine blood glucose screening between 24 and 28 weeks of pregnancy essential.\r\n\r\n### Comprehensive Care Protocol\r\nDr. Bharti Kalra provides holistic maternal care integrating nutritional planning, continuous glucose monitoring, and clinical support.",
       "coverImage": "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&q=80&w=800",
       "author": "Bharti Hospital",
       "specialty": "Gestational Diabetes",
@@ -48,7 +48,7 @@
       "title": "How Lifestyle Impacts Hormone Health",
       "slug": "how-lifestyle-impacts-hormone-health",
       "excerpt": "Sleep, stress, diet, and activity — each plays a powerful role in regulating essential body hormones.",
-      "content": "Hormones serve as chemical messengers that control almost all bodily processes. Sleep deprivation, chronic stress, and ultra-processed diets disrupt endocrine balance.\n\n### Strategies for Hormonal Balance\n1. Prioritize 7-8 hours of quality restorative sleep.\n2. Adopt a nutrient-dense Mediterranean-style diet.\n3. Incorporate regular resistance and aerobic training.\n4. Practice mindfulness and stress reduction techniques.",
+      "content": "Hormones serve as chemical messengers that control almost all bodily processes. Sleep deprivation, chronic stress, and ultra-processed diets disrupt endocrine balance.\r\n\r\n### Strategies for Hormonal Balance\r\n1. Prioritize 7-8 hours of quality restorative sleep.\r\n2. Adopt a nutrient-dense Mediterranean-style diet.\r\n3. Incorporate regular resistance and aerobic training.\r\n4. Practice mindfulness and stress reduction techniques.",
       "coverImage": "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&q=80&w=800",
       "author": "Bharti Hospital",
       "specialty": "Hormone Health",
@@ -86,6 +86,24 @@
       "createdAt": "2025-08-06"
     },
     {
+      "id": "test-article-from-pages-cms",
+      "title": "Test article from Pages CMS",
+      "slug": "test-article-from-pages-cms",
+      "excerpt": "Hi\nThis article is from the pages CMS",
+      "content": "Hi\r\n\r\nThis article is from the pages CMS",
+      "coverImage": "",
+      "author": "Bharti Hospital",
+      "specialty": "Clinical Insights",
+      "tags": [],
+      "linkType": "article",
+      "externalUrl": "",
+      "externalLink": "",
+      "pdfUrl": "",
+      "published": true,
+      "date": "2026-12-04",
+      "createdAt": "2026-12-04"
+    },
+    {
       "id": "understanding-hormonal-imbalance-women",
       "title": "Understanding Hormonal Imbalance in Women: Causes, Symptoms & Modern Care",
       "slug": "understanding-hormonal-imbalance-women",
@@ -111,7 +129,7 @@
       "title": "Understanding Insulin Resistance — A Complete Guide",
       "slug": "understanding-insulin-resistance-complete-guide",
       "excerpt": "Insulin resistance is more common than we think. This detailed guide explains what it means, risk factors, and evidence-based treatments.",
-      "content": "Insulin resistance occurs when cells in your muscles, fat, and liver don't respond well to insulin and can't easily take up glucose from your blood. As a result, your pancreas makes more insulin to help glucose enter your cells.\n\n### Key Causes and Risk Factors\n- Overweight or obesity\n- Physical inactivity\n- High-refined-carbohydrate diets\n- Genetic predisposition & family history\n\n### Clinical Management & Modern Care\nThrough lifestyle modification, targeted physical exercise, and medical supervision under leading endocrinologists like Dr. Sanjay Kalra, insulin resistance can be effectively reversed or managed.",
+      "content": "Insulin resistance occurs when cells in your muscles, fat, and liver don't respond well to insulin and can't easily take up glucose from your blood. As a result, your pancreas makes more insulin to help glucose enter your cells.\r\n\r\n### Key Causes and Risk Factors\r\n- Overweight or obesity\r\n- Physical inactivity\r\n- High-refined-carbohydrate diets\r\n- Genetic predisposition & family history\r\n\r\n### Clinical Management & Modern Care\r\nThrough lifestyle modification, targeted physical exercise, and medical supervision under leading endocrinologists like Dr. Sanjay Kalra, insulin resistance can be effectively reversed or managed.",
       "coverImage": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=800",
       "author": "Bharti Hospital",
       "specialty": "Insulin Resistance",
@@ -207,6 +225,18 @@
     }
   ],
   "research": [
+    {
+      "id": "2026-12-04-test-paper-from-pages-cms",
+      "title": "Test paper from pages cms",
+      "authors": "",
+      "journal": "",
+      "year": "",
+      "link": "#",
+      "pdfUrl": "",
+      "summary": "",
+      "specialty": "Clinical Research",
+      "tags": []
+    },
     {
       "id": "res_1",
       "title": "Gestational Diabetes and Long -Term Maternal Risk",

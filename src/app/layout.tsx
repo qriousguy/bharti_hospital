@@ -17,6 +17,11 @@ export const metadata: Metadata = {
     "Thyroid",
   ],
   authors: [{ name: "Bharti Hospital" }],
+  icons: {
+    icon: [{ url: "/icon.png", type: "image/png" }],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-icon.png", type: "image/png" }],
+  },
 };
 
 export default function RootLayout({
