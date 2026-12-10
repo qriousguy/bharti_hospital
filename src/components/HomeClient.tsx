@@ -14,7 +14,7 @@ import type {
   DoctorProfile,
   ResearchPaperItem,
   VideoItem,
-} from "@/lib/content";
+} from "@/lib/content-types";
 
 interface HomeClientProps {
   blogs: BlogPost[];

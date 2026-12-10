@@ -1,5 +1,6 @@
 import React from "react";
 import { getBlogs } from "@/lib/content";
+import { blogCoverImage } from "@/lib/blog-cover";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BlogsArchiveClient from "@/components/BlogsArchiveClient";
@@ -19,7 +20,7 @@ export default function BlogsArchivePage() {
     title: b.title,
     slug: b.slug,
     excerpt: b.excerpt,
-    coverImage: b.coverImage || "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=600",
+    coverImage: blogCoverImage(b.coverImage),
     author: b.author,
     specialty: b.specialty,
     tags: b.tags,

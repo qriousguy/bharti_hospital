@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Search, ExternalLink, Download, FileText, Globe, Filter, Calendar, User, Clock, ChevronRight, BookOpen } from "lucide-react";
+import { blogCoverImage } from "@/lib/blog-cover";
 
 interface BlogItem {
   id: string;
@@ -186,7 +187,7 @@ export default function BlogsArchiveClient({ initialBlogs }: { initialBlogs: Blo
                 {/* Cover Image Banner */}
                 <div className="relative aspect-[16/10] bg-slate-100 overflow-hidden border-b border-slate-100">
                   <img
-                    src={blog.coverImage}
+                    src={blogCoverImage(blog.coverImage)}
                     alt={blog.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />

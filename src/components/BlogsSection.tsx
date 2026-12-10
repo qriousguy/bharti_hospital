@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { BookOpen, ExternalLink, Download, ArrowRight } from "lucide-react";
+import { blogCoverImage } from "@/lib/blog-cover";
 
 interface Blog {
   id: string;
@@ -115,7 +116,7 @@ export default function BlogsSection({ blogs = [], insights: initialInsights, au
               <div>
                 <div className="relative aspect-[16/10] bg-slate-200 overflow-hidden border-b border-slate-200">
                   <img
-                    src={blog.coverImage}
+                    src={blogCoverImage(blog.coverImage)}
                     alt={blog.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
@@ -194,7 +195,7 @@ export default function BlogsSection({ blogs = [], insights: initialInsights, au
                 <div>
                   <div className="relative aspect-[16/10] bg-slate-200 overflow-hidden border-b border-slate-200">
                     <img
-                      src={blog.coverImage}
+                      src={blogCoverImage(blog.coverImage)}
                       alt={blog.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
