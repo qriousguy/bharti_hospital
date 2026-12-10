@@ -1,10 +1,11 @@
 {
-    "$schema": "node_modules/wrangler/config-schema.json",
-    "name": "bharti-hospital",
-    "compatibility_date": "2026-12-07",
-    "assets": {
-      "directory": "./out",
-      "not_found_handling": "404-page",
-      "html_handling": "auto-trailing-slash"
-    }
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bharti-hospital",
+  "compatibility_date": "2026-12-09",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page",
+    "html_handling": "force-trailing-slash"
+  },
+  "previews": {}
 }
