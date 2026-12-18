@@ -1,0 +1,191 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { societyRoles, selectedPublications } from '../data/drBhartiKalra';
+
+const physicianJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Physician',
+  name: 'Dr. Bharti Kalra',
+  honorificPrefix: 'Dr.',
+  jobTitle: 'Director & Consultant, Department of Obstetrics & Gynaecology',
+  medicalSpecialty: ['Obstetric', 'Gynecologic'],
+  url: 'https://bhartihospital.com/dr-bharti-kalra',
+  image: 'https://bhartihospital.com/images/dr-bharti-kalra.webp',
+  worksFor: {
+    '@type': 'MedicalClinic',
+    name: 'Bharti Hospital & BRIDE',
+    url: 'https://bhartihospital.com',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Kunjpura Rd, Saini Colony, Wazir Chand Colony, Sector 12',
+      addressLocality: 'Karnal',
+      addressRegion: 'Haryana',
+      postalCode: '132001',
+      addressCountry: 'IN',
+    },
+  },
+  sameAs: [
+    'https://hcp.medtalks.in/user/drbhartikalra',
+    'https://www.researchgate.net/profile/Bharti-Kalra',
+  ],
+};
+---
+
+<BaseLayout
+  title="Dr. Bharti Kalra, MD | Bharti Hospital"
+  description="Clinical and academic profile of Dr. Bharti Kalra, MD (Obstetrics & Gynaecology), Director & Consultant at Bharti Hospital & BRIDE, Karnal, Haryana."
+  canonicalPath="/dr-bharti-kalra"
+  jsonLd={physicianJsonLd}
+>
+  <!-- Masthead (Soft Clinical Mist) -->
+  <section class="w-full bg-[#F4F7F6] border-b border-[#E5E7EB]">
+    <div class="max-w-[1040px] mx-auto px-6 md:px-10 pt-14 pb-14 md:pt-18 md:pb-16">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start">
+        <div class="md:col-span-3">
+          <img
+            src="/images/dr-bharti-kalra.webp"
+            alt="Dr. Bharti Kalra"
+            width="240"
+            height="300"
+            loading="eager"
+            class="w-[196px] md:w-full max-w-[240px] h-auto aspect-[4/5] object-cover bg-white border border-[#DCE4E4]"
+          />
+        </div>
+        <div class="md:col-span-9">
+          <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h1 class="font-serif text-[38px] md:text-[48px] font-normal text-[#0D1117] leading-[1.12]">
+              Dr. Bharti Kalra
+            </h1>
+            <span class="font-sans text-[18px] font-medium text-[#0F5156]">
+              MD
+            </span>
+          </div>
+          <p class="mt-2 font-sans text-[16px] font-medium text-[#4B5563]">
+            Director &amp; Consultant, Department of Obstetrics &amp; Gynaecology, Bharti Hospital &amp; BRIDE, Karnal
+          </p>
+          <p class="mt-5 font-sans text-[16px] text-[#4B5563] leading-[1.7] max-w-[65ch]">
+            Dr. Bharti Kalra practises obstetrics and gynaecology at Bharti Hospital &amp; BRIDE in Karnal, Haryana, with a dedicated clinical focus on obstetric endocrinology and metabolic women's health. Working closely with the endocrinology clinic, she manages gestational diabetes mellitus, pre-conception glycaemic and thyroid optimisation, thyroid disorders in pregnancy, and glycaemic control after antenatal corticosteroid therapy.
+          </p>
+          <p class="mt-4 font-sans text-[16px] text-[#4B5563] leading-[1.7] max-w-[65ch]">
+            Beyond antenatal and maternal-fetal care, her outpatient practice addresses polycystic ovary syndrome (PCOS) across adolescence and reproductive years, perimenopausal transitions, menopausal hormone therapy decision-making, and midlife bone health.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guidelines & Society Roles (White) -->
+  <section aria-labelledby="roles-heading" class="w-full bg-white border-b border-[#E5E7EB]">
+    <div class="max-w-[1040px] mx-auto px-6 md:px-10 py-14 md:py-16">
+      <div class="w-6 h-[2px] bg-[#0F5156] mb-3.5" aria-hidden="true"></div>
+      <h2 id="roles-heading" class="font-sans text-[15px] font-semibold uppercase tracking-[0.04em] text-[#0F5156]">
+        Guidelines &amp; Society Roles
+      </h2>
+      <div class="mt-6 space-y-6">
+        {societyRoles.map((item) => (
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-8 items-baseline">
+            <div class="sm:col-span-3 font-sans text-[14px] text-[#4B5563] tabular-nums">
+              {item.period}
+            </div>
+            <div class="sm:col-span-9">
+              <p class="font-sans text-[16px] font-medium text-[#0D1117] leading-snug">
+                {item.role}, {item.organisation}
+              </p>
+              <p class="mt-1 font-sans text-[15px] text-[#4B5563] leading-[1.65] max-w-[65ch]">
+                {item.detail}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected Peer-Reviewed Publications (Soft Clinical Mist) -->
+  <section aria-labelledby="publications-heading" class="w-full bg-[#F4F7F6] border-b border-[#E5E7EB]">
+    <div class="max-w-[1040px] mx-auto px-6 md:px-10 py-14 md:py-16">
+      <div class="w-6 h-[2px] bg-[#0F5156] mb-3.5" aria-hidden="true"></div>
+      <h2 id="publications-heading" class="font-sans text-[15px] font-semibold uppercase tracking-[0.04em] text-[#0F5156]">
+        Selected Peer-Reviewed Publications
+      </h2>
+      <p class="mt-2 font-sans text-[15px] text-[#4B5563]">
+        Curated PubMed-indexed papers (2013–2024) authored at Bharti Hospital &amp; BRIDE, Karnal.
+      </p>
+
+      <ol class="mt-8 space-y-6">
+        {selectedPublications.map((pub) => (
+          <li class="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-8 items-baseline">
+            <div class="sm:col-span-2 font-sans text-[15px] font-medium text-[#4B5563] tabular-nums">
+              {pub.year}
+            </div>
+            <div class="sm:col-span-10">
+              <p class="font-sans text-[16px] text-[#0D1117] leading-[1.55]">
+                {pub.title}.
+              </p>
+              <p class="mt-1 font-sans text-[14px] text-[#4B5563] leading-[1.6]">
+                {pub.authors}. <em class="italic">{pub.journal}</em>. {pub.citation}.{' '}
+                <a
+                  href={`https://pubmed.ncbi.nlm.nih.gov/${pub.pmid}/`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[#0F5156] hover:text-[#0B3C40] underline underline-offset-4 transition-colors"
+                >
+                  PMID: {pub.pmid}
+                </a>
+                {pub.doi && (
+                  <>
+                    {' · '}
+                    <a
+                      href={`https://doi.org/${pub.doi}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-[#0F5156] hover:text-[#0B3C40] underline underline-offset-4 transition-colors"
+                    >
+                      DOI: {pub.doi}
+                    </a>
+                  </>
+                )}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- External Academic Links (White) -->
+  <section aria-label="External profiles" class="w-full bg-white">
+    <div class="max-w-[1040px] mx-auto px-6 md:px-10 py-14 md:py-16">
+      <div class="w-6 h-[2px] bg-[#0F5156] mb-3.5" aria-hidden="true"></div>
+      <h2 class="font-sans text-[15px] font-semibold uppercase tracking-[0.04em] text-[#0F5156]">
+        Academic &amp; Educator Profiles
+      </h2>
+      <div class="mt-4 flex flex-wrap gap-x-8 gap-y-3 font-sans text-[15px]">
+        <a
+          href="https://pubmed.ncbi.nlm.nih.gov/?term=Kalra+Bharti%5BAuthor%5D+AND+Karnal"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-medium text-[#0F5156] hover:text-[#0B3C40] underline underline-offset-4 transition-colors"
+        >
+          PubMed Index
+        </a>
+        <a
+          href="https://www.researchgate.net/profile/Bharti-Kalra"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-medium text-[#0F5156] hover:text-[#0B3C40] underline underline-offset-4 transition-colors"
+        >
+          ResearchGate
+        </a>
+        <a
+          href="https://hcp.medtalks.in/user/drbhartikalra"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-medium text-[#0F5156] hover:text-[#0B3C40] underline underline-offset-4 transition-colors"
+        >
+          Medtalks
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,267 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const clinicJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalClinic',
+  name: 'Bharti Hospital & BRIDE',
+  alternateName: 'Bharti Research Institute of Diabetes & Endocrinology',
+  url: 'https://bhartihospital.com',
+  description:
+    "Medical clinic and clinical research institute in Karnal, Haryana providing care in diabetes, endocrinology, obstetrics, gynaecology, and women's health.",
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Kunjpura Rd, Saini Colony, Wazir Chand Colony, Sector 12',
+    addressLocality: 'Karnal',
+    addressRegion: 'Haryana',
+    postalCode: '132001',
+    addressCountry: 'IN',
+  },
+  medicalSpecialty: ['Endocrine', 'Gynecologic', 'Obstetric'],
+  employee: [
+    {
+      '@type': 'Physician',
+      name: 'Dr. Sanjay Kalra',
+      url: 'https://drsanjaykalra.com',
+      medicalSpecialty: 'Endocrine',
+    },
+    {
+      '@type': 'Physician',
+      name: 'Dr. Bharti Kalra',
+      url: 'https://bhartihospital.com/dr-bharti-kalra',
+      medicalSpecialty: 'Obstetric',
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Bharti Hospital | Karnal, Haryana"
+  description="Dedicated medical care, clinical research, and family health in diabetes, endocrinology, obstetrics, and women's health at Bharti Hospital & BRIDE, Karnal, Haryana."
+  canonicalPath="/"
+  jsonLd={clinicJsonLd}
+>
+  <!-- Hero Band with Real Senior Consultant Portraits -->
+  <section class="w-full bg-white border-b border-[#E5E7EB]">
+    <div class="max-w-[1040px] mx-auto px-6 md:px-10 pt-12 pb-12 md:pt-18 md:pb-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <!-- Left Column: Headline & Intro -->
+        <div class="lg:col-span-7">
+          <h1 class="font-serif text-[38px] md:text-[48px] font-normal text-[#0D1117] leading-[1.12] tracking-[-0.01em]">
+            Dedicated medical care, <em class="italic text-[#0F5156]">clinical research, and family health</em> for Karnal and northern India.
+          </h1>
+          <p class="mt-6 font-sans text-[17px] text-[#4B5563] leading-[1.7] max-w-[58ch]">
+            For more than three decades, Bharti Hospital &amp; BRIDE has provided specialist outpatient care in diabetes, endocrinology, obstetrics, and women's health for families across Haryana and neighbouring regions. Our clinical practice works alongside ongoing epidemiological research, clinical trials, and medical education rooted in everyday patient needs.
+          </p>
+        </div>
+
+        <!-- Right Column: Paired Senior Consultant Portraits -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-5 sm:gap-6">
+          <article>
+            <a
+              href="https://drsanjaykalra.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block group"
+            >
+              <img
+                src="/images/dr-sanjay-kalra.webp"
+                alt="Dr. Sanjay Kalra"
+                width="200"
+                height="250"
+                loading="eager"
+                class="w-full h-auto aspect-[4/5] object-cover bg-[#F4F7F6] border border-[#DCE4E4]"
+              />
+              <h2 class="mt-3 font-serif text-[22px] font-normal text-[#0D1117] group-hover:text-[#0F5156] leading-tight transition-colors">
+                Dr. Sanjay Kalra
+              </h2>
+              <p class="mt-0.5 font-sans text-[14px] font-medium text-[#0F5156] leading-snug">
+                DM (Endocrinology)
+              </p>
+              <p class="mt-1.5 font-sans text-[14px] text-[#4B5563] group-hover:text-[#0F5156] underline underline-offset-4 transition-colors">
+                drsanjaykalra.com &rarr;
+              </p>
+            </a>
+          </article>
+
+          <article>
+            <a href="/dr-bharti-kalra" class="block group">
+              <img
+                src="/images/dr-bharti-kalra.webp"
+                alt="Dr. Bharti Kalra"
+                width="200"
+                height="250"
+                loading="eager"
+                class="w-full h-auto aspect-[4/5] object-cover bg-[#F4F7F6] border border-[#DCE4E4]"
+              />
+              <h2 class="mt-3 font-serif text-[22px] font-normal text-[#0D1117] group-hover:text-[#0F5156] leading-tight transition-colors">
+                Dr. Bharti Kalra
+              </h2>
+              <p class="mt-0.5 font-sans text-[14px] font-medium text-[#0F5156] leading-snug">
+                MD (Obstetrics &amp; Gynaecology)
+              </p>
+              <p class="mt-1.5 font-sans text-[14px] text-[#4B5563] group-hover:text-[#0F5156] underline underline-offset-4 transition-colors">
+                View full profile &rarr;
+              </p>
+            </a>
+          </article>
+        </div>
+      </div>
+
+      <!-- Institutional Markers Strip -->
+      <div class="mt-12 pt-8 border-t border-[#E5E7EB] grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div>
+          <p class="font-serif text-[28px] md:text-[32px] font-normal text-[#0F5156] leading-none">
+            30+ Years
+          </p>
+          <p class="mt-2 font-sans text-[14px] text-[#4B5563] leading-snug">
+            Specialist outpatient care in Karnal
+          </p>
+        </div>
+        <div>
+          <p class="font-serif text-[28px] md:text-[32px] font-normal text-[#0F5156] leading-none">
+            ICMR–INDIAB
+          </p>
+          <p class="mt-2 font-sans text-[14px] text-[#4B5563] leading-snug">
+            Haryana coordinating research site
+          </p>
+        </div>
+        <div>
+          <p class="font-serif text-[28px] md:text-[32px] font-normal text-[#0F5156] leading-none">
+            Phase I–IV
+          </p>
+          <p class="mt-2 font-sans text-[14px] text-[#4B5563] leading-snug">
+            Clinical trials under GCP standards
+          </p>
+        </div>
+        <div>
+          <p class="font-serif text-[28px] md:text-[32px] font-normal text-[#0F5156] leading-none">
+            Integrated
+          </p>
+          <p class="mt-2 font-sans text-[14px] text-[#4B5563] leading-snug">
+            Endocrine &amp; maternal-metabolic care
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Open Info Columns (Soft Clinical Mist) -->
+  <section aria-label="Hospital information" class="w-full bg-[#F4F7F6] border-b border-[#E5E7EB]">
+    <div class="max-w-[1040px] mx-auto px-6 md:px-10 py-14 md:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12">
+        <div>
+          <div class="w-6 h-[2px] bg-[#0F5156] mb-4" aria-hidden="true"></div>
+          <h2 class="font-sans text-[15px] font-semibold uppercase tracking-[0.04em] text-[#0F5156]">
+            Plan Your Visit
+          </h2>
+          <p class="mt-3 font-sans text-[15px] text-[#4B5563] leading-[1.65]">
+            Outpatient consultations take place at Kunjpura Road, Karnal.
+          </p>
+          <p class="mt-4">
+            <a
+              href="/contact"
+              class="group inline-flex items-center gap-1.5 font-sans text-[15px] font-medium text-[#0F5156] hover:text-[#0B3C40] underline underline-offset-4 transition-colors"
+            >
+              <span>Location &amp; directions</span>
+              <span aria-hidden="true" class="inline-block transition-transform group-hover:translate-x-1">&rarr;</span>
+            </a>
+          </p>
+        </div>
+
+        <div>
+          <div class="w-6 h-[2px] bg-[#0F5156] mb-4" aria-hidden="true"></div>
+          <h2 class="font-sans text-[15px] font-semibold uppercase tracking-[0.04em] text-[#0F5156]">
+            Patient Resources
+          </h2>
+          <p class="mt-3 font-sans text-[15px] text-[#4B5563] leading-[1.65]">
+            Structured diabetes education, antenatal metabolic guidance for gestational diabetes and thyroid care, and practical clinical information for patients and families.
+          </p>
+          <p class="mt-4">
+            <a
+              href="/departments"
+              class="group inline-flex items-center gap-1.5 font-sans text-[15px] font-medium text-[#0F5156] hover:text-[#0B3C40] underline underline-offset-4 transition-colors"
+            >
+              <span>Clinical departments</span>
+              <span aria-hidden="true" class="inline-block transition-transform group-hover:translate-x-1">&rarr;</span>
+            </a>
+          </p>
+        </div>
+
+        <div>
+          <div class="w-6 h-[2px] bg-[#0F5156] mb-4" aria-hidden="true"></div>
+          <h2 class="font-sans text-[15px] font-semibold uppercase tracking-[0.04em] text-[#0F5156]">
+            Research
+          </h2>
+          <p class="mt-3 font-sans text-[15px] text-[#4B5563] leading-[1.65]">
+            Our clinical research wing conducts Phase I–IV clinical trials, regional epidemiological studies, and continuing medical education.
+          </p>
+          <p class="mt-4">
+            <a
+              href="/research"
+              class="group inline-flex items-center gap-1.5 font-sans text-[15px] font-medium text-[#0F5156] hover:text-[#0B3C40] underline underline-offset-4 transition-colors"
+            >
+              <span>Explore research</span>
+              <span aria-hidden="true" class="inline-block transition-transform group-hover:translate-x-1">&rarr;</span>
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Specialty Columns (Pure White) -->
+  <section aria-label="Clinical specialties" class="w-full bg-white">
+    <div class="max-w-[1040px] mx-auto px-6 md:px-10 py-14 md:py-18">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-10">
+        <div>
+          <div class="w-6 h-[2px] bg-[#0F5156] mb-3.5" aria-hidden="true"></div>
+          <h2 class="font-sans text-[15px] font-semibold text-[#0F5156] leading-snug">
+            Diabetes &amp; Metabolic Care
+          </h2>
+          <ul class="mt-3 space-y-2 font-sans text-[15px] text-[#4B5563] leading-snug">
+            <li>Type 1 &amp; 2 Diabetes</li>
+            <li>Gestational Diabetes</li>
+            <li>Dietary Counselling</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="w-6 h-[2px] bg-[#0F5156] mb-3.5" aria-hidden="true"></div>
+          <h2 class="font-sans text-[15px] font-semibold text-[#0F5156] leading-snug">
+            Women's Health &amp; OB-GYN
+          </h2>
+          <ul class="mt-3 space-y-2 font-sans text-[15px] text-[#4B5563] leading-snug">
+            <li>Maternal-Fetal Care</li>
+            <li>Antenatal Care</li>
+            <li>Reproductive Endocrinology</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="w-6 h-[2px] bg-[#0F5156] mb-3.5" aria-hidden="true"></div>
+          <h2 class="font-sans text-[15px] font-semibold text-[#0F5156] leading-snug">
+            Endocrine &amp; Thyroid Clinic
+          </h2>
+          <ul class="mt-3 space-y-2 font-sans text-[15px] text-[#4B5563] leading-snug">
+            <li>Thyroid Disorders</li>
+            <li>Growth &amp; Pituitary Care</li>
+            <li>Bone Health</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="w-6 h-[2px] bg-[#0F5156] mb-3.5" aria-hidden="true"></div>
+          <h2 class="font-sans text-[15px] font-semibold text-[#0F5156] leading-snug">
+            Research &amp; Education
+          </h2>
+          <ul class="mt-3 space-y-2 font-sans text-[15px] text-[#4B5563] leading-snug">
+            <li>Patient Education</li>
+            <li>Clinical Studies</li>
+            <li>Clinician Training</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
