@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex" />
+  <title>Dr Sanjay Kalra: Global Co-author Map (PubMed)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --fg: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --accent: #f59e0b;
+      --highlight: #10b981;
+      --land: #e2e8f0;
+      --land-stroke: #cbd5e1;
+      --india-fill: #dbeafe;
+      --india-stroke: #60a5fa;
+      --grid: rgba(148,163,184,0.22);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --border: #334155;
+        --fg: #f8fafc;
+        --muted: #94a3b8;
+        --primary: #3b82f6;
+        --primary-fg: #ffffff;
+        --accent: #f59e0b;
+        --highlight: #10b981;
+        --land: #1e293b;
+        --land-stroke: #334155;
+        --india-fill: #1e3a5f;
+        --india-stroke: #3b82f6;
+        --grid: rgba(148,163,184,0.12);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1240px; margin: 0 auto; padding: 14px; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; }
+    .seg {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg button.active { background: var(--primary); color: var(--primary-fg); }
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 640px) { .kpis { grid-template-columns: repeat(4, 1fr); } }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); }
+    .kpi-val { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    @media (min-width: 1000px) {
+      .main-grid { grid-template-columns: 2fr 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .map-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .zoom-btns { display: flex; gap: 4px; flex-shrink: 0; }
+    .zoom-btns button {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      border-radius: 6px;
+      height: 28px;
+      min-width: 28px;
+      padding: 0 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #map-wrap {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      background: var(--bg);
+    }
+    @media (min-width: 640px) { #map-wrap { height: 480px; } }
+    canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+    canvas:active { cursor: grabbing; }
+    #tooltip {
+      display: none;
+      position: absolute;
+      z-index: 20;
+      pointer-events: none;
+      max-width: 240px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    }
+    .legend {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      z-index: 10;
+      background: var(--card);
+      opacity: 0.94;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 4px; vertical-align: middle; }
+
+    .sidebar { display: flex; flex-direction: column; height: 525px; }
+    .side-head { padding: 10px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+    .side-tabs { display: flex; gap: 4px; }
+    .side-tabs button {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .side-tabs button.active { background: var(--primary); color: var(--primary-fg); }
+    #search-input {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      outline: none;
+    }
+    #search-input:focus { border-color: var(--primary); }
+    #detail-panel {
+      display: none;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .detail-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .detail-title { font-size: 14px; font-weight: 700; margin: 0; }
+    .detail-stats { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
+    .close-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    #detail-people { display: flex; flex-direction: column; gap: 5px; max-height: 175px; overflow-y: auto; }
+    .person-chip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .person-chip .pname { font-weight: 600; }
+    .person-chip .pyear { font-size: 11px; color: var(--muted); }
+    .person-chip .pcount {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--bg);
+      flex-shrink: 0;
+    }
+    #side-list { flex: 1; overflow-y: auto; padding: 4px; }
+    .list-row {
+      width: 100%;
+      text-align: left;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      color: var(--fg);
+      padding: 8px 10px;
+      cursor: pointer;
+      display: block;
+    }
+    .list-row:hover, .list-row.selected { background: var(--bg); }
+    .row-top { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
+    .row-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .row-num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); flex-shrink: 0; }
+    .row-sub { font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 2px; }
+    .bar-bg { height: 5px; width: 100%; background: var(--bg); border-radius: 99px; overflow: hidden; margin-top: 5px; }
+    .bar-fill { height: 100%; border-radius: 99px; background: var(--primary); }
+    .list-row.selected .bar-fill { background: var(--accent); }
+    footer { margin-top: 12px; font-size: 11px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Global Co-author Map: Dr Sanjay Kalra</h1>
+        <p class="subtitle">PubMed export (2000–2026) · 1,023 authored papers · 3,712 unique co-authors</p>
+      </div>
+      <div class="controls">
+        <div class="seg">
+          <button id="btn-world" class="active">World (116)</button>
+          <button id="btn-india">India (55 cities)</button>
+        </div>
+        <div class="seg">
+          <button id="btn-coauthors" class="active">Co-authors</button>
+          <button id="btn-collabs">Collaborations</button>
+        </div>
+        <label class="toggle-pill">
+          <input id="chk-arcs" type="checkbox" checked />
+          <span>Arcs from Karnal</span>
+        </label>
+      </div>
+    </header>
+
+    <section class="kpis">
+      <div class="kpi">
+        <div class="kpi-label">Authored Papers</div>
+        <div class="kpi-val">1,023</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Unique Co-authors</div>
+        <div class="kpi-val">3,712</div>
+        <div class="kpi-sub">3,667 geocoded (98.8%)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Countries Reached</div>
+        <div class="kpi-val">116</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Indian Co-authors</div>
+        <div class="kpi-val">1,228</div>
+        <div class="kpi-sub">Across 55 Indian cities</div>
+      </div>
+    </section>
+
+    <section class="main-grid">
+      <div class="card">
+        <div class="map-bar">
+          <span>Drag to pan · pinch or scroll to zoom · tap any bubble to inspect</span>
+          <div class="zoom-btns">
+            <button id="zoom-in" title="Zoom in">+</button>
+            <button id="zoom-out" title="Zoom out">−</button>
+            <button id="zoom-reset" title="Reset view">Reset</button>
+          </div>
+        </div>
+        <div id="map-wrap">
+          <canvas id="map-canvas"></canvas>
+          <div id="tooltip"></div>
+          <div class="legend">
+            <span><span class="dot" style="background:var(--accent)"></span>Karnal Hub</span>
+            <span><span class="dot" style="background:var(--primary)"></span>Location (size = count)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card sidebar">
+        <div class="side-head">
+          <div class="side-tabs">
+            <button id="tab-locations" class="active">Locations</button>
+            <button id="tab-top">Top Co-authors</button>
+          </div>
+          <input id="search-input" type="search" placeholder="Search country, city, or co-author..." />
+        </div>
+        <div id="detail-panel">
+          <div class="detail-top">
+            <div>
+              <h2 id="detail-title" class="detail-title"></h2>
+              <p id="detail-stats" class="detail-stats"></p>
+            </div>
+            <button id="detail-close" class="close-btn">Close</button>
+          </div>
+          <div id="detail-people"></div>
+        </div>
+        <div id="side-list"></div>
+      </div>
+    </section>
+
+    <footer>
+      Counts reflect unique PubMed author keys (AU) across 1,023 authored papers (excluding 427 Endotext editor-only records). Affiliations are geocoded from PubMed AD fields; 45 co-authors had no country-identifiable affiliation.
+    </footer>
+  </div>
+
+  <script>
+    const DATA = {"summary":{"papers":1023,"coauthors":3712,"mapped_coauthors":3667,"countries":116,"indian_coauthors":1228,"indian_cities":55,"year_min":"2000","year_max":"2026"},"countries":[["India",20.59,78.96,1228,4183,[["Kapoor, Nitin",246,"2000-2026"],["Unnikrishnan, A G",92,"2000-2026"],["Bhattacharya, Saptarshi",89,"2017-2026"],["Sahay, Rakesh",85,"2000-2026"],["Gupta, Yashdeep",84,"2013-2025"],["Verma, Madhur",74,"2019-2026"]]],["United States",39.83,-98.58,342,480,[["Rizvi, Ali A",9,"2022-2024"],["Toth, Peter P",9,"2022-2024"],["Goyal, Alpesh",5,"2011-2026"],["Hirsch, Laurence J",5,"2016-2018"],["Karam, Sabine",4,"2025-2026"],["Al Zoubi, Mohammad Ahmmad Mahmoud",3,"2026"]]],["Iran",32.43,53.69,157,225,[["Sahebkar, Amirhossein",9,"2022-2026"],["Bashiri, Azadeh",3,"2026"],["Bastan, Mohammad-Mahdi",3,"2026"],["Ghafoury, Roya",3,"2026"],["Ghamkhar, Arin",3,"2026"],["Golmohammadi, Melika",3,"2026"]]],["Saudi Arabia",23.89,45.08,132,196,[["Esht, Vandana",6,"2023-2026"],["Khan, Azad",4,"2016-2026"],["Alkubati, Sameer Abdulmalik",3,"2026"],["Bashir, Shahid",3,"2026"],["Jamal, Armaan",3,"2026"],["Khan, Mohammad Idreesh",3,"2026"]]],["United Kingdom",55.38,-3.44,123,177,[["Lessan, Nader",9,"2022-2024"],["Kalhan, Atul",6,"2020-2024"],["Arias de la Torre, Jorge",3,"2026"],["Pardhan, Shahina",3,"2026"],["Shan, Dan",3,"2026"],["Tabche, Celine",3,"2026"]]],["Pakistan",30.38,69.35,110,189,[["Raza, Syed Abbas",20,"2011-2026"],["Jawad, Fatema",20,"2012-2026"],["Kumar, Pradeep",6,"2017-2026"],["Aamir, Azizul Hasan",4,"2015-2024"],["Sheikh, Aisha",3,"2021-2026"],["Ahmed, Ali",3,"2026"]]],["United Arab Emirates",23.42,53.85,86,144,[["Chaudhary, Sandeep",10,"2017-2020"],["Banerjee, Yajnavalka",9,"2022-2024"],["Anthuvan, Thamburaj",5,"2025-2026"],["Al Mahmeed, Wael",5,"2022-2024"],["Mahmeed, Wael Al",4,"2022-2023"],["Deeb, Asma",4,"2018-2022"]]],["Italy",41.87,12.57,84,142,[["Ceriello, Antonio",11,"2018-2024"],["Galia, Massimo",9,"2022-2024"],["Firenze, Alberto",7,"2022-2024"],["Cicero, Arrigo Francesco Giuseppe",3,"2026"],["Cosma, Claudia",3,"2026"],["Fogacci, Federica",3,"2026"]]],["China",35.86,104.2,84,120,[["Liu, Yubo",3,"2026"],["Yang, Hanwen",3,"2026"],["Zhang, Zhichang",3,"2026"],["Weng, J",3,"2013-2016"],["Yamamoto, N",3,"2013-2016"],["Morgan, Anthony Kwame",2,"2026"]]],["Australia",-25.27,133.78,78,108,[["Kilov, Gary",4,"2018-2024"],["Anyasodor, Anayochukwu Edward",3,"2026"],["Asiamah-Asare, Bernard Kwadwo Yeboah",3,"2026"],["Schlaich, Markus P",3,"2026"],["Shaw, Jonathan E",3,"2019-2023"],["Wonde, Tewodros Eshete",2,"2026"]]],["Nigeria",9.08,8.68,78,116,[["Uloko, Andrew",4,"2019-2020"],["Abiodun, Olumide",3,"2026"],["Adesina, Miracle Ayomikun",3,"2026"],["Ali, Mohammed Usman",3,"2026"],["Fagbamigbe, Adeniyi Francis",3,"2026"],["Ibitoye, Segun Emmanuel",3,"2026"]]],["Ethiopia",9.15,40.49,72,90,[["Getacher, Lemma",3,"2026"],["Yismaw, Yazachew Engida",3,"2026"],["Abdela, Abdurezak Ahmed",3,"2019"],["Derseh, Hunegnaw Almaw",2,"2026"],["Malkamu, Birhanemaskal",2,"2026"],["Meto, Tesfahun Mekene",2,"2026"]]],["Bangladesh",23.68,90.36,59,131,[["Selim, Shahjada",11,"2019-2026"],["Latif, Zafar Ahmed",11,"2016-2018"],["Afsana, Faria",9,"2019-2026"],["Pathan, Faruque",9,"2011-2023"],["Kamrul-Hasan, A B M",8,"2024-2026"],["Pathan, Md Faruque",8,"2015-2019"]]],["Egypt",26.82,30.8,53,76,[["Orabi, Abbas",6,"2018-2020"],["Eltahawy, Abdelgawad Salah",3,"2026"],["Darwish, Rasha",3,"2025-2026"],["Rahim, Aly Ahmed Abdul",3,"2019-2020"],["Ibrahim, Fatma Magdi",2,"2026"],["Elmeligy, Omar Abdelsadek Abdou",2,"2026"]]],["Jordan",30.59,36.24,50,66,[["Al-Marwani, Sabah",3,"2026"],["Gharaibeh, Lobna",3,"2026"],["Zawiah, Mohammed",3,"2026"],["Aalruz, Hasan",2,"2026"],["Albashtawy, Mohammed",2,"2026"],["Altaany, Zaid",2,"2026"]]],["Indonesia",-0.79,113.92,49,73,[["Eliana, Fatimah",6,"2018-2020"],["Suastika, Ketut",5,"2019-2025"],["Permana, H",3,"2020"],["Soegondo, S",3,"2013-2016"],["Ramadhan, Kadar",2,"2026"],["Iqhrammullah, Muhammad",2,"2026"]]],["Vietnam",14.06,108.28,38,49,[["Le, Thoa",3,"2017-2026"],["Hosseinzadeh, Mehdi",2,"2026"],["Nguyen, Cuong Tat",2,"2026"],["Tran Minh Duc, Nguyen",2,"2026"],["Do, Thanh Chi",2,"2026"],["Nguyen, Nghia Phu",2,"2026"]]],["Canada",56.13,-106.35,36,46,[["Kovacs Burns, Katharina",3,"2015-2016"],["Agyemang-Duah, Williams",2,"2026"],["Kunutsor, Setor K",2,"2026"],["Su, Chen-Yang",2,"2026"],["Jeet, Gursimer",2,"2026"],["Berard, Lori",2,"2020-2025"]]],["Sri Lanka",7.87,80.77,35,88,[["Somasundaram, Noel",21,"2011-2026"],["Katulanda, Prasad",6,"2011-2021"],["Kahandawa, S",5,"2019-2020"],["Sumanathilaka, Manilka",5,"2019-2020"],["Sumanatilleke, Manilka",4,"2017-2026"],["Muthukuda, Dimuthu",4,"2019-2025"]]],["Kazakhstan",48.02,66.92,34,50,[["Akanov, Zhanay",5,"2017-2022"],["Akanov, Zhanay A",3,"2018"],["Almazan, Joseph Uy",2,"2026"],["Shamsutdinova, Alfiya",2,"2026"],["Davletov, Dimash",2,"2026"],["Fazylov, Timur",2,"2026"]]],["Brazil",-14.24,-51.93,32,56,[["Lotufo, Paulo",9,"2022-2024"],["Santos, Raul D",9,"2022-2024"],["Cembranel, Francieli",2,"2026"],["Baltatu, Ovidiu Constantin",2,"2026"],["Campos, Luciana Aparecida",2,"2026"],["Dourado, Paulo Magno Martins",2,"2026"]]],["Malaysia",4.21,101.98,29,43,[["Chen, Hana",3,"2026"],["Bashir, Muhammad Irfan",2,"2026"],["Htay, Mila Nu Nu",2,"2026"],["Lee, Hoi Leong",2,"2026"],["Shaharudin, Shazlin",2,"2026"],["Aljunid, Syed Mohamed",2,"2026"]]],["Iraq",33.22,43.68,27,35,[["Mahmood, Nozad Hussein",3,"2026"],["Galali, Yaseen",2,"2026"],["Ahmed, Gasha Salih",2,"2026"],["Al-Ashwal, Fahmi Y",2,"2026"],["Aziz, Sadat Abdulla",2,"2026"],["Rahim, Hawbash Mohammed-Amin",2,"2026"]]],["Oman",21.47,55.98,26,63,[["Al-Rasadi, Khalid",9,"2022-2024"],["Al-Alawi, Kamila",9,"2022-2024"],["Singh, Siddharth",8,"2019-2026"],["Shaikh, Khalid",8,"2018-2020"],["Gilani, Syed Abdullah",3,"2026"],["Naureen, Zakira",2,"2026"]]],["Nepal",28.39,84.12,25,70,[["Shrestha, Dina",28,"2011-2026"],["Shrestha, P K",5,"2018-2020"],["Maskey, Robin",4,"2018-2026"],["Giri, Mimi",4,"2017-2021"],["Bhattarai, Jyoti",4,"2015-2021"],["Shreshtha, Dina",3,"2019-2026"]]],["Singapore",1.35,103.82,24,41,[["Goh, Su-Yen",9,"2022-2024"],["Gardner, Daphne",3,"2021-2026"],["Cao, Yu",2,"2026"],["Chong, Bryan",2,"2026"],["Kua, Chong-Han",2,"2026"],["Bajpai, Shailendra",2,"2023-2026"]]],["South Korea",35.91,127.77,24,37,[["Lee, Seung Won",3,"2026"],["Myung, Woojae",3,"2026"],["Yon, Dong Keon",3,"2026"],["Choi, Dong-Woo",2,"2026"],["Kim, Jinho",2,"2026"],["Jeong, Seogsong",2,"2026"]]],["Qatar",25.35,51.18,23,37,[["Al-Ani, Ahmed",5,"2019-2020"],["Alhalaiqa, Fadwa Naji",3,"2026"],["Abukhadijah, Hana J",2,"2026"],["Mohammed, Mustapha",2,"2026"],["Abushanab, Dina",2,"2026"],["Al-Dewik, Nader",2,"2026"]]],["Turkey",38.96,35.24,21,39,[["Cesur, Mustafa",9,"2022-2024"],["Ozsahin, Ilker",3,"2026"],["Aydin, Hasan",3,"2020"],["Bodur, Mahmut",2,"2026"],["Ashraf, Tahira",2,"2026"],["Hanif, Asif",2,"2026"]]],["South Africa",-30.56,22.94,20,39,[["Ruder, Sundeep",10,"2018-2020"],["Coetzee, Ankia",6,"2019-2026"],["Ntsekhe, Mpiko",2,"2026"],["Podgorski, Gracjan",2,"2021"],["Govender, Sedeshan",2,"2021"],["Motala, Ayesha A",2,"2019"]]],["Portugal",39.4,-8.22,20,28,[["Cruz-Martins, Natália",3,"2026"],["Agostinis Sobrinho, César",2,"2026"],["Ayala, Camila Ospina",2,"2026"],["Mattiello, Rita",2,"2026"],["Bohn, Lucimere",2,"2026"],["Dias da Silva, Diana",2,"2026"]]],["Romania",45.94,24.97,18,39,[["Rizzo, Manfredi",9,"2022-2024"],["Stoian, Anca Pantea",8,"2022-2026"],["Tampa, Mircea",2,"2026"],["Hostiuc, Mihaela",2,"2026"],["Oancea, Bogdan",2,"2026"],["Pantea Stoian, Anca",2,"2024"]]],["Ghana",7.95,-1.02,17,28,[["Lamptey, Roberta",7,"2018-2021"],["Agordoh, Percival Delali",3,"2026"],["Aboagye, Richard Gyan",2,"2026"],["Kootin-Sanwu, Cecilia",2,"2021"],["Nkansah, Diana A",2,"2021"],["Agordoh, Salome Wumpini",1,"2026"]]],["Mexico",23.63,-102.55,17,24,[["Mehta, Roopa",4,"2018-2026"],["Delgado-Enciso, Ivan",2,"2026"],["Cervera, Antonio",2,"2018"],["Saldana, Joel Rodriquez",2,"2018"],["Espinosa López, Cutberto",2,"2017-2018"],["Balmori-de-la-Miyar, Jose",1,"2026"]]],["Japan",36.2,138.25,17,30,[["Watada, Hirotaka",4,"2013-2025"],["Bhaskar, Sonu",3,"2026"],["Yano, Yuichiro",3,"2026"],["Yonemoto, Naohiro",3,"2026"],["Hiraike, Yuta",2,"2026"],["Iwagami, Masao",2,"2026"]]],["Germany",51.17,10.45,17,28,[["Fischer, Florian",3,"2026"],["Llanaj, Erand",3,"2026"],["Sakshaug, Joseph W",3,"2026"],["Schnell, O",3,"2013-2016"],["Busch, Felix",2,"2026"],["Leivaditis, Vasileios",2,"2026"]]],["Thailand",15.87,100.99,16,21,[["Romadlon, Debby Syahru",3,"2026"],["Rehman, Ateeq",2,"2026"],["Porntaveetus, Thantrira",2,"2026"],["Deerochanawong, Chaicharn",2,"2017-2018"],["Alinejad Rokny, Hamid",1,"2026"],["Din, Sadia",1,"2026"]]],["Poland",51.92,19.15,15,35,[["Banach, Maciej",10,"2022-2026"],["Czupryniak, Leszek",4,"2018-2019"],["Grzeszczak, W",3,"2013-2016"],["Jozwiak, Jacek Jerzy",2,"2026"],["Kurpas, Donata",2,"2026"],["Ordak, Michal",2,"2026"]]],["Greece",39.07,21.82,15,29,[["Papanas, Nikolaos",9,"2022-2024"],["Karakasis, Paschalis",3,"2026"],["Mavrovounis, Georgios",2,"2026"],["Patoulias, Dimitrios",2,"2026"],["Spartalis, Michael",2,"2026"],["Stachteas, Panagiotis",2,"2026"]]],["Spain",40.46,-3.75,15,21,[["Cos, Xavier",3,"2017-2018"],["Tabarés-Seisdedos, Rafael",2,"2026"],["Fernandez-Jimenez, Rodrigo",2,"2026"],["Ortiz, Alberto",2,"2026"],["Padron-Monedero, Alicia",2,"2026"],["Ayuso-Mateos, Jose L",1,"2026"]]],["Myanmar",21.91,95.96,11,29,[["Aye, Than Than",11,"2017-2026"],["Latt, Tint Swe",8,"2011-2026"],["SweLatt, Tint",2,"2018"],["Ko, Ko",1,"2026"],["Than, Khin Saw",1,"2026"],["Myint, Thein",1,"2026"]]],["Sweden",60.13,18.64,11,24,[["Cosentino, Francesco",9,"2022-2024"],["Bizzozero-Peroni, Bruno",3,"2026"],["Larsson, Anders Olof",2,"2026"],["Lindholm, Daniel",2,"2026"],["Frid, Anders",2,"2018"],["Ärnlöv, Johan",1,"2026"]]],["Hungary",47.16,19.5,10,20,[["Kempler, Peter",9,"2022-2024"],["Joo, Tamas",2,"2026"],["Saeed, Umar",2,"2026"],["Piracha, Zahra Zahid",1,"2026"],["Gajdács, Márió",1,"2026"],["Lantos, Tamás",1,"2026"]]],["Ireland",53.14,-7.69,10,16,[["Skovlund, Søren E",4,"2012-2016"],["Luo, Pincheng",3,"2026"],["Lian, Yanxue",2,"2026"],["Dumbili, Emeka W",1,"2026"],["Niranjan, Vikram",1,"2026"],["Vanneste, Sven",1,"2026"]]],["Russia",61.52,105.32,10,15,[["Beeraka, Narasimha M",3,"2026"],["Plotnikov, Evgenii",2,"2026"],["Vlassov, Vasiliy",2,"2026"],["Vikulova, Olga",2,"2019"],["Parve, Swapnil",1,"2026"],["Starodubova, Antonina",1,"2026"]]],["Philippines",12.88,121.77,10,16,[["Jimeno, Cecilia",3,"2017-2021"],["Tan, Rima",3,"2018-2021"],["Matawaran, Bien J",2,"2018"],["Panelo, Araceli",2,"2018"],["Medina, John Robert Carabeo",1,"2026"],["Apostol, Geminn Louis Carace",1,"2026"]]],["Bahrain",26.07,50.56,9,28,[["Verma, Komal",13,"2013-2025"],["Jahrami, Haitham",3,"2026"],["Hussein, W",3,"2020"],["Sridharan, Kannan",2,"2024-2026"],["Vaithinathan, Asokan Govindaraj",2,"2026"],["Hussain, Wiam",2,"2019"]]],["Maldives",3.2,73.22,9,27,[["Latheef, Ali",9,"2000-2024"],["Murad, Moosa",8,"2019-2026"],["Shaheed, A",3,"2020"],["Moosa, Muaz",2,"2019"],["Lateef, Ali",1,"2026"],["Rahman, Haikal A",1,"2026"]]],["Kenya",-0.02,37.91,9,12,[["Acharya, Kirtida",2,"2018-2021"],["Mohamed, Gaman Ali",2,"2020-2021"],["Ngugi, Nancy",2,"2018-2019"],["Mohamed, Mohamed Maalim",1,"2026"],["Amugsi, Dickson A",1,"2026"],["Nabiswa, Hilda",1,"2023"]]],["Colombia",4.57,-74.3,9,9,[["Botero-Carvajal, Alejandro",1,"2026"],["Gutiérrez, Bruno",1,"2026"],["Alvis-Guzman, Nelson",1,"2026"],["Carvajal, Alejandro Botero",1,"2026"],["Buendia Rodriguez, Jefferson Antonio",1,"2026"],["Bejarano Ramirez, Diana Fernanda",1,"2026"]]],["Rwanda",-1.94,29.87,8,10,[["Bavuma, Charlotte",3,"2019"],["Muvunyi, Claude Mambo",1,"2026"],["Uwishema, Olivier",1,"2026"],["Munganyinka, Charlotte Bavuma",1,"2026"],["Bavuma, Charlotte M",1,"2019"],["Karigire, Claudine",1,"2019"]]],["Taiwan",23.7,120.96,8,13,[["Sheu, W H H",3,"2013-2016"],["Li, Ming-Chieh",2,"2026"],["Samodra, Yoseph Leonardo",2,"2026"],["Chiang, Chern-En",2,"2019"],["Chang, Yu",1,"2026"],["Melisa, Septi",1,"2026"]]],["Belgium",50.5,4.47,7,14,[["Strauss, Kenneth W",5,"2016-2018"],["Schuermans, Art",2,"2026"],["Van den Eynde, Jef",2,"2026"],["Wens, Johan",2,"2015-2016"],["Shi, Hui-Zhong",1,"2026"],["Mathieu, Chantal",1,"2023"]]],["Ecuador",-1.83,-78.18,7,9,[["López-Gil, José Francisco",3,"2026"],["Leon-Rojas, Jose E",1,"2026"],["Izquierdo-Condoy, Juan S",1,"2026"],["López-Cortés, Andrés",1,"2026"],["Rad, Javad Sharifi",1,"2026"],["Izquierdo-Condoy, Juan S S",1,"2026"]]],["Algeria",28.03,1.66,7,12,[["Malek, Rachid",3,"2016-2018"],["Abdoun, Meriem",2,"2026"],["Bouaoud, Souad",2,"2026"],["Ouyahia, Amel",2,"2026"],["Boudalia, Sofiane",1,"2026"],["Boudiba, Aissa",1,"2018"]]],["Finland",61.92,25.75,7,10,[["Lajunen, Timo",2,"2026"],["Kytö, Ville",2,"2026"],["Vasankari, Tommi Juhani",2,"2026"],["Lallukka, Tea",1,"2026"],["Ojo, Oluwafemi Adeleke",1,"2026"],["Shiri, Rahman",1,"2026"]]],["France",46.23,2.21,7,7,[["Alla, François",1,"2026"],["Jonas, Jost B",1,"2026"],["Kesse-Guyot, Emmanuelle",1,"2026"],["Touvier, Mathilde",1,"2026"],["Brulle-Wohlhueter, Claire",1,"2020"],["Velayoudom, Fritz-Line",1,"2019"]]],["Mauritius",-20.35,57.55,7,7,[["Moudgil, Khayati",1,"2026"],["Chintaram, Payal Buckoreelall",1,"2026"],["Rai Mahadeb, Yovan Parikshat",1,"2022"],["Mahadeb, Yovan",1,"2022"],["Ramracheya, Iswaraj",1,"2021"],["Beebeejaun, Mehjabeen",1,"2020"]]],["Cameroon",7.37,12.35,6,10,[["Mbanya, Jean Claude",4,"2018-2026"],["Sobngwi, Eugene",2,"2018-2022"],["Touko, Arole Darwin",1,"2026"],["Mba, Camille M",1,"2026"],["Bonny, Aime",1,"2026"],["Sobgnwi, Eugene",1,"2019"]]],["Palestine",31.95,35.23,6,11,[["Al-Jabi, Samah W",3,"2026"],["Zyoud, Sa'ed H",3,"2026"],["Zyoud, Ahed H",2,"2026"],["Alshawish, Eman",1,"2026"],["Aldabbour, Belal",1,"2026"],["Ayed, Ahmad",1,"2026"]]],["Cambodia",12.57,104.99,6,12,[["Khun, Touch",3,"2017-2018"],["Selvaraj, Siddharthan",2,"2026"],["Vanny, Koy",2,"2019"],["Phanvarine, Menh",2,"2018"],["Sutta, Sun",2,"2018"],["Satha, Sum",1,"2017"]]],["Sudan",12.86,30.22,6,9,[["Hassan, Ibrahim Nagmeldin",2,"2026"],["Mohamed, Nouh Saad",2,"2026"],["Siddig, Emmanuel Edwar",2,"2026"],["Ahmed, Hussien Mohamed",1,"2026"],["Mohamed Ahmed, Khabab Abbasher Hussien",1,"2026"],["Taha Osman Ali, Eman",1,"2026"]]],["Denmark",56.26,9.5,6,6,[["Svensson, Jannet",1,"2026"],["Ghith, Nermin Mahmoud Mohammed",1,"2026"],["Ghith, Nermin",1,"2026"],["Schnecke, Volker",1,"2024"],["Lauritzen, T",1,"2017"],["Mullan-Jensen, Christine B",1,"2015"]]],["Afghanistan",33.94,67.71,5,14,[["Naseri, Mohammad Wali",10,"2018-2026"],["Stanikzai, Muhammad Haroon",1,"2026"],["Baheer, Mohammed Daud",1,"2024"],["Naseri, Wali",1,"2022"],["Wali Naseri, Mohammad",1,"2020"]]],["Uganda",1.37,32.29,5,14,[["Bahendeka, Silver",10,"2018-2025"],["Kibirige, Davis",1,"2019"],["Bahendeka, Silver K",1,"2019"],["Silver, Bahendeka",1,"2018"],["Makhoba, Anthony",1,"2018"]]],["Austria",47.52,14.55,5,11,[["Sharifan, Amin",3,"2026"],["Mader, Julia K",3,"2025-2026"],["März, Winfried",2,"2026"],["Papadimopoulos, Ilias",2,"2026"],["Kober, Johanna",1,"2025"]]],["Switzerland",46.82,8.23,5,6,[["Arabi, Hossein",2,"2026"],["Nalabothu, Prasad",1,"2026"],["Aboouf, Mostafa A",1,"2026"],["Shams, Farzane",1,"2026"],["Tabaee Damavandi, Payam",1,"2026"]]],["Norway",60.47,8.47,5,7,[["Sagoe, Dominic",2,"2026"],["Kisa, Adnan",2,"2026"],["Ostojic, Sergej M",1,"2026"],["Hassan, Shoaib",1,"2026"],["Krogvold, Lars",1,"2020"]]],["Yemen",15.55,48.52,5,7,[["Al-Zubairi, Adel Sharaf",2,"2026"],["Hezam, Kamal",2,"2026"],["Alhumaidi, Ashraf",1,"2026"],["Halboup, Abdulsalam M",1,"2026"],["Al-Shami, Ali Salman",1,"2026"]]],["Tunisia",33.89,9.54,5,6,[["Dergaa, Ismail",2,"2026"],["Fekih-Romdhane, Feten",1,"2026"],["Trabelsi, Khaled",1,"2026"],["Abid, Mohamed",1,"2018"],["Kamoun, Mahdi",1,"2013"]]],["Senegal",14.5,-14.45,5,6,[["Gaye, Bamba",2,"2026"],["N Mbaye, Maïmouna",1,"2023"],["Mbaye, Maïmouna Ndour",1,"2021"],["Ndour Mbaye, Maimouna",1,"2020"],["Ndour Mbaye, Ndeye Maimouna",1,"2019"]]],["Ukraine",48.38,31.17,5,7,[["Kamyshnyi, Oleksandr",2,"2026"],["Korzh, Oleksii",2,"2026"],["Lushchak, Oleh",1,"2026"],["Abdul-Rahman, Toufik",1,"2026"],["Sulaieva, Oksana",1,"2026"]]],["Netherlands",52.13,5.29,5,6,[["Mubarik, Sumaira",2,"2026"],["Hoek, Hans W",1,"2026"],["Porru, Fabio",1,"2026"],["Pirnejad, Habibollah",1,"2026"],["Kreugel, Gillian",1,"2016"]]],["Serbia",44.02,21.01,5,5,[["Ilic, Irena",1,"2026"],["Ilic, Milena",1,"2026"],["Ilic, Irena M",1,"2026"],["Ilic, Milena D",1,"2026"],["Popovic, Djordje S",1,"2023"]]],["Tanzania",-6.37,34.89,4,11,[["Ramaiya, Kaushik",8,"2018-2025"],["Kaushik, Ramaiya",1,"2019"],["Swai, Andrew Babu",1,"2019"],["Andrew, Swai Babu",1,"2018"]]],["Slovenia",46.15,14.99,4,11,[["Janez, Andrej",7,"2022-2024"],["Janež, Andrej",2,"2022"],["Jensterle, Mojca",1,"2022"],["Herman, Rok",1,"2022"]]],["Chile",-35.68,-71.54,4,6,[["Guzmán-Muñoz, Eduardo",2,"2026"],["Petermann-Rocha, Fanny",2,"2026"],["Martorell, Miquel",1,"2026"],["Sadarangani, Kabir P",1,"2026"]]],["Kuwait",29.31,47.48,4,4,[["Alqudimat, Mohammad R",1,"2026"],["Malik, Md Zubbair",1,"2026"],["A, Bajaj",1,"2021"],["Al Shammari, Sameer",1,"2018"]]],["New Zealand",-40.9,174.89,3,8,[["Gupta, Sunil",5,"2015-2026"],["Khanolkar, Manish",2,"2019"],["Barker-Collo, Suzanne Lyn",1,"2026"]]],["Bhutan",27.51,90.43,3,7,[["Dhakal, Guru Prasad",4,"2022-2026"],["Dhakal, Guruprasad",2,"2021-2022"],["Pradhan, Ambika R",1,"2026"]]],["Kyrgyzstan",41.2,74.77,3,4,[["Cheema, Asad Ali Ahmed",2,"2026"],["Mirrakhimov, Erkin M",1,"2026"],["Rahim, Fakher",1,"2026"]]],["Botswana",-22.33,24.68,3,5,[["Mwita, Julius Chacha",2,"2026"],["Rwegerera, Godfrey Mutashambara",2,"2026"],["Moleele, Gontle",1,"2021"]]],["Ivory Coast",7.54,-5.55,3,4,[["Abodo, Jacko",2,"2022-2026"],["Ankotche, Amos",1,"2021"],["Rhedoor, Abodo Jacko",1,"2019"]]],["Argentina",-38.42,-63.62,3,5,[["Elgart, Jorge F",2,"2019"],["Gagliardino, Juan J",2,"2019"],["Valdez, Pascual Rubén",1,"2026"]]],["Israel",31.05,34.85,3,4,[["Raz, Itamar",2,"2018"],["Linn, Shai",1,"2026"],["Zangen, David",1,"2022"]]],["Morocco",31.79,-7.09,2,6,[["Iraqi, Hinde",4,"2018-2026"],["Haddiya, Intissar",2,"2026"]]],["Cyprus",35.13,33.43,2,4,[["Sullman, Mark J M",2,"2026"],["Ferreira, Nuno",2,"2026"]]],["Bolivia",-16.29,-63.59,2,3,[["Zamora, Nelson",2,"2026"],["Villaroel, Douglas",1,"2022"]]],["Guinea",9.95,-9.7,2,3,[["Kake, Amadou",2,"2019-2020"],["Balde, Naby",1,"2018"]]],["Sierra Leone",8.46,-11.78,2,2,[["Bai-Sesay, Alpha Umaru",1,"2026"],["Osborne, Augustus",1,"2026"]]],["Mozambique",-18.67,35.53,2,2,[["Damasceno, Albertino",1,"2026"],["Tiago, Armindo",1,"2019"]]],["Brunei",4.54,114.73,2,2,[["Leong, Elvynna",1,"2026"],["Lai, Daphne Teck Ching",1,"2026"]]],["Zambia",-13.13,27.85,2,2,[["Mudenda, Steward",1,"2026"],["Syed, Imran",1,"2020"]]],["Peru",-9.19,-75.02,2,2,[["Schinckus, Christophe",1,"2026"],["Mendoza, Walter",1,"2026"]]],["Trinidad and Tobago",10.69,-61.22,2,2,[["Umakanthan, Srikanth",1,"2026"],["Teelucksingh, Joel",1,"2023"]]],["Panama",8.54,-80.78,2,2,[["Britton, Gabrielle",1,"2026"],["Fletcher, Pablo E",1,"2024"]]],["Estonia",58.6,25.01,2,2,[["Jürisson, Mikk",1,"2026"],["Orru, Hans",1,"2026"]]],["Benin",9.31,2.32,1,3,[["Ahomagnon, Sédrick",3,"2020-2026"]]],["Mauritania",21.01,-10.94,1,2,[["Elhoumed, Mohamed",2,"2026"]]],["Grenada",12.12,-61.68,1,2,[["Abdolizadeh, Ali",2,"2026"]]],["Bosnia and Herzegovina",43.92,17.68,1,2,[["Derviševic, Emina",2,"2026"]]],["Costa Rica",9.75,-83.75,1,2,[["Liu, Haipeng",2,"2026"]]],["Iceland",64.96,-19.02,1,1,[["Ásgeirsdóttir, Bryndís Björk",1,"2026"]]],["Croatia",45.1,15.2,1,1,[["Belancic, Andrej",1,"2026"]]],["Azerbaijan",40.14,47.58,1,1,[["Darwesh, Aso Mohammad",1,"2026"]]],["Lebanon",33.85,35.86,1,1,[["Hallit, Souheil",1,"2026"]]],["Somalia",5.15,46.2,1,1,[["Mohamed, Farduus Ibraahim",1,"2026"]]],["Bulgaria",42.73,25.49,1,1,[["Shivarov, Velizar",1,"2026"]]],["Barbados",13.19,-59.54,1,1,[["Solanki, Shipra",1,"2026"]]],["Guatemala",15.78,-90.23,1,1,[["Alajajian, Stephen",1,"2026"]]],["Syria",34.8,39.0,1,1,[["Alajlani, Muaaz M",1,"2026"]]],["Slovakia",48.67,19.7,1,1,[["Pekarcikova, Jarmila",1,"2026"]]],["Niger",17.61,8.08,1,1,[["Sani Ma, Mahamane",1,"2022"]]],["Zimbabwe",-19.02,29.15,1,1,[["Ndiweni, Malusi",1,"2021"]]],["Luxembourg",49.82,6.13,1,1,[["de Beaufort, Carine",1,"2020"]]],["Laos",19.86,102.5,1,1,[["Vongvandy, Vadsana",1,"2017"]]]],"cities":[["Delhi NCR",28.61,77.21,203,829,[["Bhattacharya, Saptarshi",89,"2017-2026"],["Gupta, Yashdeep",84,"2013-2025"],["Sharma, Sourabh",52,"2019-2026"],["Khandelwal, Deepak",49,"2017-2026"],["Dutta, Deep",41,"2017-2026"],["Mithal, Ambrish",23,"2012-2026"]]],["Mumbai",19.08,72.88,188,483,[["Tiwaskar, Mangesh",33,"2017-2026"],["Joshi, Ameya",31,"2014-2026"],["Shaikh, Shehla",26,"2000-2026"],["Joshi, Shashank",16,"2011-2026"],["Lathia, Tejal",13,"2020-2026"],["Gupta, Arvind",11,"2015-2025"]]],["Chennai",13.08,80.27,67,150,[["Mohan, Viswanathan",21,"2014-2026"],["Viswanathan, Vijay",12,"2015-2024"],["Ramachandran, Ambady",7,"2013-2026"],["Deepa, Mohan",4,"2022-2025"],["Pradeepa, Rajendra",4,"2022-2025"],["Anjana, Ranjit Mohan",4,"2022-2025"]]],["Bengaluru",12.97,77.59,58,127,[["Bantwal, Ganapathi",34,"2011-2025"],["Selvan, Chitra",9,"2013-2026"],["Kumar, K M Prasanna",4,"2020-2026"],["Dharmalingam, Mala",3,"2015-2026"],["Aravind, S R",3,"2019-2025"],["Prasanna Kumar, K M",3,"2013-2024"]]],["Hyderabad",17.39,78.49,57,236,[["Sahay, Rakesh",85,"2000-2026"],["Sahay, Rakesh Kumar",20,"2013-2026"],["Sahay, Manisha",18,"2012-2026"],["Sethi, Bipin",12,"2015-2025"],["Ramakrishnan, Santosh",7,"2021-2026"],["Anne, Beatrice",7,"2021-2026"]]],["Mangaluru",12.91,74.86,46,64,[["Shetty, Sahana",4,"2023-2026"],["Bhandarkar, Akhila",3,"2026"],["Lasrado, Savita",2,"2026"],["Shirali, Priyanka Arun",2,"2026"],["Babu, Abraham Samuel",2,"2026"],["Gangachannaiah, Shivaprakash",2,"2026"]]],["Kolkata",22.57,88.36,42,167,[["Ghosh, Sujoy",33,"2013-2026"],["Chowdhury, Subhankar",23,"2012-2024"],["Kumar, Satish",13,"2010-2026"],["Sanyal, Debmalya",12,"2017-2026"],["Mondal, Sunetra",11,"2023-2026"],["Singh, Awadhesh Kumar",11,"2011-2026"]]],["Chandigarh / Mohali",30.73,76.78,35,139,[["Priya, Gagan",38,"2017-2026"],["Verma, Suneet Kumar",15,"2023-2026"],["Mittal, Sachin",11,"2017-2026"],["Patra, Shinjan",8,"2025-2026"],["Kotwal, Narendra",8,"2011-2026"],["Verma, Suneet",8,"2022-2026"]]],["Pune",18.52,73.86,34,151,[["Unnikrishnan, A G",92,"2000-2026"],["Deshmukh, Vaishali",10,"2020-2025"],["Jeloka, Tarun",4,"2017"],["Dhorepatil, Bharati",4,"2017"],["Badani, Rajesh",4,"2017"],["Mehta, Vini",2,"2023-2026"]]],["Bhubaneswar",20.3,85.82,32,90,[["Das, Sambit",47,"2017-2026"],["Anil, Abhishek",3,"2026"],["Sahoo, Abhay Kumar",3,"2023-2026"],["Singh, Jawahar",2,"2026"],["Verma, Akshaya Kumar",2,"2026"],["Panda, Sujogya Kumar",2,"2026"]]],["Ahmedabad",23.02,72.57,23,84,[["Saboo, Banshi",39,"2013-2026"],["Shah, Parag",13,"2015-2026"],["Lakhani, Om J",5,"2020-2026"],["Golechha, Mahaveer",3,"2026"],["Narwaria, Mahendra",2,"2026"],["Khaitan, Manish",2,"2026"]]],["Bathinda",30.21,74.95,22,124,[["Verma, Madhur",74,"2019-2026"],["Kakkar, Rakesh",13,"2022-2026"],["Singh, Omna",6,"2024-2025"],["Singh, Sunil Kumar",5,"2015-2026"],["Sidana, Shivani",4,"2022-2026"],["Prabha, Indu",2,"2026"]]],["Lucknow",26.85,80.95,21,48,[["Singh, Vikram",7,"2013-2026"],["Sharma, M",7,"2017-2026"],["Maheshwari, Anuj",4,"2017-2026"],["Sharma, Raj Kumar",4,"2026"],["Prasad, Narayan",2,"2026"],["Atam, Veerendra",2,"2017-2018"]]],["Jaipur",26.91,75.79,19,34,[["Gupta, Rajeev",8,"2014-2026"],["Lodha, Sailesh",4,"2023-2026"],["Upadhyay, Era",2,"2026"],["Mangal, Daya Krishan",2,"2025"],["Gupta, Shiv Dutt",2,"2025"],["Sharma, Kamlesh Chand",2,"2025"]]],["Vellore",12.92,79.13,17,277,[["Kapoor, Nitin",246,"2000-2026"],["Agarwal, Khushboo",7,"2026"],["Kapoor, Leepica",5,"2022-2025"],["Cherian, Kripa E",2,"2026"],["Paul, Thomas V",2,"2026"],["Balaji, Veeraraghavan",2,"2012-2026"]]],["Karnal",29.69,76.99,17,108,[["Kalra, Bharti",71,"2006-2026"],["Kishor, Kamal",13,"2016-2023"],["Atreja, Atulya",4,"2015-2023"],["Dhanda, Dinesh",2,"2018-2020"],["Sehgal, Ashish",2,"2020"],["Choudhary, Meenu",2,"2017-2018"]]],["Ludhiana",30.9,75.86,17,87,[["Arora, Saurabh",39,"2021-2026"],["Jacob, Jubbin",20,"2012-2026"],["Jacob, Jubbin Jagan",10,"2016-2023"],["Goyal, Saloni",3,"2021-2022"],["Mittal, Naveen",2,"2022"],["Mohan, Bishav",2,"2022"]]],["Dehradun",30.32,78.03,17,44,[["Sharma, Balram",8,"2017-2026"],["Mishra, Sundeep",7,"2014-2026"],["Dhamija, Puneet",7,"2012-2018"],["Sharma, Kamlesh",4,"2021-2026"],["Dhar, Minakshi",4,"2022-2023"],["Mittal, Kartik",2,"2022-2023"]]],["Thiruvananthapuram",8.52,76.94,14,56,[["Kesavadev, Jothydev",14,"2014-2026"],["John, Mathew",13,"2011-2022"],["Nair, Tiny",12,"2014-2026"],["Shenoy, Mohan T",4,"2022-2026"],["Jabbar, Puthiyaveettil Kottayam",4,"2015-2023"],["Shenoy, Mohan",1,"2024"]]],["Puducherry",11.94,79.81,13,85,[["Das, Ashok Kumar",68,"2012-2025"],["Saravanan, Aswini",3,"2026"],["Kuppili, Pooja Patnaik",3,"2017-2018"],["Himanshu, D",2,"2017-2018"],["Mary, J Jenifer Florence",1,"2026"],["Parameswaran, Sreejith",1,"2026"]]],["Jodhpur",26.24,73.02,12,26,[["Sharma, Suresh K",10,"2014-2023"],["Shamim, Muhammad Aaqib",3,"2026"],["Tomo, Sojit",2,"2026"],["Mittal, Madhukar",2,"2021-2026"],["Sharma, Pramod Kumar",2,"2017"],["Bhardwaj, Nikha",1,"2026"]]],["Guwahati",26.14,91.74,11,90,[["Baruah, Manash P",66,"2011-2026"],["Baruah, Manash",10,"2011-2026"],["Deka, Nilakshi",4,"2021-2026"],["Baro, Abhamoni",3,"2026"],["Kukreja, Bharat Bhushan",1,"2025"],["Mazumder, Mastakim Ahmed",1,"2025"]]],["Meerut",28.98,77.71,10,16,[["Sethi, Yashendra",3,"2026"],["Ashraf, Hamid",3,"2020-2024"],["Parvez, Anjum",2,"2017-2018"],["Chakravarty, Jaya",2,"2017-2018"],["Ali, Irfan",1,"2026"],["Rashid, Mohammad",1,"2024"]]],["Mysuru",12.3,76.64,9,45,[["Nagendra, Lakshmi",37,"2021-2026"],["B, Sheeba",1,"2026"],["C J, Sanjay",1,"2026"],["P A, Mahesh",1,"2026"],["Devegowda, Devananda",1,"2026"],["Padukudru Anand, Mahesh",1,"2026"]]],["Varanasi",25.32,82.97,9,18,[["Sharma, Priyanka",6,"2021-2023"],["Sharma, Hanjabam Barun",3,"2023-2025"],["Chaudhary, R R",2,"2017-2018"],["Mathur, Manoj",2,"2017-2018"],["Agrawal, Neeraj Kumar",1,"2021"],["Shanthaiah, Dhananjaya Melkunte",1,"2021"]]],["Nashik",19.99,73.79,9,12,[["Phatale, Hemant",2,"2026"],["Sorate, Sanket",2,"2026"],["Deogaonkar, Narayan",2,"2026"],["Bhagat, Devidas S",1,"2026"],["Patil, Chetan",1,"2026"],["Chitale, Manoj",1,"2023"]]],["Bhopal",23.26,77.41,8,26,[["Jindal, Sushil",11,"2015-2026"],["Khare, Jaideep",6,"2023-2026"],["Chittawar, Sachin",3,"2017-2025"],["Joshi, Rajnish",2,"2015"],["Yadav, Vikas",1,"2026"],["Pendharkar, Preeti S",1,"2025"]]],["Indore",22.72,75.86,8,28,[["Julka, Sandeep",9,"2015-2026"],["Verma, Ritika",5,"2022-2024"],["Pancholia, A K",4,"2014-2024"],["Verma, Abhyudaya",3,"2021"],["Shrivastava, Apoorv",2,"2026"],["Bhandari, Mohit",2,"2026"]]],["Coimbatore",11.02,76.96,8,13,[["Muruganathan, A",4,"2017-2023"],["Muthu, Sathish",2,"2026"],["Palanivelu, Praveen Raj",2,"2026"],["Arjunan, Durairaj",1,"2026"],["Iyer, Mahalaxmi",1,"2026"],["Sivakumar, Nandakumar",1,"2025"]]],["Kochi",9.93,76.27,8,13,[["Narayanan, Prem",3,"2021-2026"],["Sukumar, Suja",3,"2020-2024"],["Mathew, Julie Elizabeth",2,"2020-2021"],["Parthan, Girish",1,"2026"],["Kumar, Harish",1,"2026"],["Venkitakrishnan, Rajesh",1,"2026"]]],["Kozhikode",11.26,75.78,7,11,[["George, Joe",3,"2022-2026"],["Mohammed, Omer",2,"2026"],["Mohanan, P P",2,"2014-2016"],["Puthanmadathil, Jayaraj",1,"2026"],["Zachariah, Geevar",1,"2024"],["Gopal, Raju A",1,"2021"]]],["Ranchi",23.34,85.31,6,10,[["Kumar, D",5,"2010-2026"],["Sahoo, Tapas Kumar",1,"2026"],["Sinha, Ratnesh",1,"2026"],["Dhandhania, Vinay Kumar",1,"2023"],["Guria, Rishi T",1,"2020"],["Sharma, Chandra B",1,"2020"]]],["Rohtak",28.9,76.58,5,46,[["Aggarwal, Sameer",29,"2013-2026"],["Agarwal, Sameer",9,"2017-2026"],["Arora, Varun",6,"2020-2022"],["Rashi",1,"2021"],["Batra, Aditya",1,"2019"]]],["Agra",27.18,78.01,5,9,[["Malhotra, Narendra",4,"2020-2026"],["Agarwal, Prabhat",2,"2015-2025"],["Agrawal, Madhu Sudan",1,"2023"],["Malhotra, Jaideep",1,"2021"],["Hazra, Dk",1,"2015"]]],["Nagpur",21.15,79.09,5,7,[["Shembalkar, Jayashree",2,"2026"],["Pitale, Shailesh",2,"2012-2015"],["Sharma, Gaurav",1,"2026"],["Badiye, Ashish D",1,"2026"],["Tripathy, Jaya Prasad",1,"2026"]]],["Siliguri",26.73,88.4,4,16,[["Dasgupta, Arundhati",13,"2018-2026"],["Sen, Shankha Shubhra",1,"2026"],["Pramanik, Subhodip",1,"2026"],["A, Dasgupta",1,"2021"]]],["Patiala",30.34,76.39,4,17,[["Bajwa, Sukhminder Jit Singh",9,"2013-2015"],["Singh, Parminder",6,"2017-2026"],["Bajwa, Sukhminder Jit Singh",1,"2022"],["Dardi, Inderpreet Kaur",1,"2017"]]],["Panipat / Sonipat",29.39,76.96,4,10,[["Bathla, Manish",4,"2018-2022"],["Dhingra, Mudita",4,"2018-2019"],["Rawal, Ananya",1,"2025"],["Sachdeva, Gaurav",1,"2023"]]],["Vijayawada",16.51,80.65,4,5,[["Ramasamy, Chitra",2,"2026"],["Palaparthi, Rajesh Kumar",1,"2026"],["Parise, Gandhi",1,"2026"],["Kumar, Venkata Rama",1,"2021"]]],["Madurai",9.93,78.12,4,5,[["Asirvatham, Arthur J",2,"2012-2017"],["Ganessane, Ezhilkugan",1,"2026"],["Rajendran, Gunaseelan",1,"2026"],["Asirwatham, Arthur",1,"2021"]]],["Prayagraj",25.44,81.85,3,45,[["Bajaj, Sarita",43,"2012-2026"],["Khare, Vibhu Ranjan",1,"2026"],["Rizvi, Azher",1,"2025"]]],["Srinagar",34.08,74.8,3,22,[["Zargar, Abdul Hamid",20,"2013-2025"],["Koul, Parvaiz A",1,"2026"],["Zargar, Ah",1,"2015"]]],["Kanpur",26.45,80.33,3,12,[["Shukla, Rishi",9,"2012-2024"],["Giri, Richa",2,"2026"],["Katiyar, Pratima",1,"2017"]]],["Jalandhar",31.33,75.58,3,7,[["Talwar, Vipin",4,"2016-2017"],["Jammu, G S",2,"2026"],["Saini, Brig J S",1,"2017"]]],["Visakhapatnam",17.69,83.22,3,6,[["Sridhar, G R",3,"2013-2024"],["Mangipudi, Aruna",2,"2026"],["Rao, M Bhaskara",1,"2018"]]],["Gwalior",26.22,78.18,2,31,[["Agrawal, Navneet",25,"2009-2025"],["Agarwal, Navneet",6,"2017-2026"]]],["Raipur",21.25,81.63,2,5,[["Khasbage, Sameer Uttamaro",3,"2026"],["Ghosh, Amritava",2,"2026"]]],["Surat",21.17,72.83,2,3,[["Lotwala, Vikram",2,"2026"],["Patel, Meet Navinkumar",1,"2026"]]],["Amritsar",31.63,74.87,2,3,[["Singh, Gurinder",2,"2017"],["Kaur, Harpreet",1,"2017"]]],["Hisar",29.15,75.72,2,2,[["Boro, Hiya",1,"2023"],["Suri, Sandeep",1,"2013"]]],["Sri Ganganagar",29.91,73.88,1,42,[["Dhingra, Atul",42,"2018-2026"]]],["Nuh / Mewat",28.1,77.0,1,34,[["Kumar, Ajay",34,"2012-2026"]]],["Vadodara",22.31,73.18,1,4,[["Shah, Mona",4,"2018-2022"]]],["Jammu",32.73,74.86,1,1,[["Parija, Pragyan Paramita",1,"2026"]]],["Shimla",31.1,77.17,1,1,[["Kaushal, Kanica",1,"2015"]]]],"top":[["Kapoor, Nitin",246,"2000-2026","India","Vellore","Department of Endocrinology, Diabetes and Metabolism, Christian Medical College, Vellore, India"],["Unnikrishnan, A G",92,"2000-2026","India","Pune","CEO, Chellaram Diabetes Institute, Pune, Maharashtra, India"],["Bhattacharya, Saptarshi",89,"2017-2026","India","Delhi NCR","Department of Endocrinology, Indraprastha Apollo Hospitals, New Delhi, India"],["Sahay, Rakesh",85,"2000-2026","India","Hyderabad","Department of Endocrinology, Osmania Medical College, Hyderabad, Telangana, India"],["Gupta, Yashdeep",84,"2013-2025","India","Delhi NCR","Department of Endocrinology, AIIMS, New Delhi, India"],["Verma, Madhur",74,"2019-2026","India","Bathinda","Department of Community/Family Medicine, All India Institute of Medical Sciences, Bathinda, Ind"],["Kalra, Bharti",71,"2006-2026","India","Karnal","Department of Obstetrics, Bharti Hospital, Karnal, India"],["Das, Ashok Kumar",68,"2012-2025","India","Puducherry","Department of Endocrinology and Medicine, Pondicherry Institute of Medical Sciences, Puducherry"],["Baruah, Manash P",66,"2011-2026","India","Guwahati","Department of Endocrinology, Excel Hospitals, Guwahati, Assam, India"],["Sharma, Sourabh",52,"2019-2026","India","Delhi NCR","Department of Nephrology, Vardhman Mahavir Medical College and Safdarjung Hospital, New Delhi, "],["Khandelwal, Deepak",49,"2017-2026","India","Delhi NCR","Department of Endocrinology, Maharaja Agrasen Hospital, New Delhi, India"],["Das, Sambit",47,"2017-2026","India","Bhubaneswar","Department of Endocrinology, Apollo Hospitals, Bhubaneswar, India"],["Bajaj, Sarita",43,"2012-2026","India","Prayagraj","Department of Medicine, MLN Medical College, Allahabad, Uttar Pradesh, India"],["Dhingra, Atul",42,"2018-2026","India","Sri Ganganagar","Department of Endocrinology, Gangaram Bansal Hospital,Sri Ganganagar"],["Dutta, Deep",41,"2017-2026","India","Delhi NCR","Department of Endocrinology, Venkateshwar Hospital, New Delhi, India"],["Saboo, Banshi",39,"2013-2026","India","Ahmedabad","Department of Diabetology, DiaCare, Ahmedabad, India"],["Arora, Saurabh",39,"2021-2026","India","Ludhiana","Department of Endocrinology, Dayanand Medical College and Hospital, Ludhiana, India"],["Priya, Gagan",38,"2017-2026","India","Chandigarh / Mohali","Department of Endocrinology, Fortis Hospital, Mohali, India"],["Nagendra, Lakshmi",37,"2021-2026","India","Mysuru","Department of Endocrinology, JSS Medical College, JSS Academy of Higher Education and Research,"],["Kumar, Ajay",34,"2012-2026","India","Nuh / Mewat","Department of Community Medicine, Shaheed Hassan Khan Mewati Government Medical College, Nalhar"],["Bantwal, Ganapathi",34,"2011-2025","India","Bengaluru","Department of Endocrinology, St. John's Medical College and Hospital, Bangalore, Karnataka, Ind"],["Tiwaskar, Mangesh",33,"2017-2026","India","Mumbai","Department of Medicine, Shilpa Medical Research Centre, Mumbai, Maharashtra, India"],["Ghosh, Sujoy",33,"2013-2026","India","Kolkata","Department of Endocrinology and Metabolism, IPGMER, Kolkata, West Bengal, India"],["Joshi, Ameya",31,"2014-2026","India","Mumbai","Department of Endocrinology, Bhaktivedanta Hospital, Mumbai, India"],["Aggarwal, Sameer",29,"2013-2026","India","Rohtak","Department of Endocrinology, Apex Hospital, Rohtak, India"],["Shrestha, Dina",28,"2011-2026","Nepal","","Department of Endocrinology, Norvic International Hospital, Kathmandu, Nepal"],["Shaikh, Shehla",26,"2000-2026","India","Mumbai","Saifee Hospital, Mumbai, India"],["Agrawal, Navneet",25,"2009-2025","India","Gwalior","Department of Diabetology, Diabetes Obesity and Thyroid Centre, Gwalior, India"],["Mithal, Ambrish",23,"2012-2026","India","Delhi NCR","Medanta- The Medicity, Gurgaon, India"],["Chowdhury, Subhankar",23,"2012-2024","India","Kolkata","IPGME and R and SSKM Hospital, Kolkata, India"],["Mohan, Viswanathan",21,"2014-2026","India","Chennai","Madras Diabetes Research Foundation and Dr. Mohan's Diabetes Specialities Centre, Chennai, Indi"],["Somasundaram, Noel",21,"2011-2026","Sri Lanka","","Department of Endocrinology, National Hospital of Sri Lanka, Colombo, Sri Lanka"],["Raza, Syed Abbas",20,"2011-2026","Pakistan","","Department of Endocrinology, Shaukat Khanum Memorial Cancer Hospital and Research Centre, Lahor"],["Jacob, Jubbin",20,"2012-2026","India","Ludhiana","Department of Endocrinology, Christian Medical College, Ludhiana, Punjab, India"],["Sahay, Rakesh Kumar",20,"2013-2026","India","Hyderabad","Department of Endocrinology, Osmania Medical College, Hyderabad, Telangana, India"],["Jawad, Fatema",20,"2012-2026","Pakistan","","Department of Diabetology, Sindh Institute of Urology and Transplantation, Karachi, Pakistan"],["Zargar, Abdul Hamid",20,"2013-2025","India","Srinagar","Center for Diabetes & Endocrine Care, Srinagar, India"],["Sahay, Manisha",18,"2012-2026","India","Hyderabad","Department of Nephrology, Osmania Medical College, Hyderabad, Telangana, India"],["Punyani, Hitesh",17,"2019-2025","India","Delhi NCR","Department of Medicine, Chaitanya Cardio Diabetes Centre, New Delhi, India"],["Joshi, Shashank",16,"2011-2026","India","Mumbai","Lilavati Hospital, Mumbai, India"],["Singla, Rajiv",16,"2014-2025","India","Delhi NCR","Department of Endocrinology, Kalpavriksh Healthcare, New Delhi"],["Verma, Suneet Kumar",15,"2023-2026","India","Chandigarh / Mohali","Department of Medicine, Alchemist Hospital, Panchkula India"],["Tandon, Nikhil",15,"2015-2026","India","Delhi NCR","Department of Endocrinology & Metabolism, All India Institute of Medical Sciences, New Delhi, I"],["Kesavadev, Jothydev",14,"2014-2026","India","Thiruvananthapuram","Department of Diabetology, Jothydev's Diabetes Research Centre, Trivandrum, Kerala, India"],["Balhara, Yatan Pal Singh",14,"2017-2026","India","Delhi NCR","Associate Professor of Psychiatry, National Drug Dependence Treatment Center and Department of "],["Madhu, S V",14,"2013-2026","India","Delhi NCR","Department of Endocrinology, University College of Medical Sciences and GTB Hospital, New Delhi"],["Kakkar, Rakesh",13,"2022-2026","India","Bathinda","Department of Community and Family Medicine, All India Institute of Medical Sciences, Bathinda,"],["Singh, Amandeep",13,"2022-2026","India","Delhi NCR","Department of Medicine, All India Institute of Medical Sciences, New Delhi, India"],["Kumar, Satish",13,"2010-2026","India","Kolkata","Professor, Vivekanada Institute of Medical Sciences, Kolkata, India"],["Dasgupta, Arundhati",13,"2018-2026","India","Siliguri","Department of Endocrinology, Rudraksh Superspeciality Care, Siliguri, West Bengal, India"],["Lathia, Tejal",13,"2020-2026","India","Mumbai","Department of Endocrinology, Fortis Hospital, Navi Mumbai, India"],["Shah, Parag",13,"2015-2026","India","Ahmedabad","Department of Endocrinology and Diabetes, Gujarat Endocrine Centre, Ahmedabad, India"],["Wangnoo, Subhash K",13,"2012-2026","India","Delhi NCR","Apollo Hospital Education and Research Foundation, New Delhi, India"],["Verma, Komal",13,"2013-2025","Bahrain","","Department of Psychology, British University Bahrain, Bahrain"],["Kishor, Kamal",13,"2016-2023","India","Karnal","Department of Cardiology, Rama Hospital, Karnal"],["John, Mathew",13,"2011-2022","India","Thiruvananthapuram","Providence Endocrine and Diabetes Specialty Centre, Trivandrum, Kerala, India"],["Nair, Tiny",12,"2014-2026","India","Thiruvananthapuram","Department of Cardiology, PRS Hospital, Trivandrum, Kerala, India"],["Sanyal, Debmalya",12,"2017-2026","India","Kolkata","Department of Endocrinology, KPC Medical College, Kolkata, West Bengal, India"],["Sethi, Bipin",12,"2015-2025","India","Hyderabad","Care Hospital, Hyderabad, India"],["Viswanathan, Vijay",12,"2015-2024","India","Chennai","Diabetes Research Centre, Chennai, India"]]};
+
+    const LANDMASSES = [
+      [[-168,66],[-162,70],[-140,70],[-125,70],[-110,69],[-94,69],[-82,63],[-78,52],[-66,60],[-56,52],[-60,46],[-67,45],[-70,42],[-75,38],[-81,31],[-81,25],[-83,29],[-90,29],[-97,26],[-97,19],[-87,21],[-83,15],[-78,9],[-83,9],[-92,15],[-105,20],[-110,24],[-117,32],[-124,40],[-124,49],[-136,58],[-152,60],[-162,56],[-166,60],[-168,66]],
+      [[-52,60],[-43,60],[-34,68],[-20,74],[-18,81],[-35,83],[-55,81],[-68,76],[-54,68],[-52,60]],
+      [[-78,9],[-72,12],[-62,10],[-50,1],[-35,-6],[-38,-15],[-41,-22],[-48,-26],[-53,-34],[-62,-40],[-68,-52],[-74,-52],[-73,-40],[-71,-30],[-71,-18],[-81,-5],[-79,2],[-78,9]],
+      [[-17,15],[-13,28],[-6,36],[10,37],[12,33],[25,32],[32,31],[39,21],[43,12],[51,12],[49,4],[41,-2],[40,-11],[35,-24],[28,-33],[18,-35],[15,-26],[12,-16],[12,-6],[9,4],[2,6],[-8,5],[-16,11],[-17,15]],
+      [[49,-12],[50,-16],[47,-25],[44,-25],[44,-16],[49,-12]],
+      [[-9,37],[-9,43],[-2,43],[-5,48],[2,51],[8,54],[10,57],[14,54],[20,55],[28,60],[22,64],[20,69],[30,70],[42,67],[60,70],[74,73],[104,77],[135,71],[165,67],[178,66],[162,59],[156,51],[142,54],[136,44],[129,35],[126,38],[121,40],[122,31],[118,24],[109,20],[109,12],[104,10],[100,13],[103,1],[99,8],[97,16],[94,16],[91,22],[89,22],[87,21.5],[85,19.5],[82,16.5],[80.3,13.1],[79.8,10.3],[77.5,8.1],[76.2,9.9],[74.8,12.9],[73.8,15.4],[72.8,19.1],[72.6,21.5],[70.0,22.5],[68.8,23.6],[67.0,24.8],[62,25],[57,25],[56,27],[48,30],[50,26],[56,24],[59,22],[53,16],[44,13],[40,19],[35,28],[36,36],[27,37],[26,41],[23,37],[19,40],[14,45],[16,40],[12,42],[8,44],[3,43],[-1,38],[-6,36],[-9,37]],
+      [[-5,50],[1,51],[1,53],[-2,56],[-5,58],[-6,55],[-5,50]],
+      [[-10,52],[-6,52],[-6,55],[-9,55],[-10,52]],
+      [[5,59],[10,59],[12,56],[16,56],[19,60],[22,65],[28,70],[18,69],[10,64],[5,61],[5,59]],
+      [[80.0,9.8],[81.8,7.4],[80.6,5.9],[79.8,7.0],[80.0,9.8]],
+      [[130,31],[136,34],[141,36],[141,41],[145,44],[141,45],[139,40],[135,35],[130,33],[130,31]],
+      [[120.2,22.0],[121.6,22.8],[121.9,25.1],[120.8,24.8],[120.2,22.0]],
+      [[120,14],[122,18],[124,14],[126,8],[122,7],[120,14]],
+      [[95,5],[100,2],[105,-6],[102,-5],[95,5]],
+      [[105,-6],[114,-8],[114,-7],[106,-6],[105,-6]],
+      [[109,2],[117,6],[118,-3],[112,-3],[109,2]],
+      [[114,-22],[122,-18],[131,-12],[136,-12],[142,-11],[146,-18],[153,-26],[150,-37],[141,-38],[135,-34],[125,-34],[115,-34],[113,-26],[114,-22]],
+      [[167,-46],[174,-41],[178,-37],[173,-35],[172,-41],[167,-46]],
+    ];
+
+    const INDIA_OUTLINE = [
+      [68.8,23.6],[70.0,22.5],[72.6,21.5],[72.8,19.1],[73.8,15.4],[74.8,12.9],[76.2,9.9],[77.5,8.1],
+      [79.8,10.3],[80.3,13.1],[82.0,16.5],[85.0,19.5],[87.0,21.5],[88.8,21.8],[89.0,25.2],[88.2,26.6],
+      [89.8,26.8],[91.8,26.8],[94.5,27.5],[97.2,28.1],[95.2,26.0],[94.5,24.0],[92.8,22.2],[91.5,24.5],
+      [89.8,25.5],[88.4,26.5],[87.9,27.7],[84.5,27.5],[81.0,28.8],[79.0,30.8],[78.0,32.5],[79.0,34.2],
+      [77.5,35.5],[74.5,36.8],[73.8,34.5],[74.8,32.6],[74.5,31.2],[73.8,29.8],[71.0,27.8],[69.5,26.5],[70.8,24.6],[68.8,23.6]
+    ];
+
+    const KARNAL = { lat: 29.69, lon: 76.99 };
+    let state = { view: 'world', metric: 'coauthors', showArcs: true, tab: 'locations', search: '', selected: null, hovered: null, zoom: 1, panX: 0, panY: 0 };
+
+    const canvas = document.getElementById('map-canvas');
+    const ctx = canvas.getContext('2d');
+    const tooltip = document.getElementById('tooltip');
+    let width = 800, height = 480, dpr = window.devicePixelRatio || 1;
+    let pointers = new Map(), pinchStartDist = 0, pinchStartZoom = 1;
+    let isDragging = false, dragStartX = 0, dragStartY = 0, panStartX = 0, panStartY = 0, movedDuringDrag = false;
+
+    function colors() {
+      const s = getComputedStyle(document.documentElement);
+      const g = (v) => s.getPropertyValue(v).trim();
+      return {
+        bg: g('--bg'), land: g('--land'), landStroke: g('--land-stroke'),
+        indiaFill: g('--india-fill'), indiaStroke: g('--india-stroke'),
+        grid: g('--grid'), fg: g('--fg'), primary: g('--primary'),
+        accent: g('--accent'), highlight: g('--highlight'),
+      };
+    }
+
+    function getBounds() {
+      return state.view === 'india'
+        ? { minLon: 66, maxLon: 99, minLat: 5, maxLat: 38 }
+        : { minLon: -175, maxLon: 185, minLat: -58, maxLat: 78 };
+    }
+
+    function project(lon, lat) {
+      const b = getBounds(), pad = 16;
+      const w = width - pad * 2, h = height - pad * 2;
+      const lonSpan = b.maxLon - b.minLon, latSpan = b.maxLat - b.minLat;
+      const scale = Math.min(w / lonSpan, h / latSpan);
+      const offX = (width - lonSpan * scale) / 2;
+      const offY = (height - latSpan * scale) / 2;
+      const bx = offX + (lon - b.minLon) * scale;
+      const by = offY + (b.maxLat - lat) * scale;
+      const cx = width / 2, cy = height / 2;
+      return [cx + (bx - cx) * state.zoom + state.panX, cy + (by - cy) * state.zoom + state.panY];
+    }
+
+    function getItems() {
+      const raw = state.view === 'world' ? DATA.countries : DATA.cities;
+      return raw.map(d => ({ name: d[0], lat: d[1], lon: d[2], coauthors: d[3], collabs: d[4], top: d[5] }));
+    }
+
+    function getRadius(item) {
+      const val = state.metric === 'coauthors' ? item.coauthors : item.collabs;
+      const items = getItems();
+      const maxVal = Math.max(...items.map(i => state.metric === 'coauthors' ? i.coauthors : i.collabs), 1);
+      const minR = state.view === 'world' ? 3.5 : 4.5;
+      const maxR = state.view === 'world' ? 23 : 25;
+      return (minR + Math.sqrt(val / maxVal) * (maxR - minR)) * Math.pow(state.zoom, 0.35);
+    }
+
+    function resize() {
+      const rect = document.getElementById('map-wrap').getBoundingClientRect();
+      width = rect.width; height = rect.height; dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw();
+    }
+
+    function draw() {
+      const C = colors();
+      ctx.clearRect(0, 0, width, height);
+
+      ctx.strokeStyle = C.grid; ctx.lineWidth = 1;
+      const step = state.view === 'india' ? 5 : 30, b = getBounds();
+      ctx.beginPath();
+      for (let lon = Math.ceil(b.minLon / step) * step; lon <= b.maxLon; lon += step) {
+        const [x1, y1] = project(lon, b.maxLat), [x2, y2] = project(lon, b.minLat);
+        ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
+      }
+      for (let lat = Math.ceil(b.minLat / step) * step; lat <= b.maxLat; lat += step) {
+        const [x1, y1] = project(b.minLon, lat), [x2, y2] = project(b.maxLon, lat);
+        ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
+      }
+      ctx.stroke();
+
+      ctx.fillStyle = C.land; ctx.strokeStyle = C.landStroke; ctx.lineWidth = 1;
+      for (const poly of LANDMASSES) {
+        ctx.beginPath();
+        poly.forEach(([lon, lat], i) => { const [x, y] = project(lon, lat); i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); });
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+
+      if (state.view === 'india') {
+        ctx.fillStyle = C.indiaFill; ctx.strokeStyle = C.indiaStroke; ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        INDIA_OUTLINE.forEach(([lon, lat], i) => { const [x, y] = project(lon, lat); i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); });
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+
+      const items = getItems();
+      const [kx, ky] = project(KARNAL.lon, KARNAL.lat);
+
+      if (state.showArcs) {
+        for (const item of items) {
+          if (item.name === 'India' || item.name === 'Karnal') continue;
+          const [tx, ty] = project(item.lon, item.lat);
+          const isFocus = (state.selected && state.selected.name === item.name) || (state.hovered && state.hovered.name === item.name);
+          const dx = tx - kx, dy = ty - ky, dist = Math.hypot(dx, dy);
+          const mx = (kx + tx) / 2 - dy * 0.14, my = (ky + ty) / 2 + dx * 0.14 - Math.min(dist * 0.1, 40);
+          ctx.beginPath(); ctx.moveTo(kx, ky); ctx.quadraticCurveTo(mx, my, tx, ty);
+          ctx.strokeStyle = isFocus ? C.accent : C.primary;
+          ctx.globalAlpha = isFocus ? 0.9 : Math.min(0.32, 0.06 + Math.log10(item.collabs + 1) * 0.1);
+          ctx.lineWidth = isFocus ? 2.2 : 1;
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      const sortedDraw = [...items].sort((a, b) => b.coauthors - a.coauthors);
+      for (const item of sortedDraw) {
+        const [x, y] = project(item.lon, item.lat), r = getRadius(item);
+        const isSel = state.selected && state.selected.name === item.name;
+        const isHov = state.hovered && state.hovered.name === item.name;
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fillStyle = isSel ? C.accent : (isHov ? C.highlight : C.primary);
+        ctx.globalAlpha = isSel || isHov ? 0.85 : 0.52;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = isSel || isHov ? C.fg : C.primary;
+        ctx.lineWidth = isSel || isHov ? 2 : 1;
+        ctx.stroke();
+      }
+
+      ctx.beginPath(); ctx.arc(kx, ky, 5, 0, Math.PI * 2);
+      ctx.fillStyle = C.accent; ctx.fill();
+      ctx.strokeStyle = C.fg; ctx.lineWidth = 1.5; ctx.stroke();
+
+      ctx.font = '600 12px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.textAlign = 'center';
+      const topSet = new Set(items.slice(0, state.view === 'india' ? 9 : 7).map(i => i.name));
+      if (state.selected) topSet.add(state.selected.name);
+      if (state.hovered) topSet.add(state.hovered.name);
+      for (const item of items) {
+        if (!topSet.has(item.name)) continue;
+        const [x, y] = project(item.lon, item.lat), r = getRadius(item);
+        ctx.lineWidth = 3; ctx.strokeStyle = C.bg; ctx.strokeText(item.name, x, y - r - 5);
+        ctx.fillStyle = C.fg; ctx.fillText(item.name, x, y - r - 5);
+      }
+    }
+
+    function hitTest(mx, my) {
+      const sorted = [...getItems()].sort((a, b) => a.coauthors - b.coauthors);
+      for (const item of sorted) {
+        const [x, y] = project(item.lon, item.lat);
+        if (Math.hypot(mx - x, my - y) <= Math.max(getRadius(item), 10)) return item;
+      }
+      return null;
+    }
+
+    function showTooltip(item, mx, my) {
+      if (!item) { tooltip.style.display = 'none'; return; }
+      const topHtml = item.top.slice(0, 3).map(p =>
+        `<div style="display:flex;justify-content:space-between;gap:10px"><span>${p[0]}</span><span style="color:var(--muted);font-family:monospace">${p[1]}</span></div>`
+      ).join('');
+      tooltip.innerHTML = `<div style="font-weight:700;font-size:13px">${item.name}</div>
+        <div style="color:var(--muted);margin-bottom:4px">${item.coauthors.toLocaleString()} co-authors · ${item.collabs.toLocaleString()} collabs</div>
+        <div style="border-top:1px solid var(--border);padding-top:4px">${topHtml}</div>`;
+      tooltip.style.display = 'block';
+      let left = mx + 14, top = my - 10;
+      if (left + tooltip.offsetWidth > width - 8) left = mx - tooltip.offsetWidth - 14;
+      if (top + tooltip.offsetHeight > height - 8) top = height - tooltip.offsetHeight - 8;
+      tooltip.style.left = Math.max(8, left) + 'px';
+      tooltip.style.top = Math.max(8, top) + 'px';
+    }
+
+    function selectItem(item) {
+      state.selected = item;
+      const panel = document.getElementById('detail-panel');
+      if (!item) { panel.style.display = 'none'; draw(); renderSideList(); return; }
+      panel.style.display = 'block';
+      document.getElementById('detail-title').textContent = item.name;
+      document.getElementById('detail-stats').textContent = `${item.coauthors.toLocaleString()} unique co-authors · ${item.collabs.toLocaleString()} collaborations`;
+      document.getElementById('detail-people').innerHTML = item.top.map(p =>
+        `<div class="person-chip"><div><div class="pname">${p[0]}</div><div class="pyear">${p[2]}</div></div><span class="pcount">${p[1]}</span></div>`
+      ).join('');
+      draw(); renderSideList();
+    }
+
+    function renderSideList() {
+      const list = document.getElementById('side-list');
+      const q = state.search.trim().toLowerCase();
+      if (state.tab === 'locations') {
+        let items = getItems().sort((a, b) => state.metric === 'coauthors' ? b.coauthors - a.coauthors : b.collabs - a.collabs);
+        if (q) items = items.filter(i => i.name.toLowerCase().includes(q) || i.top.some(p => p[0].toLowerCase().includes(q)));
+        const maxV = Math.max(...items.map(i => state.metric === 'coauthors' ? i.coauthors : i.collabs), 1);
+        list.innerHTML = items.map(item => {
+          const val = state.metric === 'coauthors' ? item.coauthors : item.collabs;
+          const pct = Math.max(4, Math.round((val / maxV) * 100));
+          const sel = state.selected && state.selected.name === item.name ? ' selected' : '';
+          return `<button class="list-row${sel}" data-loc="${item.name.replace(/"/g,'&quot;')}">
+            <div class="row-top"><span class="row-name">${item.name}</span><span class="row-num">${val.toLocaleString()}</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+          </button>`;
+        }).join('') || '<div style="padding:16px;text-align:center;color:var(--muted);font-size:12px">No matching locations</div>';
+        list.querySelectorAll('[data-loc]').forEach(btn => btn.addEventListener('click', () => {
+          const f = getItems().find(i => i.name === btn.getAttribute('data-loc'));
+          if (f) selectItem(f);
+        }));
+      } else {
+        let people = DATA.top;
+        if (q) people = people.filter(p => (p[0]+' '+p[3]+' '+p[4]+' '+p[5]).toLowerCase().includes(q));
+        list.innerHTML = people.map(p => `<button class="list-row" data-country="${p[3]}" data-city="${p[4]}">
+          <div class="row-top"><span class="row-name">${p[0]}</span><span class="row-num">${p[1]} papers</span></div>
+          <div class="row-sub">${p[4] ? p[4] + ', ' : ''}${p[3]} · ${p[2]}</div>
+          <div class="row-sub">${p[5]}</div>
+        </button>`).join('') || '<div style="padding:16px;text-align:center;color:var(--muted);font-size:12px">No matching co-authors</div>';
+        list.querySelectorAll('[data-country]').forEach(btn => btn.addEventListener('click', () => {
+          const c = btn.getAttribute('data-country'), city = btn.getAttribute('data-city');
+          if (state.view === 'india' && city) {
+            const f = getItems().find(i => i.name === city); if (f) selectItem(f);
+          } else {
+            if (state.view !== 'world') setView('world');
+            const f = getItems().find(i => i.name === c); if (f) selectItem(f);
+          }
+        }));
+      }
+    }
+
+    function updateButtons() {
+      document.getElementById('btn-world').classList.toggle('active', state.view === 'world');
+      document.getElementById('btn-india').classList.toggle('active', state.view === 'india');
+      document.getElementById('btn-coauthors').classList.toggle('active', state.metric === 'coauthors');
+      document.getElementById('btn-collabs').classList.toggle('active', state.metric === 'collabs');
+      document.getElementById('tab-locations').classList.toggle('active', state.tab === 'locations');
+      document.getElementById('tab-top').classList.toggle('active', state.tab === 'top');
+    }
+
+    function setView(v) {
+      state.view = v; state.zoom = 1; state.panX = 0; state.panY = 0;
+      state.selected = null; state.hovered = null;
+      document.getElementById('detail-panel').style.display = 'none';
+      updateButtons(); renderSideList(); draw();
+    }
+
+    document.getElementById('btn-world').onclick = () => setView('world');
+    document.getElementById('btn-india').onclick = () => setView('india');
+    document.getElementById('btn-coauthors').onclick = () => { state.metric = 'coauthors'; updateButtons(); renderSideList(); draw(); };
+    document.getElementById('btn-collabs').onclick = () => { state.metric = 'collabs'; updateButtons(); renderSideList(); draw(); };
+    document.getElementById('chk-arcs').onchange = (e) => { state.showArcs = e.target.checked; draw(); };
+    document.getElementById('tab-locations').onclick = () => { state.tab = 'locations'; updateButtons(); renderSideList(); };
+    document.getElementById('tab-top').onclick = () => { state.tab = 'top'; updateButtons(); renderSideList(); };
+    document.getElementById('search-input').oninput = (e) => { state.search = e.target.value; renderSideList(); };
+    document.getElementById('detail-close').onclick = () => selectItem(null);
+    document.getElementById('zoom-in').onclick = () => { state.zoom = Math.min(8, state.zoom * 1.4); draw(); };
+    document.getElementById('zoom-out').onclick = () => { state.zoom = Math.max(1, state.zoom / 1.4); if (state.zoom === 1) { state.panX = 0; state.panY = 0; } draw(); };
+    document.getElementById('zoom-reset').onclick = () => { state.zoom = 1; state.panX = 0; state.panY = 0; draw(); };
+
+    canvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      state.zoom = Math.max(1, Math.min(10, state.zoom * (e.deltaY < 0 ? 1.18 : 1 / 1.18)));
+      if (state.zoom === 1) { state.panX = 0; state.panY = 0; }
+      draw();
+    }, { passive: false });
+
+    canvas.addEventListener('pointerdown', (e) => {
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      canvas.setPointerCapture(e.pointerId);
+      if (pointers.size === 1) {
+        isDragging = true; movedDuringDrag = false;
+        dragStartX = e.clientX; dragStartY = e.clientY;
+        panStartX = state.panX; panStartY = state.panY;
+      } else if (pointers.size === 2) {
+        isDragging = false; movedDuringDrag = true;
+        const pts = [...pointers.values()];
+        pinchStartDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        pinchStartZoom = state.zoom;
+      }
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (pointers.has(e.pointerId)) pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pointers.size === 2) {
+        const pts = [...pointers.values()];
+        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        if (pinchStartDist > 0) {
+          state.zoom = Math.max(1, Math.min(10, pinchStartZoom * (dist / pinchStartDist)));
+          if (state.zoom === 1) { state.panX = 0; state.panY = 0; }
+          draw();
+        }
+        return;
+      }
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      if (isDragging) {
+        const dx = e.clientX - dragStartX, dy = e.clientY - dragStartY;
+        if (Math.hypot(dx, dy) > 4) movedDuringDrag = true;
+        state.panX = panStartX + dx; state.panY = panStartY + dy;
+        tooltip.style.display = 'none'; draw(); return;
+      }
+      if (e.pointerType === 'mouse') {
+        const hit = hitTest(mx, my);
+        if (hit !== state.hovered) { state.hovered = hit; draw(); }
+        showTooltip(hit, mx, my);
+      }
+    });
+
+    canvas.addEventListener('pointerup', (e) => {
+      pointers.delete(e.pointerId);
+      if (isDragging && !movedDuringDrag) {
+        const rect = canvas.getBoundingClientRect();
+        selectItem(hitTest(e.clientX - rect.left, e.clientY - rect.top));
+      }
+      isDragging = false;
+    });
+    canvas.addEventListener('pointercancel', (e) => { pointers.delete(e.pointerId); isDragging = false; });
+    canvas.addEventListener('pointerleave', () => { state.hovered = null; tooltip.style.display = 'none'; draw(); });
+
+    window.addEventListener('resize', resize);
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+    updateButtons(); renderSideList(); resize();
+  </script>
+</body>
+</html>
