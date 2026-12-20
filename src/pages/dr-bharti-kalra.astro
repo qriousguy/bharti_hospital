@@ -153,14 +153,78 @@ const physicianJsonLd = {
     </div>
   </section>
 
-  <!-- Research Collaboration Network (White) -->
-  <section id="collaboration-network" aria-labelledby="collab-heading" class="w-full bg-white border-b border-[#E5E7EB]">
+  <!-- Clinical Study Participation (White) -->
+  <section aria-labelledby="studies-heading" class="w-full bg-white border-b border-[#E5E7EB]">
+    <div class="max-w-[1040px] mx-auto px-6 md:px-10 py-14 md:py-16">
+      <div class="w-6 h-[2px] bg-[#0F5156] mb-3.5" aria-hidden="true"></div>
+      <h2 id="studies-heading" class="font-sans text-[15px] font-semibold uppercase tracking-[0.04em] text-[#0F5156]">
+        Clinical Study Participation
+      </h2>
+      <p class="mt-2 font-sans text-[15px] text-[#4B5563] max-w-[65ch]">
+        Registered women's health and obstetric studies conducted at Bharti Hospital, Karnal (part of the{' '}
+        <a
+          href="/research#clinical-trials"
+          class="font-medium text-[#0F5156] hover:text-[#0B3C40] underline underline-offset-4 transition-colors"
+        >
+          institutional clinical trials archive
+        </a>
+        ).
+      </p>
+      <ul class="mt-6 divide-y divide-[#E5E7EB] border-t border-b border-[#E5E7EB]">
+        <li class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-8 items-baseline">
+          <div class="sm:col-span-2 font-sans text-[14px] font-medium text-[#4B5563] tabular-nums">2022</div>
+          <div class="sm:col-span-10">
+            <p class="font-sans text-[16px] text-[#0D1117] leading-[1.5]">
+              Real-World Observational Study in Rh-Negative Pregnant Women
+            </p>
+            <p class="mt-0.5 font-sans text-[14px] text-[#4B5563] tabular-nums">
+              Observational · CTRI/2022/01/039101
+            </p>
+          </div>
+        </li>
+        <li class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-8 items-baseline">
+          <div class="sm:col-span-2 font-sans text-[14px] font-medium text-[#4B5563] tabular-nums">2012</div>
+          <div class="sm:col-span-10">
+            <p class="font-sans text-[16px] text-[#0D1117] leading-[1.5]">
+              Efficacy and Safety of a Combined Oral Contraceptive of Estradiol Valerate and Dienogest in Healthy Female Subjects
+            </p>
+            <p class="mt-0.5 font-sans text-[14px] text-[#4B5563] tabular-nums">
+              Interventional ·{' '}
+              <a
+                href="https://clinicaltrials.gov/study/NCT01638910"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[#0F5156] hover:text-[#0B3C40] underline underline-offset-4 transition-colors"
+              >
+                NCT01638910
+              </a>
+              {' · '}CTRI/2012/10/003071
+            </p>
+          </div>
+        </li>
+        <li class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-8 items-baseline">
+          <div class="sm:col-span-2 font-sans text-[14px] font-medium text-[#4B5563] tabular-nums">2011</div>
+          <div class="sm:col-span-10">
+            <p class="font-sans text-[16px] text-[#0D1117] leading-[1.5]">
+              Use of Contraceptive Vaginal Ring (Etonogestrel + Ethinylestradiol) in Daily Practice in Indian Women
+            </p>
+            <p class="mt-0.5 font-sans text-[14px] text-[#4B5563] tabular-nums">
+              Interventional · CTRI/2011/11/002110
+            </p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PubMed Co-Authorship Network (Soft Clinical Mist) -->
+  <section id="coauthorship-network" aria-labelledby="collab-heading" class="w-full bg-[#F4F7F6] border-b border-[#E5E7EB]">
     <div class="max-w-[1040px] mx-auto px-6 md:px-10 py-14 md:py-16">
       <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
         <div>
           <div class="w-6 h-[2px] bg-[#0F5156] mb-3.5" aria-hidden="true"></div>
           <h2 id="collab-heading" class="font-sans text-[15px] font-semibold uppercase tracking-[0.04em] text-[#0F5156]">
-            Research Collaboration Network
+            PubMed Co-Authorship Network
           </h2>
         </div>
         <a
@@ -169,17 +233,17 @@ const physicianJsonLd = {
           rel="noopener noreferrer"
           class="font-sans text-[14px] font-medium text-[#0F5156] hover:text-[#0B3C40] underline underline-offset-4 transition-colors"
         >
-          Open full-screen collaboration map &rarr;
+          Open full-screen co-authorship atlas &rarr;
         </a>
       </div>
       <p class="mt-3 font-sans text-[15px] text-[#4B5563] leading-[1.65] max-w-[68ch]">
-        Interactive PubMed co-authorship atlas spanning 86 peer-reviewed publications, 108 co-authors, 16 countries, and 26 Indian cities (2006&ndash;2026). Select any country or city to inspect co-authors, or expand the institutional directory below the map.
+        Interactive PubMed co-authorship atlas spanning 86 peer-reviewed publications, 108 co-authors, 16 countries, and 26 Indian cities (2006&ndash;2026). Select any country or city to inspect co-authored publications and institutional affiliations of co-authors.
       </p>
       <div class="mt-6 border border-[#E5E7EB] bg-white">
         <iframe
           id="bharti-coauthor-map-embed"
           src="https://coauthor-maps.pages.dev/dr-bharti-kalra/?embed=1&dir=closed"
-          title="Dr. Bharti Kalra Global Collaboration Network Map"
+          title="Dr. Bharti Kalra PubMed Co-Authorship Atlas"
           loading="lazy"
           class="block w-full border-0 bg-white"
           style="height: 660px;"
@@ -199,8 +263,8 @@ const physicianJsonLd = {
     </div>
   </section>
 
-  <!-- External Academic Links (Soft Clinical Mist) -->
-  <section aria-label="External profiles" class="w-full bg-[#F4F7F6]">
+  <!-- External Academic Links (White) -->
+  <section aria-label="External profiles" class="w-full bg-white">
     <div class="max-w-[1040px] mx-auto px-6 md:px-10 py-14 md:py-16">
       <div class="w-6 h-[2px] bg-[#0F5156] mb-3.5" aria-hidden="true"></div>
       <h2 class="font-sans text-[15px] font-semibold uppercase tracking-[0.04em] text-[#0F5156]">
