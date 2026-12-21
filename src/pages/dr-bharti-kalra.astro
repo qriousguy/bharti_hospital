@@ -2,6 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { societyRoles, selectedPublications } from '../data/drBhartiKalra';
 
+const topPublications = selectedPublications.slice(0, 5);
+const remainingPublications = selectedPublications.slice(5);
+
 const physicianJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Physician',
@@ -32,14 +35,14 @@ const physicianJsonLd = {
 ---
 
 <BaseLayout
-  title="Dr. Bharti Kalra, MD | Bharti Hospital"
+  title="Dr. Bharti Kalra, MD | Bharti Hospital & BRIDE"
   description="Clinical and academic profile of Dr. Bharti Kalra, MD (Obstetrics & Gynaecology), Director & Consultant at Bharti Hospital & BRIDE, Karnal, Haryana."
   canonicalPath="/dr-bharti-kalra"
   jsonLd={physicianJsonLd}
 >
-  <!-- Masthead (Soft Clinical Mist) -->
-  <section class="w-full bg-[#F4F7F6] border-b border-[#E5E7EB]">
-    <div class="max-w-[1040px] mx-auto px-6 md:px-10 pt-14 pb-14 md:pt-18 md:pb-16">
+  <!-- Masthead -->
+  <section class="w-full bg-[#F4F6F8] border-b border-[#E5E7EB]">
+    <div class="max-w-[1040px] mx-auto px-6 md:px-10 pt-14 pb-12 md:pt-18 md:pb-14">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start">
         <div class="md:col-span-3">
           <img
@@ -48,7 +51,7 @@ const physicianJsonLd = {
             width="240"
             height="300"
             loading="eager"
-            class="w-[196px] md:w-full max-w-[240px] h-auto aspect-[4/5] object-cover bg-white border border-[#DCE4E4]"
+            class="w-[196px] md:w-full max-w-[240px] h-auto aspect-[4/5] object-cover bg-white border border-[#D8DEE4]"
           />
         </div>
         <div class="md:col-span-9">
@@ -56,34 +59,47 @@ const physicianJsonLd = {
             <h1 class="font-serif text-[38px] md:text-[48px] font-normal text-[#0D1117] leading-[1.12]">
               Dr. Bharti Kalra
             </h1>
-            <span class="font-sans text-[18px] font-medium text-[#0F5156]">
+            <span class="font-sans text-[18px] font-medium text-[#003D8F]">
               MD
             </span>
           </div>
           <p class="mt-2 font-sans text-[16px] font-medium text-[#4B5563]">
             Director &amp; Consultant, Department of Obstetrics &amp; Gynaecology, Bharti Hospital &amp; BRIDE, Karnal
           </p>
-          <p class="mt-5 font-sans text-[16px] text-[#4B5563] leading-[1.7] max-w-[65ch]">
-            Dr. Bharti Kalra practises obstetrics and gynaecology at Bharti Hospital &amp; BRIDE in Karnal, Haryana, with a dedicated clinical focus on obstetric endocrinology and metabolic women's health. Working closely with the endocrinology clinic, she manages gestational diabetes mellitus, pre-conception glycaemic and thyroid optimisation, thyroid disorders in pregnancy, and glycaemic control after antenatal corticosteroid therapy.
-          </p>
           <p class="mt-4 font-sans text-[16px] text-[#4B5563] leading-[1.7] max-w-[65ch]">
-            Beyond antenatal and maternal-fetal care, her outpatient practice addresses polycystic ovary syndrome (PCOS) across adolescence and reproductive years, perimenopausal transitions, menopausal hormone therapy decision-making, and midlife bone health.
+            Practises obstetrics and gynaecology with a dedicated clinical and research focus on obstetric endocrinology and metabolic women's health: gestational diabetes, pre-conception optimisation, thyroid disorders in pregnancy, PCOS, and menopause.
           </p>
+
+          <!-- 3-Metric Strip -->
+          <dl class="mt-6 pt-5 border-t border-[#D8DEE4] grid grid-cols-3 gap-6 max-w-[520px]">
+            <div>
+              <dt class="font-sans text-[12px] text-[#4B5563]">PubMed Papers</dt>
+              <dd class="mt-1 font-serif text-[26px] font-normal leading-none text-[#003D8F] tabular-nums">86</dd>
+            </div>
+            <div>
+              <dt class="font-sans text-[12px] text-[#4B5563]">Co-Author Countries</dt>
+              <dd class="mt-1 font-serif text-[26px] font-normal leading-none text-[#003D8F] tabular-nums">16</dd>
+            </div>
+            <div>
+              <dt class="font-sans text-[12px] text-[#4B5563]">Registered Studies</dt>
+              <dd class="mt-1 font-serif text-[26px] font-normal leading-none text-[#003D8F] tabular-nums">3</dd>
+            </div>
+          </dl>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Guidelines & Society Roles (White) -->
+  <!-- Guidelines & Society Roles -->
   <section aria-labelledby="roles-heading" class="w-full bg-white border-b border-[#E5E7EB]">
     <div class="max-w-[1040px] mx-auto px-6 md:px-10 py-14 md:py-16">
-      <div class="w-6 h-[2px] bg-[#0F5156] mb-3.5" aria-hidden="true"></div>
-      <h2 id="roles-heading" class="font-sans text-[15px] font-semibold uppercase tracking-[0.04em] text-[#0F5156]">
+      <div class="w-6 h-[2px] bg-[#003D8F] mb-3.5" aria-hidden="true"></div>
+      <h2 id="roles-heading" class="font-sans text-[15px] font-semibold uppercase tracking-[0.04em] text-[#003D8F]">
         Guidelines &amp; Society Roles
       </h2>
-      <div class="mt-6 space-y-6">
+      <div class="mt-6 divide-y divide-[#E5E7EB] border-t border-b border-[#E5E7EB]">
         {societyRoles.map((item) => (
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-8 items-baseline">
+          <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-8 items-baseline">
             <div class="sm:col-span-3 font-sans text-[14px] text-[#4B5563] tabular-nums">
               {item.period}
             </div>
@@ -91,7 +107,7 @@ const physicianJsonLd = {
               <p class="font-sans text-[16px] font-medium text-[#0D1117] leading-snug">
                 {item.role}, {item.organisation}
               </p>
-              <p class="mt-1 font-sans text-[15px] text-[#4B5563] leading-[1.65] max-w-[65ch]">
+              <p class="mt-1 font-sans text-[15px] text-[#4B5563] leading-[1.6] max-w-[65ch]">
                 {item.detail}
               </p>
             </div>
@@ -101,34 +117,34 @@ const physicianJsonLd = {
     </div>
   </section>
 
-  <!-- Selected Peer-Reviewed Publications (Soft Clinical Mist) -->
-  <section aria-labelledby="publications-heading" class="w-full bg-[#F4F7F6] border-b border-[#E5E7EB]">
+  <!-- Selected Peer-Reviewed Publications (Top 5 + Expandable) -->
+  <section aria-labelledby="publications-heading" class="w-full bg-[#F4F6F8] border-b border-[#E5E7EB]">
     <div class="max-w-[1040px] mx-auto px-6 md:px-10 py-14 md:py-16">
-      <div class="w-6 h-[2px] bg-[#0F5156] mb-3.5" aria-hidden="true"></div>
-      <h2 id="publications-heading" class="font-sans text-[15px] font-semibold uppercase tracking-[0.04em] text-[#0F5156]">
+      <div class="w-6 h-[2px] bg-[#003D8F] mb-3.5" aria-hidden="true"></div>
+      <h2 id="publications-heading" class="font-sans text-[15px] font-semibold uppercase tracking-[0.04em] text-[#003D8F]">
         Selected Peer-Reviewed Publications
       </h2>
       <p class="mt-2 font-sans text-[15px] text-[#4B5563]">
         Curated PubMed-indexed papers (2013–2024) authored at Bharti Hospital &amp; BRIDE, Karnal.
       </p>
 
-      <ol class="mt-8 space-y-6">
-        {selectedPublications.map((pub) => (
-          <li class="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-8 items-baseline">
+      <ol class="mt-6 divide-y divide-[#D8DEE4] border-t border-b border-[#D8DEE4]">
+        {topPublications.map((pub) => (
+          <li class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-8 items-baseline">
             <div class="sm:col-span-2 font-sans text-[15px] font-medium text-[#4B5563] tabular-nums">
               {pub.year}
             </div>
             <div class="sm:col-span-10">
-              <p class="font-sans text-[16px] text-[#0D1117] leading-[1.55]">
+              <p class="font-sans text-[16px] text-[#0D1117] leading-[1.5]">
                 {pub.title}.
               </p>
-              <p class="mt-1 font-sans text-[14px] text-[#4B5563] leading-[1.6]">
+              <p class="mt-1 font-sans text-[14px] text-[#4B5563] leading-[1.55]">
                 {pub.authors}. <em class="italic">{pub.journal}</em>. {pub.citation}.{' '}
                 <a
                   href={`https://pubmed.ncbi.nlm.nih.gov/${pub.pmid}/`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-[#0F5156] hover:text-[#0B3C40] underline underline-offset-4 transition-colors"
+                  class="text-[#003D8F] hover:text-[#002A66] underline underline-offset-4 transition-colors"
                 >
                   PMID: {pub.pmid}
                 </a>
@@ -139,7 +155,7 @@ const physicianJsonLd = {
                       href={`https://doi.org/${pub.doi}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="text-[#0F5156] hover:text-[#0B3C40] underline underline-offset-4 transition-colors"
+                      class="text-[#003D8F] hover:text-[#002A66] underline underline-offset-4 transition-colors"
                     >
                       DOI: {pub.doi}
                     </a>
@@ -150,21 +166,68 @@ const physicianJsonLd = {
           </li>
         ))}
       </ol>
+
+      {remainingPublications.length > 0 && (
+        <details class="mt-5 group">
+          <summary class="cursor-pointer list-none font-sans text-[14px] font-medium text-[#003D8F] hover:text-[#002A66] underline underline-offset-4 select-none">
+            <span class="group-open:hidden">View all {selectedPublications.length} selected publications &darr;</span>
+            <span class="hidden group-open:inline">Show fewer publications &uarr;</span>
+          </summary>
+          <ol class="mt-4 divide-y divide-[#D8DEE4] border-t border-b border-[#D8DEE4]">
+            {remainingPublications.map((pub) => (
+              <li class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-8 items-baseline">
+                <div class="sm:col-span-2 font-sans text-[15px] font-medium text-[#4B5563] tabular-nums">
+                  {pub.year}
+                </div>
+                <div class="sm:col-span-10">
+                  <p class="font-sans text-[16px] text-[#0D1117] leading-[1.5]">
+                    {pub.title}.
+                  </p>
+                  <p class="mt-1 font-sans text-[14px] text-[#4B5563] leading-[1.55]">
+                    {pub.authors}. <em class="italic">{pub.journal}</em>. {pub.citation}.{' '}
+                    <a
+                      href={`https://pubmed.ncbi.nlm.nih.gov/${pub.pmid}/`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-[#003D8F] hover:text-[#002A66] underline underline-offset-4 transition-colors"
+                    >
+                      PMID: {pub.pmid}
+                    </a>
+                    {pub.doi && (
+                      <>
+                        {' · '}
+                        <a
+                          href={`https://doi.org/${pub.doi}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="text-[#003D8F] hover:text-[#002A66] underline underline-offset-4 transition-colors"
+                        >
+                          DOI: {pub.doi}
+                        </a>
+                      </>
+                    )}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </details>
+      )}
     </div>
   </section>
 
-  <!-- Clinical Study Participation (White) -->
+  <!-- Clinical Study Participation -->
   <section aria-labelledby="studies-heading" class="w-full bg-white border-b border-[#E5E7EB]">
     <div class="max-w-[1040px] mx-auto px-6 md:px-10 py-14 md:py-16">
-      <div class="w-6 h-[2px] bg-[#0F5156] mb-3.5" aria-hidden="true"></div>
-      <h2 id="studies-heading" class="font-sans text-[15px] font-semibold uppercase tracking-[0.04em] text-[#0F5156]">
+      <div class="w-6 h-[2px] bg-[#003D8F] mb-3.5" aria-hidden="true"></div>
+      <h2 id="studies-heading" class="font-sans text-[15px] font-semibold uppercase tracking-[0.04em] text-[#003D8F]">
         Clinical Study Participation
       </h2>
       <p class="mt-2 font-sans text-[15px] text-[#4B5563] max-w-[65ch]">
         Registered women's health and obstetric studies conducted at Bharti Hospital, Karnal (part of the{' '}
         <a
           href="/research#clinical-trials"
-          class="font-medium text-[#0F5156] hover:text-[#0B3C40] underline underline-offset-4 transition-colors"
+          class="font-medium text-[#003D8F] hover:text-[#002A66] underline underline-offset-4 transition-colors"
         >
           institutional clinical trials archive
         </a>
@@ -194,7 +257,7 @@ const physicianJsonLd = {
                 href="https://clinicaltrials.gov/study/NCT01638910"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-[#0F5156] hover:text-[#0B3C40] underline underline-offset-4 transition-colors"
+                class="text-[#003D8F] hover:text-[#002A66] underline underline-offset-4 transition-colors"
               >
                 NCT01638910
               </a>
@@ -217,13 +280,13 @@ const physicianJsonLd = {
     </div>
   </section>
 
-  <!-- PubMed Co-Authorship Network (Soft Clinical Mist) -->
-  <section id="coauthorship-network" aria-labelledby="collab-heading" class="w-full bg-[#F4F7F6] border-b border-[#E5E7EB]">
+  <!-- PubMed Co-Authorship Network -->
+  <section id="coauthorship-network" aria-labelledby="collab-heading" class="w-full bg-[#F4F6F8] border-b border-[#E5E7EB]">
     <div class="max-w-[1040px] mx-auto px-6 md:px-10 py-14 md:py-16">
       <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
         <div>
-          <div class="w-6 h-[2px] bg-[#0F5156] mb-3.5" aria-hidden="true"></div>
-          <h2 id="collab-heading" class="font-sans text-[15px] font-semibold uppercase tracking-[0.04em] text-[#0F5156]">
+          <div class="w-6 h-[2px] bg-[#003D8F] mb-3.5" aria-hidden="true"></div>
+          <h2 id="collab-heading" class="font-sans text-[15px] font-semibold uppercase tracking-[0.04em] text-[#003D8F]">
             PubMed Co-Authorship Network
           </h2>
         </div>
@@ -231,7 +294,7 @@ const physicianJsonLd = {
           href="https://coauthor-maps.pages.dev/dr-bharti-kalra/"
           target="_blank"
           rel="noopener noreferrer"
-          class="font-sans text-[14px] font-medium text-[#0F5156] hover:text-[#0B3C40] underline underline-offset-4 transition-colors"
+          class="font-sans text-[14px] font-medium text-[#003D8F] hover:text-[#002A66] underline underline-offset-4 transition-colors"
         >
           Open full-screen co-authorship atlas &rarr;
         </a>
@@ -239,14 +302,14 @@ const physicianJsonLd = {
       <p class="mt-3 font-sans text-[15px] text-[#4B5563] leading-[1.65] max-w-[68ch]">
         Interactive PubMed co-authorship atlas spanning 86 peer-reviewed publications, 108 co-authors, 16 countries, and 26 Indian cities (2006&ndash;2026). Select any country or city to inspect co-authored publications and institutional affiliations of co-authors.
       </p>
-      <div class="mt-6 border border-[#E5E7EB] bg-white">
+      <div class="mt-6 border border-[#D8DEE4] bg-white">
         <iframe
           id="bharti-coauthor-map-embed"
           src="https://coauthor-maps.pages.dev/dr-bharti-kalra/?embed=1&dir=closed"
           title="Dr. Bharti Kalra PubMed Co-Authorship Atlas"
           loading="lazy"
           class="block w-full border-0 bg-white"
-          style="height: 660px;"
+          style="height: 620px;"
         ></iframe>
       </div>
       <script is:inline>
@@ -263,11 +326,11 @@ const physicianJsonLd = {
     </div>
   </section>
 
-  <!-- External Academic Links (White) -->
+  <!-- External Academic Links -->
   <section aria-label="External profiles" class="w-full bg-white">
     <div class="max-w-[1040px] mx-auto px-6 md:px-10 py-14 md:py-16">
-      <div class="w-6 h-[2px] bg-[#0F5156] mb-3.5" aria-hidden="true"></div>
-      <h2 class="font-sans text-[15px] font-semibold uppercase tracking-[0.04em] text-[#0F5156]">
+      <div class="w-6 h-[2px] bg-[#003D8F] mb-3.5" aria-hidden="true"></div>
+      <h2 class="font-sans text-[15px] font-semibold uppercase tracking-[0.04em] text-[#003D8F]">
         Academic &amp; Educator Profiles
       </h2>
       <div class="mt-4 flex flex-wrap gap-x-8 gap-y-3 font-sans text-[15px]">
@@ -275,7 +338,7 @@ const physicianJsonLd = {
           href="https://pubmed.ncbi.nlm.nih.gov/?term=Kalra+Bharti%5BAuthor%5D+AND+Karnal"
           target="_blank"
           rel="noopener noreferrer"
-          class="font-medium text-[#0F5156] hover:text-[#0B3C40] underline underline-offset-4 transition-colors"
+          class="font-medium text-[#003D8F] hover:text-[#002A66] underline underline-offset-4 transition-colors"
         >
           PubMed Index
         </a>
@@ -283,7 +346,7 @@ const physicianJsonLd = {
           href="https://www.researchgate.net/profile/Bharti-Kalra"
           target="_blank"
           rel="noopener noreferrer"
-          class="font-medium text-[#0F5156] hover:text-[#0B3C40] underline underline-offset-4 transition-colors"
+          class="font-medium text-[#003D8F] hover:text-[#002A66] underline underline-offset-4 transition-colors"
         >
           ResearchGate
         </a>
@@ -291,7 +354,7 @@ const physicianJsonLd = {
           href="https://hcp.medtalks.in/user/drbhartikalra"
           target="_blank"
           rel="noopener noreferrer"
-          class="font-medium text-[#0F5156] hover:text-[#0B3C40] underline underline-offset-4 transition-colors"
+          class="font-medium text-[#003D8F] hover:text-[#002A66] underline underline-offset-4 transition-colors"
         >
           Medtalks
         </a>

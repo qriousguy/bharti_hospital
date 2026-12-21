@@ -5,17 +5,17 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
 ---
 
 <BaseLayout
-  title="Contact | Bharti Hospital"
-  description="Location, directions, and general inquiry form for Bharti Hospital, Kunjpura Road, Karnal."
+  title="Contact | Bharti Hospital & BRIDE"
+  description="Location, directions, and general or academic enquiry form for Bharti Hospital & BRIDE, Kunjpura Road, Sector 12, Karnal, Haryana 132001."
   canonicalPath="/contact"
 >
-  <section class="w-full bg-[#F4F7F6] border-b border-[#E5E7EB]">
+  <section class="w-full bg-[#F4F6F8] border-b border-[#E5E7EB]">
     <div class="max-w-[1040px] mx-auto px-6 md:px-10 pt-14 pb-12 md:pt-18 md:pb-14">
       <h1 class="font-serif text-[38px] md:text-[46px] font-normal text-[#0D1117] leading-[1.14]">
         Contact &amp; Location
       </h1>
       <p class="mt-4 font-sans text-[17px] text-[#4B5563] leading-[1.7] max-w-[65ch]">
-        Find directions to Bharti Hospital &amp; BRIDE in Karnal, or send a general, academic, or medical education inquiry using the form below.
+        Find directions to Bharti Hospital &amp; BRIDE in Karnal, or send a general, academic, or clinical research enquiry using the form below.
       </p>
     </div>
   </section>
@@ -23,32 +23,49 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
   <section class="w-full bg-white">
     <div class="max-w-[1040px] mx-auto px-6 md:px-10 py-14 md:py-16">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
-        <!-- Left Column: Address -->
-        <div class="md:col-span-5 space-y-8">
+        <!-- Left Column: Address & Research Enquiries -->
+        <div class="md:col-span-5 space-y-10">
           <div>
-            <div class="w-6 h-[2px] bg-[#0F5156] mb-3.5" aria-hidden="true"></div>
-            <h2 class="font-sans text-[15px] font-semibold uppercase tracking-[0.04em] text-[#0F5156]">
+            <div class="w-6 h-[2px] bg-[#003D8F] mb-3.5" aria-hidden="true"></div>
+            <h2 class="font-sans text-[15px] font-semibold uppercase tracking-[0.04em] text-[#003D8F]">
               Address
             </h2>
             <address class="mt-3 not-italic font-sans text-[16px] text-[#0D1117] leading-[1.7]">
-              Bharti Hospital<br />
-              Kunjpura Road, Karnal
+              Bharti Hospital &amp; BRIDE<br />
+              Kunjpura Road, Sector 12<br />
+              Karnal, Haryana 132001, India
             </address>
             <p class="mt-4">
               <a
                 href="https://www.google.com/maps/search/?api=1&query=Bharti+Hospital+Kunjpura+Rd+Sector+12+Karnal+Haryana+132001"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="group inline-flex items-center gap-1.5 font-sans text-[15px] font-medium text-[#0F5156] hover:text-[#0B3C40] underline underline-offset-4 transition-colors"
+                class="group inline-flex items-center gap-1.5 font-sans text-[15px] font-medium text-[#003D8F] hover:text-[#002A66] underline underline-offset-4 transition-colors"
               >
                 <span>Open directions in Google Maps</span>
                 <span aria-hidden="true" class="inline-block transition-transform group-hover:translate-x-1">&rarr;</span>
               </a>
             </p>
           </div>
+
+          <div class="pt-8 border-t border-[#E5E7EB]">
+            <div class="w-6 h-[2px] bg-[#003D8F] mb-3.5" aria-hidden="true"></div>
+            <h2 class="font-sans text-[15px] font-semibold uppercase tracking-[0.04em] text-[#003D8F]">
+              Academic &amp; Sponsor Enquiries
+            </h2>
+            <p class="mt-3 font-sans text-[15px] text-[#4B5563] leading-[1.65]">
+              For clinical trial protocols, academic research, or medical education correspondence, use the enquiry form or write to{' '}
+              <a
+                href="mailto:sanjay.kalra@bhartihospital.com"
+                class="font-medium text-[#003D8F] hover:text-[#002A66] underline underline-offset-4 transition-colors"
+              >
+                sanjay.kalra@bhartihospital.com
+              </a>.
+            </p>
+          </div>
         </div>
 
-        <!-- Right Column: Static Inquiry Form -->
+        <!-- Right Column: Static Enquiry Form -->
         <div class="md:col-span-7">
           <p class="font-sans text-[14px] text-[#4B5563] leading-[1.6] mb-6">
             Please do not submit medical emergencies or personal health records through this form.
@@ -61,7 +78,7 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
             class="space-y-5"
           >
             <input type="hidden" name="access_key" value={web3formsKey} />
-            <input type="hidden" name="subject" value="New inquiry from bhartihospital.com" />
+            <input type="hidden" name="subject" value="New enquiry from bhartihospital.com" />
             <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off" />
 
             <div>
@@ -74,7 +91,7 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
                 type="text"
                 required
                 autocomplete="name"
-                class="w-full px-3.5 py-2.5 bg-white border border-[#D8DEE4] text-[15px] text-[#0D1117] focus:outline-none focus:border-[#0F5156] transition-colors"
+                class="w-full px-3.5 py-2.5 bg-white border border-[#D8DEE4] text-[15px] text-[#0D1117] focus:outline-none focus:border-[#003D8F] transition-colors"
               />
             </div>
 
@@ -88,22 +105,22 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
                 type="email"
                 required
                 autocomplete="email"
-                class="w-full px-3.5 py-2.5 bg-white border border-[#D8DEE4] text-[15px] text-[#0D1117] focus:outline-none focus:border-[#0F5156] transition-colors"
+                class="w-full px-3.5 py-2.5 bg-white border border-[#D8DEE4] text-[15px] text-[#0D1117] focus:outline-none focus:border-[#003D8F] transition-colors"
               />
             </div>
 
             <div>
-              <label for="inquiry_type" class="block font-sans text-[14px] font-medium text-[#0D1117] mb-1.5">
-                Inquiry Type
+              <label for="enquiry_type" class="block font-sans text-[14px] font-medium text-[#0D1117] mb-1.5">
+                Enquiry Type
               </label>
               <select
-                id="inquiry_type"
-                name="inquiry_type"
+                id="enquiry_type"
+                name="enquiry_type"
                 required
-                class="w-full px-3.5 py-2.5 bg-white border border-[#D8DEE4] text-[15px] text-[#0D1117] focus:outline-none focus:border-[#0F5156] transition-colors"
+                class="w-full px-3.5 py-2.5 bg-white border border-[#D8DEE4] text-[15px] text-[#0D1117] focus:outline-none focus:border-[#003D8F] transition-colors"
               >
-                <option value="General Inquiry">General Inquiry</option>
-                <option value="Academic / Clinical Trial Collaboration">Academic / Clinical Trial Collaboration</option>
+                <option value="General Enquiry">General Enquiry</option>
+                <option value="Academic / Clinical Trial Enquiry">Academic / Clinical Trial Enquiry</option>
                 <option value="Medical Education">Medical Education</option>
                 <option value="Other">Other</option>
               </select>
@@ -118,7 +135,7 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
                 name="message"
                 rows="5"
                 required
-                class="w-full px-3.5 py-2.5 bg-white border border-[#D8DEE4] text-[15px] text-[#0D1117] focus:outline-none focus:border-[#0F5156] transition-colors"
+                class="w-full px-3.5 py-2.5 bg-white border border-[#D8DEE4] text-[15px] text-[#0D1117] focus:outline-none focus:border-[#003D8F] transition-colors"
               ></textarea>
             </div>
 
@@ -126,13 +143,13 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
               <button
                 id="submit-btn"
                 type="submit"
-                class="px-7 py-3 bg-[#0F5156] hover:bg-[#0B3C40] text-white font-sans text-[15px] font-medium transition-colors cursor-pointer disabled:opacity-60"
+                class="px-7 py-3 bg-[#003D8F] hover:bg-[#002A66] text-white font-sans text-[15px] font-medium transition-colors cursor-pointer disabled:opacity-60"
               >
-                Send Inquiry
+                Send Enquiry
               </button>
             </div>
 
-            <p id="form-status" role="status" aria-live="polite" class="font-sans text-[14px] text-[#0F5156] min-h-[1.5rem]"></p>
+            <p id="form-status" role="status" aria-live="polite" class="font-sans text-[14px] text-[#003D8F] min-h-[1.5rem]"></p>
           </form>
         </div>
       </div>
@@ -170,17 +187,17 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
           const result = await response.json();
 
           if (response.ok && result.success) {
-            statusEl.textContent = 'Thank you. Your inquiry has been received.';
+            statusEl.textContent = 'Thank you. Your enquiry has been received.';
             form.reset();
           } else {
             statusEl.textContent =
-              result.message || 'Unable to send your inquiry right now. Please try again later.';
+              result.message || 'Unable to send your enquiry right now. Please try again later.';
           }
         } catch {
           statusEl.textContent = 'Network error. Please check your connection and try again.';
         } finally {
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Send Inquiry';
+          submitBtn.textContent = 'Send Enquiry';
         }
       });
     }
