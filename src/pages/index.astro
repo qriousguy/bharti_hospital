@@ -4,11 +4,33 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const clinicJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'MedicalClinic',
-  name: 'Bharti Hospital & BRIDE',
-  alternateName: 'Bharti Research Institute of Diabetes & Endocrinology',
+  name: 'Bharti Hospital',
+  alternateName: [
+    'Bharti Research Institute of Diabetes and Endocrinology',
+    'BRIDE',
+    'Bharti Hospital & BRIDE',
+  ],
+  foundingDate: '2002',
   url: 'https://bhartihospital.com',
+  email: 'office@bhartihospital.com',
   description:
-    "Medical clinic and clinical research institute in Karnal, Haryana providing care in diabetes, endocrinology, obstetrics, gynaecology, and women's health.",
+    "Bharti Hospital, Karnal (founded 2002), providing specialist care in diabetes, endocrinology, obstetrics, gynaecology, and women's health, with its integrated research wing Bharti Research Institute of Diabetes and Endocrinology (BRIDE).",
+  identifier: [
+    {
+      '@type': 'PropertyValue',
+      propertyID: 'ROR',
+      value: 'https://ror.org/04vpecq51',
+    },
+    {
+      '@type': 'PropertyValue',
+      propertyID: 'Wikidata',
+      value: 'Q30265261',
+    },
+  ],
+  sameAs: [
+    'https://ror.org/04vpecq51',
+    'https://www.wikidata.org/wiki/Q30265261',
+  ],
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Kunjpura Rd, Saini Colony, Wazir Chand Colony, Sector 12',
@@ -36,8 +58,8 @@ const clinicJsonLd = {
 ---
 
 <BaseLayout
-  title="Bharti Hospital & BRIDE | Karnal, Haryana"
-  description="Bharti Hospital & BRIDE, Karnal: specialist care and clinical research in diabetes, endocrinology, obstetrics, gynaecology, and women's health."
+  title="Bharti Hospital | Karnal, Haryana"
+  description="Bharti Hospital, Karnal (est. 2002): specialist care and clinical research via BRIDE in diabetes, endocrinology, obstetrics, and women's health."
   canonicalPath="/"
   jsonLd={clinicJsonLd}
 >
@@ -51,7 +73,7 @@ const clinicJsonLd = {
             Dedicated medical care, <em class="italic text-[#003D8F]">clinical research, and family health</em> for Karnal and northern India.
           </h1>
           <p class="mt-6 font-sans text-[17px] text-[#4B5563] leading-[1.7] max-w-[54ch]">
-            For over three decades, Bharti Hospital &amp; BRIDE has combined specialist outpatient care in endocrinology and women's health with registered clinical trials, national epidemiological research, and medical education.
+            Founded in 2002, Bharti Hospital combines specialist outpatient care in endocrinology and women's health with registered clinical trials, national epidemiological research, and medical education through its integrated research wing, the Bharti Research Institute of Diabetes and Endocrinology (BRIDE).
           </p>
         </div>
 
@@ -112,10 +134,10 @@ const clinicJsonLd = {
       <div class="mt-12 pt-8 border-t border-[#E5E7EB] grid grid-cols-2 md:grid-cols-4 gap-8">
         <div>
           <p class="font-serif text-[28px] md:text-[32px] font-normal text-[#003D8F] leading-none tabular-nums">
-            30+ Years
+            Est. 2002
           </p>
           <p class="mt-2 font-sans text-[14px] text-[#4B5563] leading-snug">
-            Specialist outpatient care in Karnal
+            Specialist outpatient care &amp; research in Karnal
           </p>
         </div>
         <div>

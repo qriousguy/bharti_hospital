@@ -39,21 +39,123 @@ const bridePubTimeline: [number, number][] = [
   [2021, 70], [2022, 76], [2023, 85], [2024, 76], [2025, 93],
   [2026, 101],
 ];
+
+const formerAffiliatedStaff = [
+  { name: 'Meenu Choudhary', unit: 'Department of Obstetrics, Bharti Hospital', years: '2017–2018' },
+  { name: 'Meenakshi Thakral', unit: 'Department of Diabetes Education & Endocrinology, Bharti Hospital', years: '2017–2018' },
+  { name: 'Pooja Batra', unit: 'Department of Clinical Research, BRIDE', years: '2013' },
+  { name: 'Bijayini Jena', unit: 'Department of Nutrition, Bharti Hospital & BRIDE', years: '2013' },
+  { name: 'Vibha Pathak', unit: 'Department of Clinical Research, Bharti Hospital & BRIDE', years: '2013' },
+  { name: 'Dr. Amit Sharma', unit: 'Department of Endocrinology, Bharti Hospital & BRIDE', years: '2009–2010' },
+  { name: 'Arun Gandhi', unit: 'Department of Endocrinology, Bharti Hospital', years: '2009' },
+  { name: 'Harpreet Singh', unit: 'Bharti Hospital, Karnal', years: '2006' },
+];
+
+const institutionalPublications = [
+  {
+    year: '2025',
+    title: 'Advance Insulin Injection Technique and Education With FITTER Forward Expert Recommendations',
+    authors: 'Kalra S, et al.',
+    journal: 'Mayo Clinic Proceedings',
+    pmid: '40180487',
+    doi: '10.1016/j.mayocp.2025.01.004',
+  },
+  {
+    year: '2024',
+    title: 'Global Barriers to Accessing Off-Patent Endocrine Therapies: A Renaissance of the Orphan Drug',
+    authors: 'Kalra S, et al.',
+    journal: 'Journal of Clinical Endocrinology & Metabolism',
+    pmid: '37846800',
+    doi: '10.1210/clinem/dgad610',
+  },
+  {
+    year: '2023',
+    title: 'Metabolic non-communicable disease health report of India: the ICMR-INDIAB national cross-sectional study (ICMR-INDIAB-17)',
+    authors: 'Anjana RM, Unnikrishnan R, Deepa M, Kalra S, et al.',
+    journal: 'The Lancet Diabetes & Endocrinology',
+    pmid: '37301218',
+    doi: '10.1016/S2213-8587(23)00119-5',
+  },
+  {
+    year: '2023',
+    title: 'Applying the WHO global targets for diabetes mellitus',
+    authors: 'Kalra S, et al.',
+    journal: 'Nature Reviews Endocrinology',
+    pmid: '36646874',
+    doi: '10.1038/s41574-022-00793-1',
+  },
+  {
+    year: '2018',
+    title: 'Prevalence of Hypothyroidism in Term Pregnancies in North India',
+    authors: 'Kalra B, Choudhary M, Thakral M, Kalra S',
+    journal: 'Indian Journal of Endocrinology and Metabolism',
+    pmid: '29535930',
+    doi: '10.4103/ijem.IJEM_189_17',
+  },
+  {
+    year: '2017',
+    title: 'Prevalence of Pharmacologically-treated Diabetes in Term Pregnancies in Haryana, India',
+    authors: 'Kalra B, Kalra S, Choudhary M, Thakral M',
+    journal: 'Indian Journal of Endocrinology and Metabolism',
+    pmid: '29285460',
+    doi: '10.4103/ijem.IJEM_205_17',
+  },
+  {
+    year: '2013',
+    title: 'Qualitative research in midlife health',
+    authors: 'Kalra S, Batra P, Jena B',
+    journal: 'Journal of Mid-life Health',
+    pmid: '24672196',
+    doi: '10.4103/0976-7800.118993',
+  },
+  {
+    year: '2013',
+    title: 'Qualitative research',
+    authors: 'Pathak V, Jena B, Kalra S',
+    journal: 'Perspectives in Clinical Research',
+    pmid: '24010063',
+    doi: '10.4103/2229-3485.115389',
+  },
+  {
+    year: '2010',
+    title: 'Prevalence of type 1 diabetes mellitus in Karnal district, Haryana state, India',
+    authors: 'Kalra S, Kalra B, Sharma A',
+    journal: 'Diabetology & Metabolic Syndrome',
+    pmid: '20214794',
+    doi: '10.1186/1758-5996-2-14',
+  },
+  {
+    year: '2009',
+    title: 'Management of dyslipidemia in children',
+    authors: 'Kalra S, Gandhi A, Kalra B, Agrawal N',
+    journal: 'Diabetology & Metabolic Syndrome',
+    pmid: '19995441',
+    doi: '10.1186/1758-5996-1-26',
+  },
+  {
+    year: '2006',
+    title: 'A memorable patient',
+    authors: 'Kalra B, Kalra S, Chatley G, Singh H',
+    journal: 'Australian Journal of Rural Health',
+    pmid: '16706886',
+    doi: '10.1111/j.1440-1584.2006.00784.x',
+  },
+];
 ---
 
 <BaseLayout
-  title="Research & Clinical Trials | Bharti Hospital & BRIDE"
-  description="BRIDE, Karnal: 58 registered Phase I–IV clinical trials, institutional PubMed co-authorship atlas, ICMR–INDIAB Haryana research, and clinician education."
+  title="Research & Clinical Trials | Bharti Hospital"
+  description="Bharti Hospital & BRIDE, Karnal (est. 2002): 58 clinical trials, PubMed co-authorship atlas, institutional publications, and ICMR–INDIAB research."
   canonicalPath="/research"
 >
   <!-- Masthead -->
   <section class="w-full bg-[#F4F6F8] border-b border-[#E5E7EB]">
     <div class="max-w-[1040px] mx-auto px-6 md:px-10 pt-14 pb-12 md:pt-18 md:pb-14">
       <h1 class="font-serif text-[38px] md:text-[46px] font-normal text-[#0D1117] leading-[1.14] max-w-[26ch]">
-        Bharti Research Institute of Diabetes &amp; Endocrinology
+        Research at Bharti Hospital (BRIDE)
       </h1>
-      <p class="mt-4 font-sans text-[17px] text-[#4B5563] leading-[1.7] max-w-[65ch]">
-        BRIDE is the clinical research and academic wing of Bharti Hospital, Karnal, bridging regulatory clinical trials, national epidemiological studies, and clinician education.
+      <p class="mt-4 font-sans text-[17px] text-[#4B5563] leading-[1.7] max-w-[68ch]">
+        Founded in 2002, Bharti Hospital conducts regulatory clinical trials, national epidemiological studies, and clinician education through its integrated research wing, the Bharti Research Institute of Diabetes and Endocrinology (BRIDE).
       </p>
 
       <!-- Quiet Institutional Research Strip -->
@@ -94,7 +196,11 @@ const bridePubTimeline: [number, number][] = [
 
       <!-- Quiet Section Jump Bar -->
       <nav aria-label="Research sections" class="mt-6 pt-5 border-t border-[#D8DEE4] flex flex-wrap gap-x-4 gap-y-1.5 font-sans text-[14px] text-[#4B5563]">
+        <a href="#institutional-record" class="text-[#003D8F] hover:text-[#002A66] underline underline-offset-4">Institutional Record</a>
+        <span aria-hidden="true">·</span>
         <a href="#coauthorship-network" class="text-[#003D8F] hover:text-[#002A66] underline underline-offset-4">Co-Authorship Atlas</a>
+        <span aria-hidden="true">·</span>
+        <a href="#institutional-publications" class="text-[#003D8F] hover:text-[#002A66] underline underline-offset-4">Investigators &amp; Publications</a>
         <span aria-hidden="true">·</span>
         <a href="#clinical-trials" class="text-[#003D8F] hover:text-[#002A66] underline underline-offset-4">Clinical Trials (58)</a>
         <span aria-hidden="true">·</span>
@@ -102,6 +208,70 @@ const bridePubTimeline: [number, number][] = [
         <span aria-hidden="true">·</span>
         <a href="#education" class="text-[#003D8F] hover:text-[#002A66] underline underline-offset-4">Clinician Education</a>
       </nav>
+    </div>
+  </section>
+
+  <!-- Institutional Record & Identifiers -->
+  <section id="institutional-record" aria-labelledby="record-heading" class="w-full bg-white border-b border-[#E5E7EB]">
+    <div class="max-w-[1040px] mx-auto px-6 md:px-10 py-12 md:py-14 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-12 items-start">
+      <div class="md:col-span-4">
+        <div class="w-6 h-[2px] bg-[#003D8F] mb-3.5" aria-hidden="true"></div>
+        <h2 id="record-heading" class="font-sans text-[15px] font-semibold uppercase tracking-[0.04em] text-[#003D8F]">
+          Institutional Record &amp; Identifiers
+        </h2>
+      </div>
+      <dl class="md:col-span-8 divide-y divide-[#E5E7EB] border-t border-b border-[#E5E7EB] font-sans text-[15px]">
+        <div class="py-3 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+          <dt class="sm:col-span-4 text-[#4B5563]">Primary Institution</dt>
+          <dd class="sm:col-span-8 font-medium text-[#0D1117]">Bharti Hospital</dd>
+        </div>
+        <div class="py-3 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+          <dt class="sm:col-span-4 text-[#4B5563]">Integrated Research Wing</dt>
+          <dd class="sm:col-span-8 text-[#0D1117]">Bharti Research Institute of Diabetes and Endocrinology (BRIDE)</dd>
+        </div>
+        <div class="py-3 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+          <dt class="sm:col-span-4 text-[#4B5563]">Founded</dt>
+          <dd class="sm:col-span-8 text-[#0D1117] tabular-nums">2002</dd>
+        </div>
+        <div class="py-3 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+          <dt class="sm:col-span-4 text-[#4B5563]">Address</dt>
+          <dd class="sm:col-span-8 text-[#0D1117]">Kunjpura Road, Sector 12, Karnal, Haryana 132001, India</dd>
+        </div>
+        <div class="py-3 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+          <dt class="sm:col-span-4 text-[#4B5563]">Institutional Email</dt>
+          <dd class="sm:col-span-8">
+            <a href="mailto:office@bhartihospital.com" class="text-[#003D8F] hover:text-[#002A66] underline underline-offset-4">
+              office@bhartihospital.com
+            </a>
+          </dd>
+        </div>
+        <div class="py-3 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+          <dt class="sm:col-span-4 text-[#4B5563]">ROR Identifier</dt>
+          <dd class="sm:col-span-8 tabular-nums">
+            <a
+              href="https://ror.org/04vpecq51"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[#003D8F] hover:text-[#002A66] underline underline-offset-4"
+            >
+              https://ror.org/04vpecq51
+            </a>
+          </dd>
+        </div>
+        <div class="py-3 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+          <dt class="sm:col-span-4 text-[#4B5563]">Wikidata</dt>
+          <dd class="sm:col-span-8 tabular-nums">
+            <a
+              href="https://www.wikidata.org/wiki/Q30265261"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[#003D8F] hover:text-[#002A66] underline underline-offset-4"
+            >
+              Q30265261
+            </a>
+          </dd>
+        </div>
+      </dl>
     </div>
   </section>
 
@@ -153,6 +323,105 @@ const bridePubTimeline: [number, number][] = [
           }
         });
       </script>
+    </div>
+  </section>
+
+  <!-- Affiliated Investigators & Selected Institutional Publications -->
+  <section id="institutional-publications" aria-labelledby="investigators-heading" class="w-full bg-white border-b border-[#E5E7EB]">
+    <div class="max-w-[1040px] mx-auto px-6 md:px-10 py-14 md:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-12 items-start">
+        <div class="md:col-span-4">
+          <div class="w-6 h-[2px] bg-[#003D8F] mb-3.5" aria-hidden="true"></div>
+          <h2 id="investigators-heading" class="font-sans text-[15px] font-semibold uppercase tracking-[0.04em] text-[#003D8F]">
+            Affiliated Investigators &amp; Institutional Publications
+          </h2>
+        </div>
+        <div class="md:col-span-8 space-y-6 font-sans text-[15px] text-[#4B5563] leading-[1.65]">
+          <div>
+            <h3 class="font-sans text-[14px] font-semibold uppercase tracking-[0.04em] text-[#0D1117]">
+              Current Senior Investigators
+            </h3>
+            <ul class="mt-2.5 divide-y divide-[#E5E7EB] border-t border-b border-[#E5E7EB]">
+              <li class="py-3">
+                <a href="https://drsanjaykalra.com" target="_blank" rel="noopener noreferrer" class="font-medium text-[#003D8F] hover:text-[#002A66] underline underline-offset-4">
+                  Dr. Sanjay Kalra, DM
+                </a>
+                <span class="text-[#4B5563]"> · Consultant, Department of Endocrinology, Bharti Hospital &amp; BRIDE (ORCID: 0000-0003-1308-121X)</span>
+              </li>
+              <li class="py-3">
+                <a href="/dr-bharti-kalra" class="font-medium text-[#003D8F] hover:text-[#002A66] underline underline-offset-4">
+                  Dr. Bharti Kalra, MD
+                </a>
+                <span class="text-[#4B5563]"> · Director &amp; Consultant, Department of Obstetrics &amp; Gynaecology, Bharti Hospital &amp; BRIDE</span>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-sans text-[14px] font-semibold uppercase tracking-[0.04em] text-[#0D1117]">
+              Former Staff &amp; Affiliated Research Contributors
+            </h3>
+            <p class="mt-1.5 text-[14px] text-[#4B5563]">
+              Investigators and clinical research staff who have published peer-reviewed studies indexed on PubMed under Bharti Hospital or BRIDE affiliations:
+            </p>
+            <ul class="mt-3 divide-y divide-[#E5E7EB] border-t border-b border-[#E5E7EB] text-[14px]">
+              {formerAffiliatedStaff.map((staff) => (
+                <li class="py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                  <span class="font-medium text-[#0D1117]">{staff.name}</span>
+                  <span class="text-[#4B5563] tabular-nums">{staff.unit} ({staff.years})</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selected Institutional Publications with Direct DOI Links -->
+      <div class="mt-12 pt-10 border-t border-[#D8DEE4]">
+        <h3 class="font-sans text-[14px] font-semibold uppercase tracking-[0.04em] text-[#003D8F]">
+          Selected Institutional Publications (PubMed / Crossref)
+        </h3>
+        <ol class="mt-4 divide-y divide-[#E5E7EB] border-t border-b border-[#E5E7EB]">
+          {institutionalPublications.map((pub) => (
+            <li class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-6 items-baseline">
+              <div class="sm:col-span-1 font-sans text-[14px] font-medium text-[#4B5563] tabular-nums">
+                {pub.year}
+              </div>
+              <div class="sm:col-span-11">
+                <p class="font-sans text-[15px] font-medium text-[#0D1117] leading-[1.45]">
+                  {pub.title}
+                </p>
+                <p class="mt-1 font-sans text-[14px] text-[#4B5563] leading-[1.55]">
+                  {pub.authors}. <em>{pub.journal}</em>.
+                </p>
+                <p class="mt-1 font-sans text-[13px] text-[#4B5563] tabular-nums">
+                  <a
+                    href={`https://doi.org/${pub.doi}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-[#003D8F] hover:text-[#002A66] underline underline-offset-4 break-all"
+                  >
+                    https://doi.org/{pub.doi}
+                  </a>
+                  {pub.pmid && (
+                    <>
+                      {' · '}
+                      <a
+                        href={`https://pubmed.ncbi.nlm.nih.gov/${pub.pmid}/`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-[#003D8F] hover:text-[#002A66] underline underline-offset-4"
+                      >
+                        PMID: {pub.pmid}
+                      </a>
+                    </>
+                  )}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
   </section>
 
